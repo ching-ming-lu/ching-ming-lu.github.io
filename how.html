@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>我怎麼用 AI 做產品｜Vincent Lu</title>
-  <meta name="description" content="以 Homie 作業通為例：一個人、半年、32 個版本、346 項自動測試。記錄我如何與 AI 分工開發產品、關鍵設計決策，以及發現並修正 AI 錯誤的查證過程。">
+  <meta name="description" content="以 Homie 作業通為例：一個人、半年、33 個版本、352 項自動測試。記錄我如何與 AI 分工開發產品、關鍵設計決策，以及發現並修正 AI 錯誤的查證過程。">
   <meta property="og:title" content="我怎麼用 AI 做產品｜Vincent Lu">
-  <meta property="og:description" content="以 Homie 作業通為例：一個人、半年、32 個版本、346 項自動測試。">
+  <meta property="og:description" content="以 Homie 作業通為例：一個人、半年、33 個版本、352 項自動測試。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ching-ming-lu.github.io/how.html">
   <meta property="og:image" content="https://ching-ming-lu.github.io/assets/homie-flow.jpg">
@@ -15,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -876,6 +879,8 @@
         transform: none;
       }
     }
+    /* 英文版不放部落格（文章都是中文） */
+    html[lang="en"] .zh-only { display: none !important; }
   </style>
 </head>
 <body id="top">
@@ -888,8 +893,8 @@
         <a href="#top" aria-current="page" data-i18n="nav_method">方法</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="about.html" data-i18n="nav_about">關於</a>
-        <span class="nav-sep" aria-hidden="true">·</span>
-        <a href="blog/" data-i18n="nav_blog">部落格</a>
+        <span class="nav-sep zh-only" aria-hidden="true">·</span>
+        <a class="zh-only" href="blog/" data-i18n="nav_blog">部落格</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="index.html#contact" data-i18n="nav_contact">聯絡</a>
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
@@ -902,7 +907,7 @@
       <div class="container">
         <div class="page-hero-inner" data-reveal>
           <h1 class="page-title" id="page-title" data-i18n="hero_title">我怎麼用 AI 做產品</h1>
-          <p class="page-subtitle" data-i18n="hero_subtitle">以 Homie 作業通為例：一個人、半年、32 個版本</p>
+          <p class="page-subtitle" data-i18n="hero_subtitle">以 Homie 作業通為例：一個人、半年、33 個版本</p>
           <p class="page-lead" data-i18n="hero_lead">
             Homie 是我為自己家裡做的工具。AI 讓我一個人就能做得又快又多，但產品要好用，靠的還是對使用者的理解，和每一次的查證。
           </p>
@@ -914,11 +919,11 @@
       <div class="container">
         <div class="metrics-grid" data-reveal>
           <div class="metric-item">
-            <p class="metric-value">32</p>
-            <p class="metric-label" data-i18n="metric_1_label">個版本（2026 年 6 月到 11 月）</p>
+            <p class="metric-value">33</p>
+            <p class="metric-label" data-i18n="metric_1_label">個版本（2026 年 6 月到 12 月）</p>
           </div>
           <div class="metric-item">
-            <p class="metric-value">346</p>
+            <p class="metric-value">352</p>
             <p class="metric-label" data-i18n="metric_2_label">項自動測試</p>
           </div>
           <div class="metric-item">
@@ -956,7 +961,7 @@
             <li class="workflow-step">
               <span class="step-num" aria-hidden="true">4</span>
               <h3 class="step-title" data-i18n="wf_4_title">驗證</h3>
-              <p class="step-desc" data-i18n="wf_4_desc">346 項自動測試＋我在手機上實際使用</p>
+              <p class="step-desc" data-i18n="wf_4_desc">352 項自動測試＋我在手機上實際使用</p>
             </li>
             <li class="workflow-step">
               <span class="step-num" aria-hidden="true">5</span>
@@ -1261,7 +1266,7 @@
       var I18N = {
         zh: {
           meta_title: '我怎麼用 AI 做產品｜Vincent Lu',
-          meta_description: '以 Homie 作業通為例：一個人、半年、32 個版本、346 項自動測試。記錄我如何與 AI 分工開發產品、關鍵設計決策，以及發現並修正 AI 錯誤的查證過程。',
+          meta_description: '以 Homie 作業通為例：一個人、半年、33 個版本、352 項自動測試。記錄我如何與 AI 分工開發產品、關鍵設計決策，以及發現並修正 AI 錯誤的查證過程。',
           nav_aria: '主導覽',
           nav_work: '作品',
           nav_method: '方法',
@@ -1269,10 +1274,10 @@
           nav_about: '關於',
           nav_contact: '聯絡',
           hero_title: '我怎麼用 AI 做產品',
-          hero_subtitle: '以 Homie 作業通為例：一個人、半年、32 個版本',
+          hero_subtitle: '以 Homie 作業通為例：一個人、半年、33 個版本',
           hero_lead: 'Homie 是我為自己家裡做的工具。AI 讓我一個人就能做得又快又多，但產品要好用，靠的還是對使用者的理解，和每一次的查證。',
           metrics_aria: '專案關鍵數據',
-          metric_1_label: '個版本（2026 年 6 月到 11 月）',
+          metric_1_label: '個版本（2026 年 6 月到 12 月）',
           metric_2_label: '項自動測試',
           metric_3_label: '台伺服器：照片直接送到家長選的 AI',
           metric_4_label: '家 AI 可選：Gemini、Claude、OpenAI',
@@ -1284,7 +1289,7 @@
           wf_3_title: 'Gemini 4 Hydrogen',
           wf_3_desc: '起草程式與文案（2026 年 11 月起加入）',
           wf_4_title: '驗證',
-          wf_4_desc: '346 項自動測試＋我在手機上實際使用',
+          wf_4_desc: '352 項自動測試＋我在手機上實際使用',
           wf_5_title: '上線',
           wf_5_desc: '每版都有版本號、更新紀錄與 Git 標籤，可隨時退回',
           timeline_heading: '版本演進',
@@ -1343,7 +1348,7 @@
         },
         en: {
           meta_title: 'How I build with AI | Vincent Lu',
-          meta_description: 'Case study of Homie: one person, six months, 32 versions, and 346 automated tests. How I work with AI, key design decisions, and catching AI errors by verifying primary sources.',
+          meta_description: 'Case study of Homie: one person, six months, 33 versions, and 352 automated tests. How I work with AI, key design decisions, and catching AI errors by verifying primary sources.',
           nav_aria: 'Primary navigation',
           nav_work: 'Work',
           nav_method: 'Process',
@@ -1351,10 +1356,10 @@
           nav_about: 'About',
           nav_contact: 'Contact',
           hero_title: 'How I build with AI',
-          hero_subtitle: 'Case study: Homie — one person, six months, 32 versions',
+          hero_subtitle: 'Case study: Homie — one person, six months, 33 versions',
           hero_lead: 'I built Homie for my own family. AI lets a single person build faster and further, but making a product genuinely useful still depends on understanding users—and verifying every detail.',
           metrics_aria: 'Key project metrics',
-          metric_1_label: 'versions (June to November 2026)',
+          metric_1_label: 'versions (June to December 2026)',
           metric_2_label: 'automated tests',
           metric_3_label: 'servers: photos go straight to the AI chosen by parents',
           metric_4_label: 'AI providers available: Gemini, Claude, OpenAI',
@@ -1366,7 +1371,7 @@
           wf_3_title: 'Gemini 4 Hydrogen',
           wf_3_desc: 'Draft code and copy (joined in November 2026).',
           wf_4_title: 'Verification',
-          wf_4_desc: '346 automated tests plus hands-on testing on my own phone.',
+          wf_4_desc: '352 automated tests plus hands-on testing on my own phone.',
           wf_5_title: 'Release',
           wf_5_desc: 'Every release has a version number, changelog, and Git tag for instant rollback.',
           timeline_heading: 'Version evolution',

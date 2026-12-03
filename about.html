@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>關於｜Vincent Lu</title>
   <meta name="description" content="美術系畢業，寫過劇本、拍過微電影，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。認識 Vincent Lu（呂璟明）。">
   <meta property="og:title" content="關於｜Vincent Lu">
@@ -30,7 +33,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -114,16 +117,18 @@
       right: 0;
       z-index: 100;
       color: var(--text-light);
-      background-color: rgba(28, 31, 33, 0.34);
-      border-bottom: 1px solid rgba(233, 233, 230, 0.08);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background-color: transparent;
+      background-image: linear-gradient(to bottom, rgba(28, 31, 33, 0.5), rgba(28, 31, 33, 0));
+      border-bottom: 1px solid transparent;
       transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
     }
 
     .site-header.is-scrolled {
       color: var(--text-dark);
       background-color: var(--header-scrolled-bg);
+      background-image: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom-color: var(--border-light);
     }
 
@@ -399,6 +404,9 @@
       color: var(--text-light);
       text-shadow: 0 2px 28px rgba(28, 31, 33, 0.55);
     }
+
+    .hero-title { transition: opacity 0.8s ease; }
+    .hero.is-name .hero-title { opacity: 0; }
 
     .hero-subtitle {
       margin: 14px 0 0;
@@ -796,6 +804,8 @@
       }
     }
 
+    /* 英文版不放部落格（文章都是中文） */
+    html[lang="en"] .zh-only { display: none !important; }
   </style>
 </head>
 <body id="top">
@@ -808,8 +818,8 @@
         <a href="how.html" data-i18n="nav_method">方法</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="about.html" aria-current="page" data-i18n="nav_about">關於</a>
-        <span class="nav-sep" aria-hidden="true">·</span>
-        <a href="blog/" data-i18n="nav_blog">部落格</a>
+        <span class="nav-sep zh-only" aria-hidden="true">·</span>
+        <a class="zh-only" href="blog/" data-i18n="nav_blog">部落格</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="index.html#contact" data-i18n="nav_contact">聯絡</a>
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
@@ -921,11 +931,11 @@
       </div>
     </section>
 
-    <section class="surface-dark writing-section" aria-labelledby="writing-heading">
+    <section class="surface-dark writing-section zh-only" aria-labelledby="writing-heading">
       <div class="container">
         <div data-reveal>
           <h2 class="section-title" id="writing-heading" data-i18n="writing_heading">寫過的</h2>
-          <p class="writing-intro" data-i18n="writing_intro">2010 到 2015 年寫在舊部落格的東西：大多是看完電影的心得，也有旅行和一些睡不著時的碎念。都搬過來了。</p>
+          <p class="writing-intro" data-i18n="writing_intro">2010 到 2015 年寫在舊部落格的東西：大多是看完電影的心得，也有旅行和照片。都搬過來了。</p>
           <ul class="writing-list">
             <li class="writing-item">
               <a class="writing-link" href="blog/2011-07-17-before-sunrise-before-sunset.html">
@@ -940,9 +950,9 @@
               </a>
             </li>
             <li class="writing-item">
-              <a class="writing-link" href="blog/2011-05-18.html">
-                <span class="writing-post-title">發現回來的路上</span>
-                <span class="writing-meta" data-i18n="writing_meta_3">隨筆・2011.05.18</span>
+              <a class="writing-link" href="blog/2011-12-11-midnight-in-paris.html">
+                <span class="writing-post-title">Midnight in Paris</span>
+                <span class="writing-meta" data-i18n="writing_meta_3">電影・2011.12.11</span>
               </a>
             </li>
           </ul>
@@ -1011,10 +1021,10 @@
           skill_3_title: '設計',
           skill_3_desc: '公共資訊設計與 UX。把複雜的規定和流程，整理成一般人一看就懂的畫面。',
           writing_heading: '寫過的',
-          writing_intro: '2010 到 2015 年寫在舊部落格的東西：大多是看完電影的心得，也有旅行和一些睡不著時的碎念。都搬過來了。',
+          writing_intro: '2010 到 2015 年寫在舊部落格的東西：大多是看完電影的心得，也有旅行和照片。都搬過來了。',
           writing_meta_1: '電影・2011.07.17',
           writing_meta_2: '旅行・2014.12.05',
-          writing_meta_3: '隨筆・2011.05.18',
+          writing_meta_3: '電影・2011.12.11',
           writing_all: '看所有文章 →',
           cta_heading: '想聊聊作品或合作授權？',
           cta_linkedin: '在 LinkedIn 聯絡我 →',
@@ -1054,10 +1064,10 @@
           skill_3_title: 'Design',
           skill_3_desc: 'Public information design and UX. Turning dense rules and procedures into something anyone can grasp at a glance.',
           writing_heading: 'Writing',
-          writing_intro: 'What I wrote on my old blog from 2010 to 2015—mostly film reviews, some travel, some late-night thoughts. Posts are in Chinese.',
+          writing_intro: 'What I wrote on my old blog from 2010 to 2015—mostly film reviews, some travel and photos. Posts are in Chinese.',
           writing_meta_1: 'Film · 2011.07.17',
           writing_meta_2: 'Travel · 2014.12.05',
-          writing_meta_3: 'Essay · 2011.05.18',
+          writing_meta_3: 'Film · 2011.12.11',
           writing_all: 'All posts →',
           cta_heading: 'Want to talk about work or licensing?',
           cta_linkedin: 'Connect on LinkedIn →',
@@ -1246,16 +1256,20 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  // NAME 不是照片：粒子排成「Vincent Lu」
+  const NAME = 'name';
   const PHOTOS = [
-    'assets/a-hallstatt.jpg',
-    'assets/a-venice.jpg',
-    'assets/a-lights.jpg',
-    'assets/a-sea.jpg'
+    'assets/a-hallstatt.webp',
+    NAME,
+    'assets/a-venice.webp',
+    'assets/a-lights.webp',
+    'assets/a-sea.webp'
   ];
 
   const INTRO_DURATION = 2200;
   const TRANSITION_DURATION = 2600;
   const STAY_DURATION = 6000;
+  const NAME_STAY_DURATION = 4500;
   const CROSSFADE_DURATION = 900;
   const REPULSE_RADIUS = 80;
   const REPULSE_RADIUS_SQ = REPULSE_RADIUS * REPULSE_RADIUS;
@@ -1303,6 +1317,7 @@
 
   const entries = PHOTOS.map((src) => ({
     src,
+    isName: src === NAME,
     status: 'pending', // 'pending' | 'loading' | 'loaded' | 'error'
     img: null,
     callbacks: null,
@@ -1346,6 +1361,9 @@
   let devW = 0;
   let devH = 0;
   let pSize = 1;
+  let fromZoom = 1;      // 轉場起點照片當下的推近倍率（對齊 <img> 的 scale）
+  let fromIsName = false;
+  let toIsName = false;
   let blockFull = 2; // 靜止時粒子鋪滿網格的邊長（裝置像素）
   let isMobile = false;
   let particleCount = 0;
@@ -1392,6 +1410,8 @@
   }
 
   function revealPhoto(imgEl, withZoom) {
+    if (!imgEl) return;
+    imgEl.style.transform = '';
     imgEl.classList.remove('is-zoom');
     void imgEl.offsetWidth;
     imgEl.classList.add('is-shown');
@@ -1405,7 +1425,9 @@
     const n = entries.length;
     for (let offset = 1; offset < n; offset++) {
       const idx = (fromIdx + offset) % n;
-      if (entries[idx].status !== 'error') return idx;
+      if (entries[idx].status === 'error') continue;
+      if (entries[idx].isName && useFallbackCrossfade) continue;
+      return idx;
     }
     return -1;
   }
@@ -1484,7 +1506,7 @@
 
   function getPhotoSample(idx) {
     const entry = entries[idx];
-    if (!entry || entry.status !== 'loaded' || !entry.img) return null;
+    if (!entry || entry.status !== 'loaded' || (!entry.img && !entry.isName)) return null;
     if (entry.sample) return entry.sample;
 
     offCanvas.width = cssW;
@@ -1492,8 +1514,8 @@
 
     // 依 object-fit: cover 與 object-position: center 計算繪製區域
     const img = entry.img;
-    const iw = img.naturalWidth;
-    const ih = img.naturalHeight;
+    const iw = img ? img.naturalWidth : 1;
+    const ih = img ? img.naturalHeight : 1;
     const scale = Math.max(cssW / iw, cssH / ih);
     const drawW = iw * scale;
     const drawH = ih * scale;
@@ -1501,7 +1523,22 @@
     const drawY = (cssH - drawH) * 0.5;
 
     offCtx.clearRect(0, 0, cssW, cssH);
-    offCtx.drawImage(img, drawX, drawY, drawW, drawH);
+    if (entry.isName) {
+      offCtx.fillStyle = '#1C1F21';
+      offCtx.fillRect(0, 0, cssW, cssH);
+      const fam = '"Cormorant Garamond", "Noto Serif TC", Georgia, serif';
+      let fs = Math.min(Math.round(cssW * (cssW < 700 ? 0.2 : 0.15)), Math.round(cssH * 0.34));
+      offCtx.font = '500 ' + fs + 'px ' + fam;
+      const mw = offCtx.measureText('Vincent Lu').width;
+      const maxW = cssW * 0.86;
+      if (mw > maxW) { fs = Math.floor(fs * maxW / mw); offCtx.font = '500 ' + fs + 'px ' + fam; }
+      offCtx.fillStyle = '#E9E9E6';
+      offCtx.textAlign = 'center';
+      offCtx.textBaseline = 'middle';
+      offCtx.fillText('Vincent Lu', cssW * 0.5, cssH * 0.42);
+    } else {
+      offCtx.drawImage(img, drawX, drawY, drawW, drawH);
+    }
 
     let pixels;
     try {
@@ -1524,9 +1561,13 @@
       const px = Math.min(cssW - 1, gridX[i] | 0);
       const py = Math.min(cssH - 1, gridY[i] | 0);
       const pIdx = (py * cssW + px) << 2;
-      const r = pixels[pIdx];
-      const g = pixels[pIdx + 1];
-      const b = pixels[pIdx + 2];
+      let r = pixels[pIdx];
+      let g = pixels[pIdx + 1];
+      let b = pixels[pIdx + 2];
+      // 名字裡約 12% 的粒子用品牌青色點綴
+      if (entry.isName && r > 120 && (((i * 2654435761) >>> 0) % 100) < 12) {
+        r = 111; g = 191; b = 203;
+      }
       rArr[i] = r;
       gArr[i] = g;
       bArr[i] = b;
@@ -1552,6 +1593,9 @@
 
   function prepareIntroParticles(sample) {
     const count = particleCount;
+    fromZoom = 1;
+    fromIsName = false;
+    toIsName = false;
     const invW = cssW > 0 ? 1 / cssW : 0;
     for (let i = 0; i < count; i++) {
       const gx = gridX[i];
@@ -1588,8 +1632,12 @@
     velY.fill(0);
   }
 
-  function prepareTransitionParticles(fromSample, toSample) {
+  function prepareTransitionParticles(fromSample, toSample, zoom) {
     const count = particleCount;
+    const z = zoom || 1;
+    const zcx = cssW * 0.5;
+    const zcy = cssH * 0.5;
+    fromZoom = z;
     const fromOrder = fromSample.order;
     const toOrder = toSample.order;
     const fr = fromSample.r;
@@ -1605,8 +1653,8 @@
       const sIdx = fromOrder[rank];
       const dIdx = toOrder[rank];
       const dx = gridX[dIdx];
-      srcX[rank] = gridX[sIdx];
-      srcY[rank] = gridY[sIdx];
+      srcX[rank] = zcx + (gridX[sIdx] - zcx) * z;
+      srcY[rank] = zcy + (gridY[sIdx] - zcy) * z;
       dstX[rank] = dx;
       dstY[rank] = gridY[dIdx];
 
@@ -1647,6 +1695,8 @@
     const ps = pSize;
     const le = isLittleEndian;
     const introMode = state === 'intro';
+    const nameBlock = Math.max(ps, Math.round(blockFull * 0.6)); // 名字用細一點的粒子，看得出顆粒
+    const fromBlock = Math.ceil(blockFull * fromZoom);
 
     const hasPtr = ptrActive && dtSec > 0;
     const mx = ptrX;
@@ -1752,8 +1802,8 @@
 
           // 起點與終點鋪滿網格（看起來是完整照片），飛行途中縮成細點
           let bs = ps;
-          if (t >= 1 || (t <= 0 && !introMode)) bs = blockFull;
-          else if (t <= 0) bs = ps;
+          if (t >= 1) bs = toIsName ? nameBlock : blockFull;
+          else if (t <= 0) bs = introMode ? ps : (fromIsName ? nameBlock : fromBlock);
           else if (introMode) {
             bs = t < 0.7 ? ps : Math.round(ps + (blockFull - ps) * (t - 0.7) / 0.3);
           } else {
@@ -1775,9 +1825,9 @@
 
   function finishParticlePhase() {
     rafId = null;
-    ptrActive = false;
     currentIdx = targetIdx;
-    activePhoto = targetEl;
+    if (targetEl) activePhoto = targetEl;
+    else revealTriggered = true;
     if (!revealTriggered) {
       revealTriggered = true;
       revealPhoto(targetEl, true);
@@ -1790,7 +1840,15 @@
 
   function tick(now) {
     rafId = null;
-    if (paused || (state !== 'intro' && state !== 'transition')) return;
+    const nameIdle = state === 'stay' && entries[currentIdx] && entries[currentIdx].isName;
+    if (paused || (state !== 'intro' && state !== 'transition' && !nameIdle)) return;
+    if (nameIdle) {
+      const dtIdle = Math.min(50, Math.max(0, now - lastFrameTime)) * 0.001;
+      lastFrameTime = now;
+      renderFrame(animDuration, dtIdle);
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
 
     const rawDt = now - lastFrameTime;
     lastFrameTime = now;
@@ -1823,6 +1881,10 @@
     stayElapsed = 0;
     pendingAdvance = false;
     clearStayTimer();
+    if (entries[currentIdx] && entries[currentIdx].isName && !paused && rafId === null) {
+      lastFrameTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
     if (autoAdvance && !paused) {
       scheduleStayTimer();
     }
@@ -1831,11 +1893,12 @@
   function scheduleStayTimer() {
     clearStayTimer();
     if (!autoAdvance || paused || state !== 'stay' || pendingAdvance) return;
-    const remaining = Math.max(0, STAY_DURATION - stayElapsed);
+    const stayFor = entries[currentIdx] && entries[currentIdx].isName ? NAME_STAY_DURATION : STAY_DURATION;
+    const remaining = Math.max(0, stayFor - stayElapsed);
     stayStartedAt = performance.now();
     stayTimerId = setTimeout(() => {
       stayTimerId = null;
-      stayElapsed = STAY_DURATION;
+      stayElapsed = Infinity;
       tryAdvance();
     }, remaining);
   }
@@ -1897,18 +1960,37 @@
       startCrossfade(nextIdx, !prefersReduced);
       return;
     }
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId); // 名字停留時的繪製迴圈
+      rafId = null;
+    }
 
+    fromIsName = entries[currentIdx].isName;
+    toIsName = entries[nextIdx].isName;
     const outgoing = activePhoto;
     const incoming = activePhoto === photoA ? photoB : photoA;
     targetIdx = nextIdx;
-    targetEl = incoming;
+    targetEl = toIsName ? null : incoming;
 
-    incoming.src = entries[nextIdx].src;
-    incoming.classList.remove('is-shown', 'is-zoom');
-    incoming.style.zIndex = '';
+    // 目前照片正在緩慢推近：讀出當下倍率，粒子從同樣大小開始，並把圖片凍結在這個倍率淡出
+    let zoom = 1;
+    if (!fromIsName && outgoing.classList.contains('is-shown')) {
+      const tf = getComputedStyle(outgoing).transform;
+      if (tf && tf !== 'none') {
+        try { zoom = new DOMMatrixReadOnly(tf).a || 1; } catch (e) { zoom = 1; }
+        outgoing.style.transform = tf;
+      }
+    }
+
+    if (!toIsName) {
+      incoming.src = entries[nextIdx].src;
+      incoming.classList.remove('is-shown', 'is-zoom');
+      incoming.style.zIndex = '';
+    }
     outgoing.style.zIndex = '';
+    hero.classList.toggle('is-name', toIsName);
 
-    prepareTransitionParticles(fromSample, toSample);
+    prepareTransitionParticles(fromSample, toSample, zoom);
     state = 'transition';
     animElapsed = 0;
     animDuration = TRANSITION_DURATION;
@@ -1978,6 +2060,20 @@
 
     entry.status = 'loading';
     entry.callbacks = onDone ? [onDone] : [];
+    if (entry.isName) {
+      // 名字要等字型載入（最多 2.5 秒），才能取樣
+      const ready = (document.fonts && document.fonts.load)
+        ? Promise.race([document.fonts.load('500 120px "Cormorant Garamond"'), new Promise((r) => setTimeout(r, 2500))])
+        : Promise.resolve();
+      ready.catch(() => {}).then(() => {
+        entry.status = 'loaded';
+        const cbs = entry.callbacks;
+        entry.callbacks = null;
+        for (let i = 0; i < cbs.length; i++) cbs[i](true);
+        handlePhotoResolved();
+      });
+      return;
+    }
     const img = new Image();
 
     const fail = () => {
@@ -2082,6 +2178,10 @@
         rafId = null;
       }
     } else if (state === 'stay') {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       if (stayTimerId !== null) {
         clearStayTimer();
         stayElapsed += Math.max(0, performance.now() - stayStartedAt);
@@ -2101,7 +2201,11 @@
         rafId = requestAnimationFrame(tick);
       }
     } else if (state === 'stay') {
-      if (pendingAdvance || (autoAdvance && stayElapsed >= STAY_DURATION)) {
+      if (entries[currentIdx] && entries[currentIdx].isName && rafId === null) {
+        lastFrameTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+      if (pendingAdvance || (autoAdvance && stayElapsed === Infinity)) {
         tryAdvance();
       } else if (autoAdvance) {
         scheduleStayTimer();
@@ -2159,6 +2263,9 @@
       otherEl.classList.remove('is-shown', 'is-zoom');
       otherEl.style.zIndex = '';
 
+      if (!targetEl) {
+        currentIdx = targetIdx;
+      } else {
       targetEl.style.zIndex = '';
       if (targetEl.getAttribute('src') !== entries[targetIdx].src) {
         targetEl.src = entries[targetIdx].src;
@@ -2169,9 +2276,10 @@
         targetEl.classList.add('is-zoom');
       }
 
-      heroMeta.classList.add('is-ready');
       activePhoto = targetEl;
       currentIdx = targetIdx;
+      }
+      heroMeta.classList.add('is-ready');
     }
 
     if (!rebuildGrid()) return;
@@ -2183,7 +2291,8 @@
       return;
     }
 
-    prepareTransitionParticles(sample, sample);
+    fromIsName = toIsName = entries[currentIdx].isName;
+    prepareTransitionParticles(sample, sample, 1);
     animDuration = 1;
     renderFrame(1, 0);
 
@@ -2204,7 +2313,8 @@
     });
 
     const updatePointer = (e) => {
-      if (state !== 'intro' && state !== 'transition') return;
+      const nameIdle = state === 'stay' && entries[currentIdx] && entries[currentIdx].isName;
+      if (state !== 'intro' && state !== 'transition' && !nameIdle) return;
       const rect = hero.getBoundingClientRect();
       ptrX = e.clientX - rect.left;
       ptrY = e.clientY - rect.top;

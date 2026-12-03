@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Homie 作業通｜Vincent Lu</title>
   <meta name="description" content="給家長的作業小幫手。拍一張照，AI 逐題批閱；還沒寫的題目先給提示，想過之後才看答案。沒有後端伺服器，照片直接送到家長選的 AI 服務。">
   <link rel="canonical" href="https://ching-ming-lu.github.io/homie.html">
@@ -15,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -728,6 +731,8 @@
         transform: none;
       }
     }
+    /* 英文版不放部落格（文章都是中文） */
+    html[lang="en"] .zh-only { display: none !important; }
   </style>
 </head>
 <body id="top">
@@ -740,8 +745,8 @@
         <a href="how.html" data-i18n="nav_method">方法</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="about.html" data-i18n="nav_about">關於</a>
-        <span class="nav-sep" aria-hidden="true">·</span>
-        <a href="blog/" data-i18n="nav_blog">部落格</a>
+        <span class="nav-sep zh-only" aria-hidden="true">·</span>
+        <a class="zh-only" href="blog/" data-i18n="nav_blog">部落格</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="index.html#contact" data-i18n="nav_contact">聯絡</a>
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
@@ -763,7 +768,7 @@
         <figure class="hero-figure" data-reveal>
           <img
             class="hero-image"
-            src="assets/homie-flow.jpg"
+            src="assets/homie-flow.webp"
             width="1600"
             height="1200"
             alt="左邊是一張二年級數學學習單，右邊手機上的 Homie 已經批改完：第 3 題要訂正，第 6 題還沒寫、可以按「給我提示」"
@@ -861,11 +866,11 @@
       <div class="container">
         <div class="metrics-grid" data-reveal>
           <div class="metric-item">
-            <p class="metric-value">32</p>
+            <p class="metric-value">33</p>
             <p class="metric-label" data-i18n="metric_1_label">個版本</p>
           </div>
           <div class="metric-item">
-            <p class="metric-value">346</p>
+            <p class="metric-value">352</p>
             <p class="metric-label" data-i18n="metric_2_label">項自動測試</p>
           </div>
           <div class="metric-item">
