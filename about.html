@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於｜Vincent Lu 呂璟明</title>
+  <meta name="description" content="拍過微電影、十年公部門設計與傳播經驗，現在用 AI 製作開源小工具。從說故事、公共資訊設計到 AI 協作開發，認識 Vincent Lu 呂璟明的經歷與筆記。">
+  <meta property="og:title" content="關於｜Vincent Lu 呂璟明">
+  <meta property="og:description" content="拍過微電影、十年公部門設計與傳播經驗，現在用 AI 製作開源小工具。認識 Vincent Lu 呂璟明的經歷與筆記。">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://ching-ming-lu.github.io/about.html">
+  <meta property="og:image" content="https://ching-ming-lu.github.io/assets/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ching-ming-lu.github.io/about.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Vincent Lu",
+    "alternateName": ["呂璟明", "Ching-Ming Lu"],
+    "url": "https://ching-ming-lu.github.io/",
+    "image": "https://ching-ming-lu.github.io/assets/hero.jpg",
+    "sameAs": [
+      "https://www.linkedin.com/in/ching-ming-lu/",
+      "https://github.com/ching-ming-lu"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-light: #F6F5F2;
+      --bg-dark: #1C1F21;
+      --text-dark: #1E1E1E;
+      --text-dark-muted: rgba(30, 30, 30, 0.72);
+      --text-light: #E9E9E6;
+      --text-light-muted: rgba(233, 233, 230, 0.74);
+      --accent-light: #05788C;
+      --accent-dark: #6FBFCB;
+
+      --border-light: rgba(30, 30, 30, 0.14);
+      --border-dark: rgba(233, 233, 230, 0.16);
+      --header-scrolled-bg: rgba(246, 245, 242, 0.94);
+      --surface-dark-subtle: rgba(233, 233, 230, 0.03);
+      --surface-light-subtle: rgba(30, 30, 30, 0.04);
+
+      --font-serif: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --container-max: 1160px;
+      --gutter-mobile: 20px;
+      --gutter-desktop: 40px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    .lang-toggle:focus-visible,
+    .hero-hint:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 3px;
+    }
+
+    .surface-dark a:focus-visible,
+    .site-header:not(.is-scrolled) a:focus-visible,
+    .site-header:not(.is-scrolled) .lang-toggle:focus-visible,
+    .hero-hint:focus-visible {
+      outline-color: var(--accent-dark);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter-mobile);
+    }
+
+    /* Header (starts light-on-dark over hero, switches to how.html light style after scroll) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      color: var(--text-light);
+      background-color: rgba(28, 31, 33, 0.34);
+      border-bottom: 1px solid rgba(233, 233, 230, 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .site-header.is-scrolled {
+      color: var(--text-dark);
+      background-color: var(--header-scrolled-bg);
+      border-bottom-color: var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.25s ease;
+    }
+
+    .brand:hover {
+      color: var(--accent-dark);
+    }
+
+    .site-header.is-scrolled .brand:hover {
+      color: var(--accent-light);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      min-width: 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      white-space: nowrap;
+      padding-block: 6px;
+      padding-inline: 2px;
+      transition: color 0.25s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+      color: var(--accent-dark);
+    }
+
+    .site-header.is-scrolled .site-nav a:hover,
+    .site-header.is-scrolled .site-nav a[aria-current="page"] {
+      color: var(--accent-light);
+    }
+
+    .site-nav a[aria-current="page"] {
+      position: relative;
+      font-weight: 500;
+    }
+
+    .site-nav a[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      bottom: 2px;
+      height: 1px;
+      background-color: currentColor;
+    }
+
+    .nav-sep {
+      opacity: 0.45;
+      user-select: none;
+    }
+
+    .lang-toggle {
+      appearance: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      margin-left: 2px;
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .site-header.is-scrolled .lang-toggle {
+      border-color: var(--border-light);
+    }
+
+    .lang-toggle:hover {
+      color: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .site-header.is-scrolled .lang-toggle:hover {
+      color: var(--accent-light);
+      border-color: var(--accent-light);
+    }
+
+    @media (max-width: 479px) {
+      .header-inner {
+        gap: 6px;
+      }
+
+      .brand {
+        font-size: 0.95rem;
+        letter-spacing: 0.01em;
+      }
+
+      .site-nav {
+        gap: 2px;
+        font-size: 0.6875rem;
+        letter-spacing: 0;
+      }
+
+      .site-nav a {
+        padding-inline: 1px;
+      }
+
+      .site-nav a[aria-current="page"]::after {
+        left: 1px;
+        right: 1px;
+      }
+
+      .lang-toggle {
+        font-size: 0.65rem;
+        letter-spacing: 0.02em;
+        padding: 3px 6px;
+        margin-left: 2px;
+      }
+
+      html[lang="en"] .site-nav {
+        gap: 1px;
+        font-size: 0.625rem;
+      }
+
+      html[lang="en"] .lang-toggle {
+        font-size: 0.5625rem;
+        padding: 3px 5px;
+        margin-left: 2px;
+      }
+    }
+
+    /* Surfaces & Common Typography */
+    .surface-light {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .surface-dark {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: 0.06em;
+    }
+
+    .text-link {
+      display: inline-block;
+      color: var(--accent-light);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding-bottom: 3px;
+      border-bottom: 1px solid currentColor;
+      transition: opacity 0.25s ease;
+    }
+
+    .surface-dark .text-link {
+      color: var(--accent-dark);
+    }
+
+    .text-link:hover {
+      opacity: 0.72;
+    }
+
+    /* 1. Particle Hero (Dark) */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 560px;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(28, 31, 33, 0.22) 0%,
+        rgba(28, 31, 33, 0) 24%,
+        rgba(28, 31, 33, 0) 64%,
+        rgba(28, 31, 33, 0.56) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: clamp(44px, 11svh, 112px);
+      text-align: center;
+    }
+
+    /* Visually hidden when canvas renders the name; shown in prefers-reduced-motion */
+    .hero-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hero-meta {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-meta.is-ready {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--text-light);
+      text-shadow: 0 1px 14px rgba(28, 31, 33, 0.85);
+    }
+
+    .hero-hint {
+      appearance: none;
+      background: rgba(28, 31, 33, 0.42);
+      border: 1px solid rgba(233, 233, 230, 0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: var(--text-light-muted);
+      font-family: inherit;
+      font-size: 0.78125rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      pointer-events: auto;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .hero-hint:hover {
+      color: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    /* 2. Who I Am (Light) */
+    .who-section {
+      padding-block: 80px;
+    }
+
+    .who-body {
+      margin-top: 28px;
+      max-width: 720px;
+    }
+
+    .who-body p {
+      margin: 0;
+      font-size: 1.03125rem;
+      line-height: 1.95;
+      color: var(--text-dark);
+    }
+
+    .who-body p + p {
+      margin-top: 24px;
+      color: var(--text-dark-muted);
+    }
+
+    /* 3. One Thread (Dark) */
+    .thread-section {
+      padding-block: 80px;
+    }
+
+    .thread-subtitle {
+      margin: 16px 0 0;
+      max-width: 680px;
+      font-size: 1.03125rem;
+      line-height: 1.85;
+      color: var(--text-light-muted);
+    }
+
+    .thread-list {
+      position: relative;
+      margin: 48px 0 0;
+      padding: 0 0 0 36px;
+      list-style: none;
+      max-width: 760px;
+    }
+
+    .thread-track,
+    .thread-line {
+      position: absolute;
+      left: 4px;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      pointer-events: none;
+    }
+
+    .thread-track {
+      background-color: rgba(233, 233, 230, 0.12);
+    }
+
+    .thread-line {
+      background-color: var(--accent-dark);
+      transform-origin: top;
+      transform: scaleY(0);
+      will-change: transform;
+    }
+
+    .thread-item {
+      position: relative;
+      padding-bottom: 40px;
+    }
+
+    .thread-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .thread-dot {
+      position: absolute;
+      left: -36px;
+      top: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent-dark);
+      box-shadow: 0 0 0 4px var(--bg-dark);
+    }
+
+    .thread-year {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-dark);
+    }
+
+    .thread-role {
+      margin: 8px 0 0;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text-light);
+    }
+
+    .thread-desc {
+      margin: 4px 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--text-light-muted);
+    }
+
+    /* 4. What I Do (Light) */
+    .skills-section {
+      padding-block: 80px;
+    }
+
+    .skills-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .skill-card {
+      min-width: 0;
+      padding: 28px 24px;
+      background-color: var(--surface-light-subtle);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-num {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--accent-light);
+    }
+
+    .skill-title {
+      margin: 20px 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text-dark);
+    }
+
+    .skill-desc {
+      margin: 14px 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      color: var(--text-dark-muted);
+    }
+
+    /* 5. Writing (Dark) */
+    .writing-section {
+      padding-block: 80px;
+    }
+
+    .writing-intro {
+      margin: 16px 0 0;
+      max-width: 680px;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text-light-muted);
+    }
+
+    .writing-list {
+      margin: 40px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .writing-item {
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .writing-link {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-block: 22px;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .writing-post-title {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text-light);
+      transition: color 0.25s ease;
+    }
+
+    .writing-link:hover .writing-post-title {
+      color: var(--accent-dark);
+    }
+
+    .writing-meta {
+      font-size: 0.84375rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--text-light-muted);
+    }
+
+    .writing-all {
+      margin-top: 32px;
+    }
+
+    /* 6. Closing CTA (Light) */
+    .cta-section {
+      padding-block: 84px;
+    }
+
+    .cta-links {
+      margin-top: 28px;
+    }
+
+    .cta-back-wrap {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* 7. Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-dark);
+      padding-block: 32px;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      color: var(--text-light-muted);
+    }
+
+    /* Subtle Reveal */
+    html.js-reveal [data-reveal] {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    html.js-reveal [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: var(--gutter-desktop);
+      }
+
+      .header-inner {
+        min-height: 68px;
+      }
+
+      .brand {
+        font-size: 1.35rem;
+      }
+
+      .site-nav {
+        gap: 12px;
+        font-size: 0.9rem;
+      }
+
+      .lang-toggle {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+        margin-left: 4px;
+      }
+
+      .who-section,
+      .thread-section,
+      .skills-section,
+      .writing-section {
+        padding-block: 112px;
+      }
+
+      .who-body {
+        margin-top: 36px;
+      }
+
+      .thread-list {
+        margin-top: 56px;
+        padding-left: 48px;
+      }
+
+      .thread-dot {
+        left: -48px;
+        top: 10px;
+      }
+
+      .thread-item {
+        padding-bottom: 48px;
+      }
+
+      .skills-grid {
+        margin-top: 48px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .skill-card {
+        padding: 32px 28px;
+      }
+
+      .writing-list {
+        margin-top: 48px;
+      }
+
+      .writing-link {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        padding-block: 24px;
+      }
+
+      .writing-meta {
+        flex-shrink: 0;
+      }
+
+      .cta-section {
+        padding-block: 116px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      .hero {
+        cursor: default;
+      }
+
+      .hero-scrim {
+        background: rgba(28, 31, 33, 0.42);
+      }
+
+      .hero-content {
+        justify-content: center;
+        padding-bottom: 0;
+      }
+
+      .hero-title {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: clamp(3rem, 16vw, 10rem);
+        line-height: 1.05;
+        letter-spacing: 0.02em;
+        color: var(--text-light);
+        text-shadow: 0 2px 24px rgba(28, 31, 33, 0.72);
+      }
+
+      .hero-meta {
+        margin-top: 22px;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .hero-hint {
+        display: none;
+      }
+
+      .thread-line {
+        transform: scaleY(1) !important;
+      }
+
+      html.js-reveal [data-reveal] {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) and (max-width: 699px) {
+      .hero-title {
+        font-size: clamp(2.5rem, 17vw, 4.5rem);
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Vincent Lu</a>
+      <nav class="site-nav" aria-label="主導覽" data-i18n-aria="nav_aria">
+        <a href="index.html#work" data-i18n="nav_work">作品</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a href="how.html" data-i18n="nav_method">方法</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a href="about.html" aria-current="page" data-i18n="nav_about">關於</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a href="blog/" data-i18n="nav_blog">部落格</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a href="index.html#contact" data-i18n="nav_contact">聯絡</a>
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="surface-dark hero" id="hero" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title" id="hero-title">Vincent Lu</h1>
+        <div class="hero-meta" id="hero-meta">
+          <p class="hero-subtitle" data-i18n="hero_subtitle">影像 × 設計 × AI</p>
+          <button type="button" class="hero-hint" id="hero-hint" data-i18n="hero_hint_photo">點一下，看回照片</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-light who-section" aria-labelledby="who-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="who-heading" data-i18n="who_heading">我是誰</h2>
+          <div class="who-body">
+            <p data-i18n="who_p1">拍過微電影、在公部門做了十年的設計與傳播，相信好的設計能讓公共資訊更好懂。現在我用 AI 做一些小工具，先解決自己家裡的問題，再開源分享給有同樣需求的人。</p>
+            <p data-i18n="who_p2">國立嘉義大學美術系畢業。攝影作品入選 2022 IPA 國際攝影獎；影像作品拿過農委會農村樂活影片首獎、美濃田園音樂節微電影銅牌。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-dark thread-section" id="thread-section" aria-labelledby="thread-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="thread-heading" data-i18n="thread_heading">一條線</h2>
+          <p class="thread-subtitle" data-i18n="thread_subtitle">從說故事、到讓資訊好懂、到做出工具，其實是同一件事。</p>
+        </div>
+        <ol class="thread-list" id="thread-list">
+          <div class="thread-track" aria-hidden="true"></div>
+          <div class="thread-line" id="thread-line" aria-hidden="true"></div>
+
+          <li class="thread-item" data-reveal>
+            <span class="thread-dot" aria-hidden="true"></span>
+            <time class="thread-year" datetime="2009">2009</time>
+            <p class="thread-role" data-i18n="tl_2009_title">影像編劇</p>
+            <p class="thread-desc" data-i18n="tl_2009_desc">為微電影寫劇本。</p>
+          </li>
+
+          <li class="thread-item" data-reveal>
+            <span class="thread-dot" aria-hidden="true"></span>
+            <time class="thread-year" datetime="2012">2012</time>
+            <p class="thread-role" data-i18n="tl_2012_title">導演</p>
+            <p class="thread-desc" data-i18n="tl_2012_desc">拍片，學會用畫面說故事。</p>
+          </li>
+
+          <li class="thread-item" data-reveal>
+            <span class="thread-dot" aria-hidden="true"></span>
+            <time class="thread-year" datetime="2015">2015</time>
+            <p class="thread-role" data-i18n="tl_2015_title">臺北市政府</p>
+            <p class="thread-desc" data-i18n="tl_2015_desc">技術職，參與施政報告美感提升與市政直播。</p>
+          </li>
+
+          <li class="thread-item" data-reveal>
+            <span class="thread-dot" aria-hidden="true"></span>
+            <time class="thread-year" datetime="2019">2019</time>
+            <p class="thread-role" data-i18n="tl_2019_title">地方政府</p>
+            <p class="thread-desc" data-i18n="tl_2019_desc">設計職，做公共資訊設計與傳播。</p>
+          </li>
+
+          <li class="thread-item" data-reveal>
+            <span class="thread-dot" aria-hidden="true"></span>
+            <time class="thread-year" datetime="2026">2026</time>
+            <p class="thread-role" data-i18n="tl_2026_title">用 AI 做產品</p>
+            <p class="thread-desc" data-i18n="tl_2026_desc">Homie 作業通、智帳，一個人和 AI 分工完成。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="surface-light skills-section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="skills-heading" data-i18n="skills_heading">我會的事</h2>
+          <div class="skills-grid">
+            <article class="skill-card">
+              <span class="skill-num">01</span>
+              <h3 class="skill-title" data-i18n="skill_1_title">影像</h3>
+              <p class="skill-desc" data-i18n="skill_1_desc">編劇、導演、攝影。用畫面說故事，知道觀眾的視線會先看哪裡。</p>
+            </article>
+
+            <article class="skill-card">
+              <span class="skill-num">02</span>
+              <h3 class="skill-title" data-i18n="skill_2_title">設計</h3>
+              <p class="skill-desc" data-i18n="skill_2_desc">公共資訊設計與 UX。把複雜的規定和流程，變成一般人一看就懂的畫面。</p>
+            </article>
+
+            <article class="skill-card">
+              <span class="skill-num">03</span>
+              <h3 class="skill-title" data-i18n="skill_3_title">AI 協作</h3>
+              <p class="skill-desc" data-i18n="skill_3_desc">規劃、審查、驗證。讓 AI 起草和寫程式，我負責判斷對不對、好不好。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-dark writing-section" aria-labelledby="writing-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="writing-heading" data-i18n="writing_heading">最近寫的</h2>
+          <p class="writing-intro" data-i18n="writing_intro">新文章會寫用 AI 做產品的過程，以及影像和設計筆記。舊部落格 2010–2015 年的文章也搬過來了。</p>
+          <ul class="writing-list">
+            <li class="writing-item">
+              <a class="writing-link" href="blog/2015-01-07-london-pass-72hr-2014.html">
+                <span class="writing-post-title">London Pass 72hr 2014 攻略!!</span>
+                <span class="writing-meta" data-i18n="writing_meta_1">旅行・2015.01.07</span>
+              </a>
+            </li>
+            <li class="writing-item">
+              <a class="writing-link" href="blog/2014-12-06-vienna-part-2.html">
+                <span class="writing-post-title">Vienna 維也納 美食分享 Part 2</span>
+                <span class="writing-meta" data-i18n="writing_meta_2">旅行・2014.12.06</span>
+              </a>
+            </li>
+            <li class="writing-item">
+              <a class="writing-link" href="blog/2014-12-05-vienna-part-1.html">
+                <span class="writing-post-title">Vienna 維也納 美食分享 part 1</span>
+                <span class="writing-meta" data-i18n="writing_meta_3">旅行・2014.12.05</span>
+              </a>
+            </li>
+          </ul>
+          <div class="writing-all">
+            <a class="text-link" href="blog/" data-i18n="writing_all">看所有文章 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-light cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="cta-heading" data-i18n="cta_heading">想聊聊作品或合作授權？</h2>
+          <div class="cta-links">
+            <a class="text-link" href="https://www.linkedin.com/in/ching-ming-lu/" target="_blank" rel="noopener" data-i18n="cta_linkedin">在 LinkedIn 聯絡我 →</a>
+          </div>
+          <div class="cta-back-wrap">
+            <a class="text-link" href="index.html" data-i18n="cta_home">← 回到首頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="surface-dark site-footer">
+    <div class="container">
+      <p class="footer-copy">© 2026 Vincent Lu · 呂璟明 · Ching-Ming Lu</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var I18N = {
+        zh: {
+          meta_title: '關於｜Vincent Lu 呂璟明',
+          meta_description: '拍過微電影、十年公部門設計與傳播經驗，現在用 AI 製作開源小工具。從說故事、公共資訊設計到 AI 協作開發，認識 Vincent Lu 呂璟明的經歷與筆記。',
+          nav_aria: '主導覽',
+          nav_work: '作品',
+          nav_method: '方法',
+          nav_about: '關於',
+          nav_blog: '部落格',
+          nav_contact: '聯絡',
+          hero_subtitle: '影像 × 設計 × AI',
+          hero_hint_photo: '點一下，看回照片',
+          hero_hint_name: '點一下，看回名字',
+          who_heading: '我是誰',
+          who_p1: '拍過微電影、在公部門做了十年的設計與傳播，相信好的設計能讓公共資訊更好懂。現在我用 AI 做一些小工具，先解決自己家裡的問題，再開源分享給有同樣需求的人。',
+          who_p2: '國立嘉義大學美術系畢業。攝影作品入選 2022 IPA 國際攝影獎；影像作品拿過農委會農村樂活影片首獎、美濃田園音樂節微電影銅牌。',
+          thread_heading: '一條線',
+          thread_subtitle: '從說故事、到讓資訊好懂、到做出工具，其實是同一件事。',
+          tl_2009_title: '影像編劇',
+          tl_2009_desc: '為微電影寫劇本。',
+          tl_2012_title: '導演',
+          tl_2012_desc: '拍片，學會用畫面說故事。',
+          tl_2015_title: '臺北市政府',
+          tl_2015_desc: '技術職，參與施政報告美感提升與市政直播。',
+          tl_2019_title: '地方政府',
+          tl_2019_desc: '設計職，做公共資訊設計與傳播。',
+          tl_2026_title: '用 AI 做產品',
+          tl_2026_desc: 'Homie 作業通、智帳，一個人和 AI 分工完成。',
+          skills_heading: '我會的事',
+          skill_1_title: '影像',
+          skill_1_desc: '編劇、導演、攝影。用畫面說故事，知道觀眾的視線會先看哪裡。',
+          skill_2_title: '設計',
+          skill_2_desc: '公共資訊設計與 UX。把複雜的規定和流程，變成一般人一看就懂的畫面。',
+          skill_3_title: 'AI 協作',
+          skill_3_desc: '規劃、審查、驗證。讓 AI 起草和寫程式，我負責判斷對不對、好不好。',
+          writing_heading: '最近寫的',
+          writing_intro: '新文章會寫用 AI 做產品的過程，以及影像和設計筆記。舊部落格 2010–2015 年的文章也搬過來了。',
+          writing_meta_1: '旅行・2015.01.07',
+          writing_meta_2: '旅行・2014.12.06',
+          writing_meta_3: '旅行・2014.12.05',
+          writing_all: '看所有文章 →',
+          cta_heading: '想聊聊作品或合作授權？',
+          cta_linkedin: '在 LinkedIn 聯絡我 →',
+          cta_home: '← 回到首頁'
+        },
+        en: {
+          meta_title: 'About | Vincent Lu',
+          meta_description: 'From directing short films and ten years in public-sector design and communications to building open-source tools with AI. About Vincent Lu (Ching-Ming Lu).',
+          nav_aria: 'Primary navigation',
+          nav_work: 'Work',
+          nav_method: 'Process',
+          nav_about: 'About',
+          nav_blog: 'Blog',
+          nav_contact: 'Contact',
+          hero_subtitle: 'Film × Design × AI',
+          hero_hint_photo: 'Tap to see the photo',
+          hero_hint_name: 'Tap to see the name',
+          who_heading: 'Who I am',
+          who_p1: 'I’ve directed short films and spent ten years in public-sector design and communications, driven by the belief that good design makes public information easier to understand. Today I build small tools with AI—first to solve problems for my own family, then open-sourced for anyone who needs them.',
+          who_p2: 'B.F.A. from National Chiayi University. My photography was selected for the 2022 International Photography Awards (IPA), and my films have won First Prize in the Council of Agriculture’s Rural Living Video Contest and Bronze at the Meinong Countryside Music Festival.',
+          thread_heading: 'One thread',
+          thread_subtitle: 'From telling stories, to making information clear, to building tools—it has always been the same thread.',
+          tl_2009_title: 'Screenwriting',
+          tl_2009_desc: 'Wrote scripts for short films.',
+          tl_2012_title: 'Directing',
+          tl_2012_desc: 'Made films and learned how to tell stories visually.',
+          tl_2015_title: 'Taipei City Government',
+          tl_2015_desc: 'Technical specialist—helped elevate the visual design of policy reports and municipal livestreams.',
+          tl_2019_title: 'Local Government',
+          tl_2019_desc: 'Designer—focused on public information design and communications.',
+          tl_2026_title: 'Building products with AI',
+          tl_2026_desc: 'Built Homie and SmartLedger solo in collaboration with AI.',
+          skills_heading: 'What I do',
+          skill_1_title: 'Film',
+          skill_1_desc: 'Screenwriting, directing, and photography. Telling stories through framing—knowing where a viewer’s eye lands first.',
+          skill_2_title: 'Design',
+          skill_2_desc: 'Public information design and UX. Turning dense rules and procedures into interfaces anyone can grasp at a glance.',
+          skill_3_title: 'AI Collaboration',
+          skill_3_desc: 'Planning, review, and verification. Letting AI draft and code while I judge accuracy, quality, and intent.',
+          writing_heading: 'Writing',
+          writing_intro: 'New posts will cover building products with AI, alongside notes on film and design. Older posts from my 2010–2015 blog have also been archived here. Posts are in Chinese.',
+          writing_meta_1: 'Travel · 2015.01.07',
+          writing_meta_2: 'Travel · 2014.12.06',
+          writing_meta_3: 'Travel · 2014.12.05',
+          writing_all: 'All posts →',
+          cta_heading: 'Want to talk about work or licensing?',
+          cta_linkedin: 'Connect on LinkedIn →',
+          cta_home: '← Back to home'
+        }
+      };
+
+      var STORAGE_KEY = 'pf_lang';
+      var currentLang = 'zh';
+      var metaDesc = document.querySelector('meta[name="description"]');
+      var ogTitle = document.querySelector('meta[property="og:title"]');
+      var ogDesc = document.querySelector('meta[property="og:description"]');
+      var langToggle = document.getElementById('lang-toggle');
+
+      function getSavedLanguage() {
+        try {
+          var saved = window.localStorage.getItem(STORAGE_KEY);
+          if (saved === 'zh' || saved === 'en') {
+            return saved;
+          }
+        } catch (e) {
+          // ignore storage access errors
+        }
+        return null;
+      }
+
+      function saveLanguage(lang) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {
+          // ignore storage access errors
+        }
+      }
+
+      function getInitialLanguage() {
+        var saved = getSavedLanguage();
+        if (saved) return saved;
+        var navLang = '';
+        try {
+          navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+        } catch (e) {
+          navLang = '';
+        }
+        return navLang.indexOf('zh') === 0 ? 'zh' : 'en';
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'zh';
+        var dict = I18N[currentLang];
+
+        document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-Hant-TW';
+        document.title = dict.meta_title;
+        if (metaDesc) metaDesc.setAttribute('content', dict.meta_description);
+        if (ogTitle) ogTitle.setAttribute('content', dict.meta_title);
+        if (ogDesc) ogDesc.setAttribute('content', dict.meta_description);
+
+        var textEls = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < textEls.length; i++) {
+          var el = textEls[i];
+          var key = el.getAttribute('data-i18n');
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        }
+
+        var ariaEls = document.querySelectorAll('[data-i18n-aria]');
+        for (var k = 0; k < ariaEls.length; k++) {
+          var ariaEl = ariaEls[k];
+          var ariaKey = ariaEl.getAttribute('data-i18n-aria');
+          if (Object.prototype.hasOwnProperty.call(dict, ariaKey)) {
+            ariaEl.setAttribute('aria-label', dict[ariaKey]);
+          }
+        }
+
+        if (langToggle) {
+          if (currentLang === 'zh') {
+            langToggle.textContent = 'EN';
+            langToggle.setAttribute('aria-label', 'Switch to English');
+          } else {
+            langToggle.textContent = '中文';
+            langToggle.setAttribute('aria-label', '切換為中文');
+          }
+        }
+      }
+
+      applyLanguage(getInitialLanguage());
+
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          var nextLang = currentLang === 'zh' ? 'en' : 'zh';
+          applyLanguage(nextLang);
+          saveLanguage(nextLang);
+        });
+      }
+
+      // Header transitions back to light style after scrolling past the dark hero
+      var header = document.getElementById('site-header');
+      var hero = document.getElementById('hero');
+      function updateHeader() {
+        if (!header || !hero) return;
+        var heroBottom = hero.getBoundingClientRect().bottom;
+        var headerH = header.offsetHeight || 64;
+        header.classList.toggle('is-scrolled', heroBottom <= headerH + 4);
+      }
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      window.addEventListener('resize', updateHeader, { passive: true });
+
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll-drawn timeline ("一條線")
+      var threadList = document.getElementById('thread-list');
+      var threadLine = document.getElementById('thread-line');
+      var lineTicking = false;
+
+      function updateThreadLine() {
+        lineTicking = false;
+        if (!threadList || !threadLine || prefersReduced) return;
+        var rect = threadList.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var startY = vh * 0.78;
+        var endY = vh * 0.66;
+        var span = Math.max(1, rect.height + (startY - endY));
+        var progress = (startY - rect.top) / span;
+        if (progress < 0) progress = 0;
+        if (progress > 1) progress = 1;
+        threadLine.style.transform = 'scaleY(' + progress.toFixed(4) + ')';
+      }
+
+      function requestLineUpdate() {
+        if (lineTicking || prefersReduced) return;
+        lineTicking = true;
+        window.requestAnimationFrame(updateThreadLine);
+      }
+
+      if (threadLine) {
+        if (prefersReduced) {
+          threadLine.style.transform = 'scaleY(1)';
+        } else {
+          updateThreadLine();
+          window.addEventListener('scroll', requestLineUpdate, { passive: true });
+          window.addEventListener('resize', requestLineUpdate, { passive: true });
+        }
+      }
+
+      // Reveal animation
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-reveal');
+        var targets = document.querySelectorAll('[data-reveal]');
+        var revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.08,
+          rootMargin: '0px 0px -24px 0px'
+        });
+
+        targets.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+
+        setTimeout(function () {
+          targets.forEach(function (el) { el.classList.add('is-visible'); });
+        }, 3000);
+      }
+
+      // Particle Hero
+      var canvas = document.getElementById('hero-canvas');
+      var heroMeta = document.getElementById('hero-meta');
+      var heroHint = document.getElementById('hero-hint');
+      if (!hero || !canvas) return;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      var FOCUS_MS = 1800;
+      var HOLD_MS = 1400;
+      var MORPH_MS = 1850;
+      var MOUSE_R = 90;
+      var MOUSE_R_SQ = MOUSE_R * MOUSE_R;
+
+      var PHASE_FOCUS = 0;
+      var PHASE_HOLD = 1;
+      var PHASE_MORPH = 2;
+      var PHASE_IDLE = 3;
+
+      var viewW = 0;
+      var viewH = 0;
+      var dpr = 1;
+      var particles = [];
+      var textBuckets = { ambLight: [], ambAccent: [], txtLight: [], txtAccent: [] };
+      var loadedImg = null;
+      var imageFailed = false;
+      var fontReady = false;
+      var textTargetsAssigned = false;
+
+      var phase = PHASE_FOCUS;
+      var phaseElapsed = 0;
+      var currentShape = 'photo';
+      var introCompleted = false;
+
+      var rafId = 0;
+      var lastTime = 0;
+      var isInView = true;
+      var isPageVisible = !document.hidden;
+
+      var pointerActive = false;
+      var pointerX = -9999;
+      var pointerY = -9999;
+      var downX = 0;
+      var downY = 0;
+      var movedDuringClick = false;
+
+      function easeOutCubic(t) {
+        var u = 1 - t;
+        return 1 - u * u * u;
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5
+          ? 4 * t * t * t
+          : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function drawCoverToCanvas(targetCtx, w, h, img) {
+        if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+          var imgRatio = img.naturalWidth / img.naturalHeight;
+          var viewRatio = w / h;
+          var drawW, drawH, offsetX, offsetY;
+          if (viewRatio > imgRatio) {
+            drawW = w;
+            drawH = w / imgRatio;
+            offsetX = 0;
+            offsetY = (h - drawH) * 0.5;
+          } else {
+            drawH = h;
+            drawW = h * imgRatio;
+            offsetX = (w - drawW) * 0.5;
+            offsetY = 0;
+          }
+          targetCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+          return;
+        }
+        // Fallback alpine snow/lake tonal field if hero.jpg cannot be read
+        var grad = targetCtx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#36454F');
+        grad.addColorStop(0.45, '#7A8F99');
+        grad.addColorStop(0.55, '#D8E0E4');
+        grad.addColorStop(0.72, '#2B3A42');
+        grad.addColorStop(1, '#1E282E');
+        targetCtx.fillStyle = grad;
+        targetCtx.fillRect(0, 0, w, h);
+      }
+
+      function setupStaticReducedHero() {
+        viewW = hero.clientWidth || window.innerWidth;
+        viewH = hero.clientHeight || window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(viewW * dpr);
+        canvas.height = Math.round(viewH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, viewW, viewH);
+        drawCoverToCanvas(ctx, viewW, viewH, loadedImg);
+      }
+
+      function samplePhotoParticles(w, h) {
+        var isMobile = w < 700;
+        var baseStep = isMobile ? 8 : 5;
+        var maxParticles = isMobile ? 5000 : 14000;
+
+        var step = baseStep;
+        var cols = Math.max(1, Math.floor(w / step));
+        var rows = Math.max(1, Math.floor(h / step));
+        while (cols * rows > maxParticles) {
+          step += 0.5;
+          cols = Math.max(1, Math.floor(w / step));
+          rows = Math.max(1, Math.floor(h / step));
+        }
+
+        var off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        var offCtx = off.getContext('2d');
+        drawCoverToCanvas(offCtx, w, h, loadedImg);
+
+        var imgData = null;
+        try {
+          imgData = offCtx.getImageData(0, 0, w, h).data;
+        } catch (err) {
+          // Fallback if local file:// taints canvas
+          offCtx.clearRect(0, 0, w, h);
+          drawCoverToCanvas(offCtx, w, h, null);
+          imgData = offCtx.getImageData(0, 0, w, h).data;
+        }
+
+        var startX = (w - (cols - 1) * step) * 0.5;
+        var startY = (h - (rows - 1) * step) * 0.5;
+        var cx = w * 0.5;
+        var cy = h * 0.45;
+        var list = [];
+
+        for (var row = 0; row < rows; row++) {
+          var py = startY + row * step;
+          var iy = Math.min(h - 1, Math.max(0, Math.round(py)));
+          for (var col = 0; col < cols; col++) {
+            var px = startX + col * step;
+            var ix = Math.min(w - 1, Math.max(0, Math.round(px)));
+            var idx = (iy * w + ix) * 4;
+            var r = imgData[idx];
+            var g = imgData[idx + 1];
+            var b = imgData[idx + 2];
+
+            var angle = Math.random() * Math.PI * 2;
+            var scatterDist = (isMobile ? 60 : 100) + Math.random() * (isMobile ? 130 : 210);
+            var sx = px + Math.cos(angle) * scatterDist;
+            var sy = py + Math.sin(angle) * scatterDist;
+
+            var dx = px - cx;
+            var dy = py - cy;
+            var baseAngle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.3;
+            var burstDist = (isMobile ? 32 : 48) + Math.random() * (isMobile ? 70 : 115);
+
+            var size = 1.6 + Math.random() * 0.6;
+            if (size > 2.2) size = 2.2;
+
+            list.push({
+              ps: step * 0.94,   // 照片狀態：方塊幾乎鋪滿網格，看起來是一張完整的照片
+              photoX: px,
+              photoY: py,
+              startX: sx,
+              startY: sy,
+              fromX: sx,
+              fromY: sy,
+              toX: px,
+              toY: py,
+              tx: px,
+              ty: py,
+              bx: sx,
+              by: sy,
+              ox: 0,
+              oy: 0,
+              vx: 0,
+              vy: 0,
+              burstX: Math.cos(baseAngle) * burstDist,
+              burstY: Math.sin(baseAngle) * burstDist,
+              pr: r,
+              pg: g,
+              pb: b,
+              photoColor: 'rgb(' + r + ',' + g + ',' + b + ')',
+              fr: r,
+              fg: g,
+              fb: b,
+              tr: r,
+              tg: g,
+              tb: b,
+              fAlpha: 0,
+              tAlpha: 1,
+              alpha: 0,
+              isText: false,
+              isAccent: false,
+              size: size,
+              driftAmpX: 3 + Math.random() * 6,
+              driftAmpY: 3 + Math.random() * 6,
+              driftFreq: 0.00045 + Math.random() * 0.00055,
+              driftPhase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+        return list;
+      }
+
+      function sampleTextPoints(w, h, maxAllowed) {
+        var isMobile = w < 700;
+        var fontSize = Math.round(isMobile ? w * 0.20 : w * 0.16);
+        fontSize = Math.min(fontSize, Math.round(h * 0.36));
+
+        var off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        var tCtx = off.getContext('2d');
+
+        var fontFamily = '"Cormorant Garamond", "Noto Serif TC", Georgia, serif';
+        tCtx.font = '500 ' + fontSize + 'px ' + fontFamily;
+        var measured = tCtx.measureText('Vincent Lu').width;
+        var maxW = w * (isMobile ? 0.88 : 0.86);
+        if (measured > maxW && measured > 0) {
+          fontSize = Math.max(24, Math.floor(fontSize * (maxW / measured)));
+          tCtx.font = '500 ' + fontSize + 'px ' + fontFamily;
+        }
+
+        var centerX = w * 0.5;
+        var centerY = h * 0.43;
+        tCtx.fillStyle = '#FFFFFF';
+        tCtx.textAlign = 'center';
+        tCtx.textBaseline = 'middle';
+        tCtx.fillText('Vincent Lu', centerX, centerY);
+
+        var scanLeft = Math.max(0, Math.floor(centerX - maxW * 0.56));
+        var scanRight = Math.min(w, Math.ceil(centerX + maxW * 0.56));
+        var scanTop = Math.max(0, Math.floor(centerY - fontSize * 0.9));
+        var scanBottom = Math.min(h, Math.ceil(centerY + fontSize * 0.9));
+
+        var scanW = Math.max(1, scanRight - scanLeft);
+        var scanH = Math.max(1, scanBottom - scanTop);
+        var data = tCtx.getImageData(scanLeft, scanTop, scanW, scanH).data;
+
+        function collect(step) {
+          var pts = [];
+          for (var y = 0; y < scanH; y += step) {
+            var rowOffset = y * scanW;
+            for (var x = 0; x < scanW; x += step) {
+              var a = data[(rowOffset + x) * 4 + 3];
+              if (a > 64) {
+                pts.push({ x: scanLeft + x, y: scanTop + y });
+              }
+            }
+          }
+          return pts;
+        }
+
+        var tStep = isMobile ? 2 : 3;
+        var points = collect(tStep);
+        while (points.length > maxAllowed && tStep < 12) {
+          tStep += 1;
+          points = collect(tStep);
+        }
+        if (points.length < 300 && tStep > 1) {
+          points = collect(1);
+          if (points.length > maxAllowed) {
+            points.length = maxAllowed;
+          }
+        }
+        return points;
+      }
+
+      function assignTextTargets(w, h) {
+        if (!particles.length) return;
+        var N = particles.length;
+        var maxTextPts = Math.floor(N * 0.78);
+        var points = sampleTextPoints(w, h, maxTextPts);
+        var M = points.length;
+
+        textBuckets = { ambLight: [], ambAccent: [], txtLight: [], txtAccent: [] };
+
+        if (M === 0) {
+          for (var z = 0; z < N; z++) {
+            particles[z].isText = false;
+            particles[z].tx = particles[z].photoX;
+            particles[z].ty = particles[z].photoY;
+            particles[z].tr = 233;
+            particles[z].tg = 233;
+            particles[z].tb = 230;
+            particles[z].tAlpha = 0.12;
+            textBuckets.ambLight.push(particles[z]);
+          }
+          textTargetsAssigned = true;
+          return;
+        }
+
+        // Uniform Bresenham selection across the photo grid so particles leave evenly
+        var chosen = [];
+        var ambient = [];
+        var acc = 0;
+        for (var i = 0; i < N; i++) {
+          acc += M;
+          if (acc >= N) {
+            acc -= N;
+            chosen.push(particles[i]);
+          } else {
+            ambient.push(particles[i]);
+          }
+        }
+
+        // Quantile vertical-strip matching: sort by X into equal slices, then by Y within each slice
+        chosen.sort(function (a, b) { return a.photoX - b.photoX; });
+        points.sort(function (a, b) { return a.x - b.x; });
+
+        var strips = Math.min(28, Math.max(8, Math.round(Math.sqrt(M / 4))));
+        for (var s = 0; s < strips; s++) {
+          var startIdx = Math.floor((s * M) / strips);
+          var endIdx = Math.floor(((s + 1) * M) / strips);
+          if (endIdx - startIdx > 1) {
+            var cSlice = chosen.slice(startIdx, endIdx).sort(function (a, b) { return a.photoY - b.photoY; });
+            var pSlice = points.slice(startIdx, endIdx).sort(function (a, b) { return a.y - b.y; });
+            for (var k = 0; k < cSlice.length; k++) {
+              chosen[startIdx + k] = cSlice[k];
+              points[startIdx + k] = pSlice[k];
+            }
+          }
+        }
+
+        for (var m = 0; m < M; m++) {
+          var p = chosen[m];
+          var pt = points[m];
+          var accent = (((m * 2654435761) >>> 0) % 100) < 12;
+          p.isText = true;
+          p.isAccent = accent;
+          p.tx = pt.x;
+          p.ty = pt.y;
+          p.tr = accent ? 111 : 233;
+          p.tg = accent ? 191 : 233;
+          p.tb = accent ? 203 : 230;
+          p.tAlpha = 1;
+          if (accent) {
+            textBuckets.txtAccent.push(p);
+          } else {
+            textBuckets.txtLight.push(p);
+          }
+        }
+
+        for (var a = 0; a < ambient.length; a++) {
+          var ap = ambient[a];
+          var aAccent = (((a * 2246822519) >>> 0) % 100) < 12;
+          ap.isText = false;
+          ap.isAccent = aAccent;
+          ap.tx = ap.photoX;
+          ap.ty = ap.photoY;
+          ap.tr = aAccent ? 111 : 233;
+          ap.tg = aAccent ? 191 : 233;
+          ap.tb = aAccent ? 203 : 230;
+          ap.tAlpha = 0.12;
+          if (aAccent) {
+            textBuckets.ambAccent.push(ap);
+          } else {
+            textBuckets.ambLight.push(ap);
+          }
+        }
+
+        textTargetsAssigned = true;
+      }
+
+      function updateHintText() {
+        if (!heroHint) return;
+        var key = currentShape === 'photo' ? 'hero_hint_name' : 'hero_hint_photo';
+        heroHint.setAttribute('data-i18n', key);
+        if (I18N[currentLang] && I18N[currentLang][key]) {
+          heroHint.textContent = I18N[currentLang][key];
+        }
+      }
+
+      function beginMorph(targetShape) {
+        if (!textTargetsAssigned) {
+          assignTextTargets(viewW, viewH);
+        }
+        currentShape = targetShape;
+        phase = PHASE_MORPH;
+        phaseElapsed = 0;
+        var toName = targetShape === 'name';
+
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.fromX = p.bx;
+          p.fromY = p.by;
+          p.fr = p.rNow !== undefined ? p.rNow : p.pr;
+          p.fg = p.gNow !== undefined ? p.gNow : p.pg;
+          p.fb = p.bNow !== undefined ? p.bNow : p.pb;
+          p.fAlpha = p.alpha;
+
+          if (toName) {
+            p.toX = p.tx;
+            p.toY = p.ty;
+            p.toR = p.tr;
+            p.toG = p.tg;
+            p.toB = p.tb;
+            p.toAlpha = p.tAlpha;
+          } else {
+            p.toX = p.photoX;
+            p.toY = p.photoY;
+            p.toR = p.pr;
+            p.toG = p.pg;
+            p.toB = p.pb;
+            p.toAlpha = 1;
+          }
+        }
+        updateHintText();
+      }
+
+      function initHeroParticles(preserveState) {
+        viewW = hero.clientWidth || window.innerWidth;
+        viewH = hero.clientHeight || window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(viewW * dpr);
+        canvas.height = Math.round(viewH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        particles = samplePhotoParticles(viewW, viewH);
+        textTargetsAssigned = false;
+
+        if (fontReady) {
+          assignTextTargets(viewW, viewH);
+        }
+
+        if (preserveState && introCompleted) {
+          phase = PHASE_IDLE;
+          phaseElapsed = 0;
+          var isName = currentShape === 'name';
+          if (isName && !textTargetsAssigned) {
+            assignTextTargets(viewW, viewH);
+          }
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.bx = isName ? p.tx : p.photoX;
+            p.by = isName ? p.ty : p.photoY;
+            p.rNow = isName ? p.tr : p.pr;
+            p.gNow = isName ? p.tg : p.pg;
+            p.bNow = isName ? p.tb : p.pb;
+            p.alpha = isName ? p.tAlpha : 1;
+          }
+        } else {
+          phase = PHASE_FOCUS;
+          phaseElapsed = 0;
+          currentShape = 'photo';
+          introCompleted = false;
+        }
+
+        syncLoop();
+      }
+
+      function applyInteractivePhysics(p, dtScale) {
+        if (pointerActive) {
+          var px = p.bx + p.ox;
+          var py = p.by + p.oy;
+          var dx = px - pointerX;
+          var dy = py - pointerY;
+          var distSq = dx * dx + dy * dy;
+          if (distSq < MOUSE_R_SQ) {
+            var dist = Math.sqrt(distSq);
+            if (dist < 0.5) {
+              dx = 1;
+              dy = 0;
+              dist = 1;
+            }
+            var falloff = 1 - dist / MOUSE_R;
+            var push = falloff * 5.2 * dtScale;
+            p.vx += (dx / dist) * push;
+            p.vy += (dy / dist) * push;
+          }
+        }
+
+        // Critically damped-like spring return (exponential decay, no oscillation)
+        var decay = Math.pow(0.82, dtScale);
+        p.vx = (p.vx - p.ox * 0.075 * dtScale) * decay;
+        p.vy = (p.vy - p.oy * 0.075 * dtScale) * decay;
+        p.ox += p.vx * dtScale;
+        p.oy += p.vy * dtScale;
+
+        if (Math.abs(p.ox) < 0.01 && Math.abs(p.vx) < 0.01) {
+          p.ox = 0;
+          p.vx = 0;
+        }
+        if (Math.abs(p.oy) < 0.01 && Math.abs(p.vy) < 0.01) {
+          p.oy = 0;
+          p.vy = 0;
+        }
+      }
+
+      function renderBatch(list, color, alpha, time, drift) {
+        if (!list.length) return;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        for (var i = 0; i < list.length; i++) {
+          var p = list[i];
+          var x = p.bx + p.ox;
+          var y = p.by + p.oy;
+          if (drift) {
+            x += Math.sin(time * p.driftFreq + p.driftPhase) * p.driftAmpX;
+            y += Math.cos(time * p.driftFreq * 0.85 + p.driftPhase) * p.driftAmpY;
+          }
+          ctx.fillRect(x, y, p.size, p.size);
+        }
+      }
+
+      function loop(now) {
+        if (!isInView || !isPageVisible || prefersReduced) {
+          rafId = 0;
+          return;
+        }
+
+        var dtMs = lastTime ? Math.min(now - lastTime, 50) : 16.67;
+        lastTime = now;
+        var dtScale = Math.min(dtMs / 16.6667, 2);
+        phaseElapsed += dtMs;
+
+        ctx.clearRect(0, 0, viewW, viewH);
+
+        var i, p;
+
+        if (phase === PHASE_FOCUS) {
+          var tFocus = Math.min(1, phaseElapsed / FOCUS_MS);
+          var eFocus = easeOutCubic(tFocus);
+          ctx.globalAlpha = eFocus;
+          for (i = 0; i < particles.length; i++) {
+            p = particles[i];
+            p.bx = p.startX + (p.photoX - p.startX) * eFocus;
+            p.by = p.startY + (p.photoY - p.startY) * eFocus;
+            p.rNow = p.pr;
+            p.gNow = p.pg;
+            p.bNow = p.pb;
+            p.alpha = eFocus;
+            applyInteractivePhysics(p, dtScale);
+            ctx.fillStyle = p.photoColor;
+            ctx.fillRect(p.bx + p.ox, p.by + p.oy, p.ps, p.ps);
+          }
+          if (tFocus >= 1) {
+            phase = PHASE_HOLD;
+            phaseElapsed = 0;
+          }
+        } else if (phase === PHASE_HOLD) {
+          ctx.globalAlpha = 1;
+          for (i = 0; i < particles.length; i++) {
+            p = particles[i];
+            p.bx = p.photoX;
+            p.by = p.photoY;
+            p.alpha = 1;
+            applyInteractivePhysics(p, dtScale);
+            ctx.fillStyle = p.photoColor;
+            ctx.fillRect(p.bx + p.ox, p.by + p.oy, p.ps, p.ps);
+          }
+          if (phaseElapsed >= HOLD_MS && fontReady) {
+            beginMorph('name');
+          }
+        } else if (phase === PHASE_MORPH) {
+          var tMorph = Math.min(1, phaseElapsed / MORPH_MS);
+          var eMorph = easeInOutCubic(tMorph);
+          var burst = Math.pow(Math.sin(Math.PI * tMorph), 1.25);
+
+          for (i = 0; i < particles.length; i++) {
+            p = particles[i];
+            p.bx = p.fromX + (p.toX - p.fromX) * eMorph + p.burstX * burst;
+            p.by = p.fromY + (p.toY - p.fromY) * eMorph + p.burstY * burst;
+            p.rNow = p.fr + (p.toR - p.fr) * eMorph;
+            p.gNow = p.fg + (p.toG - p.fg) * eMorph;
+            p.bNow = p.fb + (p.toB - p.fb) * eMorph;
+            p.alpha = p.fAlpha + (p.toAlpha - p.fAlpha) * eMorph;
+
+            applyInteractivePhysics(p, dtScale);
+            if (p.alpha > 0.01) {
+              ctx.globalAlpha = p.alpha;
+              ctx.fillStyle = 'rgb(' + (p.rNow | 0) + ',' + (p.gNow | 0) + ',' + (p.bNow | 0) + ')';
+              var sNow = currentShape === 'name' ? p.ps + (p.size - p.ps) * eMorph : p.size + (p.ps - p.size) * eMorph;
+              ctx.fillRect(p.bx + p.ox, p.by + p.oy, sNow, sNow);
+            }
+          }
+
+          if (tMorph >= 1) {
+            phase = PHASE_IDLE;
+            phaseElapsed = 0;
+            if (!introCompleted) {
+              introCompleted = true;
+              if (heroMeta) heroMeta.classList.add('is-ready');
+            }
+          }
+        } else {
+          // PHASE_IDLE
+          for (i = 0; i < particles.length; i++) {
+            applyInteractivePhysics(particles[i], dtScale);
+          }
+          if (currentShape === 'name') {
+            renderBatch(textBuckets.ambLight, '#E9E9E6', 0.12, now, true);
+            renderBatch(textBuckets.ambAccent, '#6FBFCB', 0.12, now, true);
+            renderBatch(textBuckets.txtLight, '#E9E9E6', 1, now, false);
+            renderBatch(textBuckets.txtAccent, '#6FBFCB', 1, now, false);
+          } else {
+            ctx.globalAlpha = 1;
+            for (i = 0; i < particles.length; i++) {
+              p = particles[i];
+              ctx.fillStyle = p.photoColor;
+              ctx.fillRect(p.bx + p.ox, p.by + p.oy, p.ps, p.ps);
+            }
+          }
+        }
+
+        ctx.globalAlpha = 1;
+        rafId = window.requestAnimationFrame(loop);
+      }
+
+      function syncLoop() {
+        if (prefersReduced) return;
+        var shouldRun = particles.length > 0 && isInView && isPageVisible;
+        if (shouldRun && !rafId) {
+          lastTime = 0;
+          rafId = window.requestAnimationFrame(loop);
+        } else if (!shouldRun && rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+
+      // Pause when hero leaves viewport or tab is hidden
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        var heroObserver = new IntersectionObserver(function (entries) {
+          isInView = entries[0] ? entries[0].isIntersecting : true;
+          syncLoop();
+        }, { threshold: 0.01 });
+        heroObserver.observe(hero);
+      }
+
+      if (!prefersReduced) {
+        document.addEventListener('visibilitychange', function () {
+          isPageVisible = !document.hidden;
+          syncLoop();
+        });
+      }
+
+      // Mouse / touch repulsion & shape toggle (skipped entirely when prefers-reduced-motion)
+      if (!prefersReduced) {
+        function updatePointer(clientX, clientY) {
+          var rect = canvas.getBoundingClientRect();
+          pointerX = clientX - rect.left;
+          pointerY = clientY - rect.top;
+        }
+
+        hero.addEventListener('pointerdown', function (e) {
+          downX = e.clientX;
+          downY = e.clientY;
+          movedDuringClick = false;
+          pointerActive = true;
+          updatePointer(e.clientX, e.clientY);
+        }, { passive: true });
+
+        hero.addEventListener('pointermove', function (e) {
+          pointerActive = true;
+          updatePointer(e.clientX, e.clientY);
+          if (Math.abs(e.clientX - downX) > 12 || Math.abs(e.clientY - downY) > 12) {
+            movedDuringClick = true;
+          }
+        }, { passive: true });
+
+        hero.addEventListener('pointerup', function (e) {
+          if (e.pointerType === 'touch') {
+            pointerActive = false;
+          }
+        }, { passive: true });
+
+        hero.addEventListener('pointercancel', function () {
+          pointerActive = false;
+        }, { passive: true });
+
+        hero.addEventListener('pointerleave', function () {
+          pointerActive = false;
+        });
+
+        hero.addEventListener('click', function (e) {
+          if (!introCompleted) return;
+          if (e.detail > 0 && movedDuringClick) return;
+          beginMorph(currentShape === 'name' ? 'photo' : 'name');
+        });
+      }
+
+      // Debounced resize rebuild (250ms)
+      var resizeTimer = 0;
+      window.addEventListener('resize', function () {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          var nextW = hero.clientWidth || window.innerWidth;
+          var nextH = hero.clientHeight || window.innerHeight;
+          if (Math.abs(nextW - viewW) <= 1 && Math.abs(nextH - viewH) <= 1) return;
+          if (prefersReduced) {
+            setupStaticReducedHero();
+          } else if (loadedImg || imageFailed) {
+            initHeroParticles(true);
+          }
+        }, 250);
+      });
+
+      // Boot: wait for Cormorant Garamond 500 + hero.jpg
+      var fontPromise = (document.fonts && document.fonts.load)
+        ? Promise.race([
+            document.fonts.load('500 96px "Cormorant Garamond"'),
+            new Promise(function (resolve) { setTimeout(resolve, 2000); })
+          ])
+        : Promise.resolve();
+
+      fontPromise.then(function () {
+        fontReady = true;
+        if (!prefersReduced && particles.length > 0 && !textTargetsAssigned) {
+          assignTextTargets(viewW, viewH);
+          if (phase === PHASE_HOLD && phaseElapsed >= HOLD_MS) {
+            beginMorph('name');
+          }
+        }
+      });
+
+      var heroImg = new Image();
+      heroImg.onload = function () {
+        loadedImg = heroImg;
+        if (prefersReduced) {
+          setupStaticReducedHero();
+        } else {
+          initHeroParticles(false);
+        }
+      };
+      heroImg.onerror = function () {
+        imageFailed = true;
+        if (prefersReduced) {
+          setupStaticReducedHero();
+        } else {
+          initHeroParticles(false);
+        }
+      };
+      heroImg.src = 'assets/hero.jpg';
+    })();
+  </script>
+</body>
+</html>
