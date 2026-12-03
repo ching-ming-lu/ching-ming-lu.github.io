@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>關於｜Vincent Lu 呂璟明</title>
-  <meta name="description" content="拍過微電影、十年公部門設計與傳播經驗，現在用 AI 製作開源小工具。從說故事、公共資訊設計到 AI 協作開發，認識 Vincent Lu 呂璟明的經歷與筆記。">
-  <meta property="og:title" content="關於｜Vincent Lu 呂璟明">
-  <meta property="og:description" content="拍過微電影、十年公部門設計與傳播經驗，現在用 AI 製作開源小工具。認識 Vincent Lu 呂璟明的經歷與筆記。">
+  <title>關於｜Vincent Lu</title>
+  <meta name="description" content="美術系畢業，寫過劇本、拍過微電影，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。認識 Vincent Lu（呂璟明）。">
+  <meta property="og:title" content="關於｜Vincent Lu">
+  <meta property="og:description" content="美術系畢業，寫過劇本、拍過微電影，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://ching-ming-lu.github.io/about.html">
   <meta property="og:image" content="https://ching-ming-lu.github.io/assets/hero.jpg">
@@ -320,7 +320,7 @@
       opacity: 0.72;
     }
 
-    /* 1. Particle Hero (Dark) */
+    /* 1. Hero：攝影輪播，換張時用粒子流動轉場 */
     .hero {
       position: relative;
       height: 100svh;
@@ -334,7 +334,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .hero-canvas {
+    .hero-canvas,
+    .hero-photo {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -342,16 +343,27 @@
       display: block;
     }
 
+    .hero-photo {
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 0.9s ease;
+    }
+
+    .hero-photo.is-shown { opacity: 1; }
+    .hero-photo.is-zoom { transform: scale(1.06); transition: opacity 0.9s ease, transform 9s linear; }
+
     .hero-scrim {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background: linear-gradient(
         to bottom,
-        rgba(28, 31, 33, 0.22) 0%,
-        rgba(28, 31, 33, 0) 24%,
-        rgba(28, 31, 33, 0) 64%,
-        rgba(28, 31, 33, 0.56) 100%
+        rgba(28, 31, 33, 0.32) 0%,
+        rgba(28, 31, 33, 0) 22%,
+        rgba(28, 31, 33, 0) 52%,
+        rgba(28, 31, 33, 0.72) 100%
       );
     }
 
@@ -361,70 +373,66 @@
       height: 100%;
       pointer-events: none;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding-bottom: clamp(44px, 11svh, 112px);
-      text-align: center;
-    }
-
-    /* Visually hidden when canvas renders the name; shown in prefers-reduced-motion */
-    .hero-title {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      align-items: flex-end;
+      padding-bottom: clamp(40px, 9svh, 96px);
     }
 
     .hero-meta {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+      width: 100%;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      transition: opacity 1.1s ease-out, transform 1.1s ease-out;
     }
 
-    .hero-meta.is-ready {
-      opacity: 1;
-      transform: translateY(0);
+    .js-reveal .hero-meta { opacity: 0; transform: translateY(12px); }
+    .js-reveal .hero-meta.is-ready { opacity: 1; transform: none; }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(3.25rem, 9vw, 7.5rem);
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--text-light);
+      text-shadow: 0 2px 28px rgba(28, 31, 33, 0.55);
     }
 
     .hero-subtitle {
-      margin: 0;
+      margin: 14px 0 0;
       font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
-      font-weight: 400;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.2em;
       color: var(--text-light);
       text-shadow: 0 1px 14px rgba(28, 31, 33, 0.85);
     }
 
     .hero-hint {
+      flex: none;
       appearance: none;
       background: rgba(28, 31, 33, 0.42);
-      border: 1px solid rgba(233, 233, 230, 0.18);
+      border: 1px solid rgba(233, 233, 230, 0.24);
       border-radius: 999px;
-      padding: 6px 14px;
-      color: var(--text-light-muted);
+      padding: 8px 16px;
+      color: var(--text-light);
       font-family: inherit;
-      font-size: 0.78125rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.08em;
       cursor: pointer;
       pointer-events: auto;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      transition: color 0.25s ease, border-color 0.25s ease;
     }
 
     .hero-hint:hover {
       color: var(--accent-dark);
       border-color: var(--accent-dark);
+    }
+
+    @media (max-width: 699px) {
+      .hero-meta { flex-direction: column; align-items: flex-start; }
     }
 
     /* 2. Who I Am (Light) */
@@ -776,43 +784,7 @@
         cursor: default;
       }
 
-      .hero-scrim {
-        background: rgba(28, 31, 33, 0.42);
-      }
-
-      .hero-content {
-        justify-content: center;
-        padding-bottom: 0;
-      }
-
-      .hero-title {
-        position: static;
-        width: auto;
-        height: auto;
-        margin: 0;
-        padding: 0;
-        overflow: visible;
-        clip: auto;
-        white-space: normal;
-        font-family: var(--font-serif);
-        font-weight: 500;
-        font-size: clamp(3rem, 16vw, 10rem);
-        line-height: 1.05;
-        letter-spacing: 0.02em;
-        color: var(--text-light);
-        text-shadow: 0 2px 24px rgba(28, 31, 33, 0.72);
-      }
-
-      .hero-meta {
-        margin-top: 22px;
-        opacity: 1;
-        transform: none;
-        pointer-events: auto;
-      }
-
-      .hero-hint {
-        display: none;
-      }
+      .hero-photo.is-zoom { transform: none; }
 
       .thread-line {
         transform: scaleY(1) !important;
@@ -824,11 +796,6 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) and (max-width: 699px) {
-      .hero-title {
-        font-size: clamp(2.5rem, 17vw, 4.5rem);
-      }
-    }
   </style>
 </head>
 <body id="top">
@@ -853,12 +820,16 @@
   <main>
     <section class="surface-dark hero" id="hero" aria-labelledby="hero-title">
       <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <img class="hero-photo" id="hero-photo-a" alt="" aria-hidden="true">
+      <img class="hero-photo" id="hero-photo-b" alt="" aria-hidden="true">
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-content">
-        <h1 class="hero-title" id="hero-title">Vincent Lu</h1>
         <div class="hero-meta" id="hero-meta">
-          <p class="hero-subtitle" data-i18n="hero_subtitle">影像 × 設計 × AI</p>
-          <button type="button" class="hero-hint" id="hero-hint" data-i18n="hero_hint_photo">點一下，看回照片</button>
+          <div>
+            <h1 class="hero-title" id="hero-title">Vincent Lu</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">影像・攝影・設計</p>
+          </div>
+          <button type="button" class="hero-hint" id="hero-next" data-i18n="hero_next">下一張 →</button>
         </div>
       </div>
     </section>
@@ -868,8 +839,8 @@
         <div data-reveal>
           <h2 class="section-title" id="who-heading" data-i18n="who_heading">我是誰</h2>
           <div class="who-body">
-            <p data-i18n="who_p1">拍過微電影、在公部門做了十年的設計與傳播，相信好的設計能讓公共資訊更好懂。現在我用 AI 做一些小工具，先解決自己家裡的問題，再開源分享給有同樣需求的人。</p>
-            <p data-i18n="who_p2">國立嘉義大學美術系畢業。攝影作品入選 2022 IPA 國際攝影獎；影像作品拿過農委會農村樂活影片首獎、美濃田園音樂節微電影銅牌。</p>
+            <p data-i18n="who_p1">我是 Vincent。大學念美術，畢業後先寫劇本，後來自己當導演拍微電影。2015 年進公部門，從臺北市政府的施政報告、市政直播，做到現在的公共資訊設計，一做就是十年：把政府要說的話，整理成一般人看得懂的東西。</p>
+            <p data-i18n="who_p2">下班後我拍照、看電影。2010 年開始在部落格寫影評，一寫就是四十幾篇；也一直在拍照，〈Hallstatt in Haze〉入選 2022 IPA 國際攝影獎。這幾年家裡有了小孩，我也開始替家裡做一些小工具。</p>
           </div>
         </div>
       </div>
@@ -879,7 +850,7 @@
       <div class="container">
         <div data-reveal>
           <h2 class="section-title" id="thread-heading" data-i18n="thread_heading">一條線</h2>
-          <p class="thread-subtitle" data-i18n="thread_subtitle">從說故事、到讓資訊好懂、到做出工具，其實是同一件事。</p>
+          <p class="thread-subtitle" data-i18n="thread_subtitle">手上的工具從攝影機、設計軟體換到程式，想做的事一直差不多：讓人看得懂，也看得舒服。</p>
         </div>
         <ol class="thread-list" id="thread-list">
           <div class="thread-track" aria-hidden="true"></div>
@@ -889,21 +860,21 @@
             <span class="thread-dot" aria-hidden="true"></span>
             <time class="thread-year" datetime="2009">2009</time>
             <p class="thread-role" data-i18n="tl_2009_title">影像編劇</p>
-            <p class="thread-desc" data-i18n="tl_2009_desc">為微電影寫劇本。</p>
+            <p class="thread-desc" data-i18n="tl_2009_desc">寫微電影劇本。2011 年農委會農村樂活影片拿到首獎。</p>
           </li>
 
           <li class="thread-item" data-reveal>
             <span class="thread-dot" aria-hidden="true"></span>
             <time class="thread-year" datetime="2012">2012</time>
             <p class="thread-role" data-i18n="tl_2012_title">導演</p>
-            <p class="thread-desc" data-i18n="tl_2012_desc">拍片，學會用畫面說故事。</p>
+            <p class="thread-desc" data-i18n="tl_2012_desc">自己拍。2013 年入圍天下雜誌「發現美麗臺灣」，同年美濃田園音樂節微電影銅牌。</p>
           </li>
 
           <li class="thread-item" data-reveal>
             <span class="thread-dot" aria-hidden="true"></span>
             <time class="thread-year" datetime="2015">2015</time>
             <p class="thread-role" data-i18n="tl_2015_title">臺北市政府</p>
-            <p class="thread-desc" data-i18n="tl_2015_desc">技術職，參與施政報告美感提升與市政直播。</p>
+            <p class="thread-desc" data-i18n="tl_2015_desc">技術職。參與施政報告的美感提升，也做市政直播；2018 年獲選青年優秀公務員。</p>
           </li>
 
           <li class="thread-item" data-reveal>
@@ -916,8 +887,8 @@
           <li class="thread-item" data-reveal>
             <span class="thread-dot" aria-hidden="true"></span>
             <time class="thread-year" datetime="2026">2026</time>
-            <p class="thread-role" data-i18n="tl_2026_title">用 AI 做產品</p>
-            <p class="thread-desc" data-i18n="tl_2026_desc">Homie 作業通、智帳，一個人和 AI 分工完成。</p>
+            <p class="thread-role" data-i18n="tl_2026_title">替家裡做工具</p>
+            <p class="thread-desc" data-i18n="tl_2026_desc">陪孩子寫作業的 Homie、記帳用的智帳。下班後一點一點做，程式和 AI 一起寫。</p>
           </li>
         </ol>
       </div>
@@ -931,19 +902,19 @@
             <article class="skill-card">
               <span class="skill-num">01</span>
               <h3 class="skill-title" data-i18n="skill_1_title">影像</h3>
-              <p class="skill-desc" data-i18n="skill_1_desc">編劇、導演、攝影。用畫面說故事，知道觀眾的視線會先看哪裡。</p>
+              <p class="skill-desc" data-i18n="skill_1_desc">寫劇本、當導演。知道一個故事該從哪裡開始講，觀眾的眼睛會先看哪裡。</p>
             </article>
 
             <article class="skill-card">
               <span class="skill-num">02</span>
-              <h3 class="skill-title" data-i18n="skill_2_title">設計</h3>
-              <p class="skill-desc" data-i18n="skill_2_desc">公共資訊設計與 UX。把複雜的規定和流程，變成一般人一看就懂的畫面。</p>
+              <h3 class="skill-title" data-i18n="skill_2_title">攝影</h3>
+              <p class="skill-desc" data-i18n="skill_2_desc">偏愛安靜的風景：起霧的湖、傍晚的運河、雲很厚的海。這頁最上面輪播的照片都是我拍的。</p>
             </article>
 
             <article class="skill-card">
               <span class="skill-num">03</span>
-              <h3 class="skill-title" data-i18n="skill_3_title">AI 協作</h3>
-              <p class="skill-desc" data-i18n="skill_3_desc">規劃、審查、驗證。讓 AI 起草和寫程式，我負責判斷對不對、好不好。</p>
+              <h3 class="skill-title" data-i18n="skill_3_title">設計</h3>
+              <p class="skill-desc" data-i18n="skill_3_desc">公共資訊設計與 UX。把複雜的規定和流程，整理成一般人一看就懂的畫面。</p>
             </article>
           </div>
         </div>
@@ -953,25 +924,25 @@
     <section class="surface-dark writing-section" aria-labelledby="writing-heading">
       <div class="container">
         <div data-reveal>
-          <h2 class="section-title" id="writing-heading" data-i18n="writing_heading">最近寫的</h2>
-          <p class="writing-intro" data-i18n="writing_intro">新文章會寫用 AI 做產品的過程，以及影像和設計筆記。舊部落格 2010–2015 年的文章也搬過來了。</p>
+          <h2 class="section-title" id="writing-heading" data-i18n="writing_heading">寫過的</h2>
+          <p class="writing-intro" data-i18n="writing_intro">2010 到 2015 年寫在舊部落格的東西：大多是看完電影的心得，也有旅行和一些睡不著時的碎念。都搬過來了。</p>
           <ul class="writing-list">
             <li class="writing-item">
-              <a class="writing-link" href="blog/2015-01-07-london-pass-72hr-2014.html">
-                <span class="writing-post-title">London Pass 72hr 2014 攻略!!</span>
-                <span class="writing-meta" data-i18n="writing_meta_1">旅行・2015.01.07</span>
-              </a>
-            </li>
-            <li class="writing-item">
-              <a class="writing-link" href="blog/2014-12-06-vienna-part-2.html">
-                <span class="writing-post-title">Vienna 維也納 美食分享 Part 2</span>
-                <span class="writing-meta" data-i18n="writing_meta_2">旅行・2014.12.06</span>
+              <a class="writing-link" href="blog/2011-07-17-before-sunrise-before-sunset.html">
+                <span class="writing-post-title">Before Sunrise &amp; Before Sunset</span>
+                <span class="writing-meta" data-i18n="writing_meta_1">電影・2011.07.17</span>
               </a>
             </li>
             <li class="writing-item">
               <a class="writing-link" href="blog/2014-12-05-vienna-part-1.html">
                 <span class="writing-post-title">Vienna 維也納 美食分享 part 1</span>
-                <span class="writing-meta" data-i18n="writing_meta_3">旅行・2014.12.05</span>
+                <span class="writing-meta" data-i18n="writing_meta_2">旅行・2014.12.05</span>
+              </a>
+            </li>
+            <li class="writing-item">
+              <a class="writing-link" href="blog/2011-05-18.html">
+                <span class="writing-post-title">發現回來的路上</span>
+                <span class="writing-meta" data-i18n="writing_meta_3">隨筆・2011.05.18</span>
               </a>
             </li>
           </ul>
@@ -999,7 +970,7 @@
 
   <footer class="surface-dark site-footer">
     <div class="container">
-      <p class="footer-copy">© 2026 Vincent Lu · 呂璟明 · Ching-Ming Lu</p>
+      <p class="footer-copy">© 2026 Vincent Lu</p>
     </div>
   </footer>
 
@@ -1007,44 +978,43 @@
     (function () {
       var I18N = {
         zh: {
-          meta_title: '關於｜Vincent Lu 呂璟明',
-          meta_description: '拍過微電影、十年公部門設計與傳播經驗，現在用 AI 製作開源小工具。從說故事、公共資訊設計到 AI 協作開發，認識 Vincent Lu 呂璟明的經歷與筆記。',
+          meta_title: '關於｜Vincent Lu',
+          meta_description: '美術系畢業，寫過劇本、拍過微電影，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。認識 Vincent Lu（呂璟明）。',
           nav_aria: '主導覽',
           nav_work: '作品',
           nav_method: '方法',
           nav_about: '關於',
           nav_blog: '部落格',
           nav_contact: '聯絡',
-          hero_subtitle: '影像 × 設計 × AI',
-          hero_hint_photo: '點一下，看回照片',
-          hero_hint_name: '點一下，看回名字',
+          hero_subtitle: '影像・攝影・設計',
+          hero_next: '下一張 →',
           who_heading: '我是誰',
-          who_p1: '拍過微電影、在公部門做了十年的設計與傳播，相信好的設計能讓公共資訊更好懂。現在我用 AI 做一些小工具，先解決自己家裡的問題，再開源分享給有同樣需求的人。',
-          who_p2: '國立嘉義大學美術系畢業。攝影作品入選 2022 IPA 國際攝影獎；影像作品拿過農委會農村樂活影片首獎、美濃田園音樂節微電影銅牌。',
+          who_p1: '我是 Vincent。大學念美術，畢業後先寫劇本，後來自己當導演拍微電影。2015 年進公部門，從臺北市政府的施政報告、市政直播，做到現在的公共資訊設計，一做就是十年：把政府要說的話，整理成一般人看得懂的東西。',
+          who_p2: '下班後我拍照、看電影。2010 年開始在部落格寫影評，一寫就是四十幾篇；也一直在拍照，〈Hallstatt in Haze〉入選 2022 IPA 國際攝影獎。這幾年家裡有了小孩，我也開始替家裡做一些小工具。',
           thread_heading: '一條線',
-          thread_subtitle: '從說故事、到讓資訊好懂、到做出工具，其實是同一件事。',
+          thread_subtitle: '手上的工具從攝影機、設計軟體換到程式，想做的事一直差不多：讓人看得懂，也看得舒服。',
           tl_2009_title: '影像編劇',
-          tl_2009_desc: '為微電影寫劇本。',
+          tl_2009_desc: '寫微電影劇本。2011 年農委會農村樂活影片拿到首獎。',
           tl_2012_title: '導演',
-          tl_2012_desc: '拍片，學會用畫面說故事。',
+          tl_2012_desc: '自己拍。2013 年入圍天下雜誌「發現美麗臺灣」，同年美濃田園音樂節微電影銅牌。',
           tl_2015_title: '臺北市政府',
-          tl_2015_desc: '技術職，參與施政報告美感提升與市政直播。',
+          tl_2015_desc: '技術職。參與施政報告的美感提升，也做市政直播；2018 年獲選青年優秀公務員。',
           tl_2019_title: '地方政府',
           tl_2019_desc: '設計職，做公共資訊設計與傳播。',
-          tl_2026_title: '用 AI 做產品',
-          tl_2026_desc: 'Homie 作業通、智帳，一個人和 AI 分工完成。',
+          tl_2026_title: '替家裡做工具',
+          tl_2026_desc: '陪孩子寫作業的 Homie、記帳用的智帳。下班後一點一點做，程式和 AI 一起寫。',
           skills_heading: '我會的事',
           skill_1_title: '影像',
-          skill_1_desc: '編劇、導演、攝影。用畫面說故事，知道觀眾的視線會先看哪裡。',
-          skill_2_title: '設計',
-          skill_2_desc: '公共資訊設計與 UX。把複雜的規定和流程，變成一般人一看就懂的畫面。',
-          skill_3_title: 'AI 協作',
-          skill_3_desc: '規劃、審查、驗證。讓 AI 起草和寫程式，我負責判斷對不對、好不好。',
-          writing_heading: '最近寫的',
-          writing_intro: '新文章會寫用 AI 做產品的過程，以及影像和設計筆記。舊部落格 2010–2015 年的文章也搬過來了。',
-          writing_meta_1: '旅行・2015.01.07',
-          writing_meta_2: '旅行・2014.12.06',
-          writing_meta_3: '旅行・2014.12.05',
+          skill_1_desc: '寫劇本、當導演。知道一個故事該從哪裡開始講，觀眾的眼睛會先看哪裡。',
+          skill_2_title: '攝影',
+          skill_2_desc: '偏愛安靜的風景：起霧的湖、傍晚的運河、雲很厚的海。這頁最上面輪播的照片都是我拍的。',
+          skill_3_title: '設計',
+          skill_3_desc: '公共資訊設計與 UX。把複雜的規定和流程，整理成一般人一看就懂的畫面。',
+          writing_heading: '寫過的',
+          writing_intro: '2010 到 2015 年寫在舊部落格的東西：大多是看完電影的心得，也有旅行和一些睡不著時的碎念。都搬過來了。',
+          writing_meta_1: '電影・2011.07.17',
+          writing_meta_2: '旅行・2014.12.05',
+          writing_meta_3: '隨筆・2011.05.18',
           writing_all: '看所有文章 →',
           cta_heading: '想聊聊作品或合作授權？',
           cta_linkedin: '在 LinkedIn 聯絡我 →',
@@ -1059,36 +1029,35 @@
           nav_about: 'About',
           nav_blog: 'Blog',
           nav_contact: 'Contact',
-          hero_subtitle: 'Film × Design × AI',
-          hero_hint_photo: 'Tap to see the photo',
-          hero_hint_name: 'Tap to see the name',
+          hero_subtitle: 'Film · Photography · Design',
+          hero_next: 'Next photo →',
           who_heading: 'Who I am',
-          who_p1: 'I’ve directed short films and spent ten years in public-sector design and communications, driven by the belief that good design makes public information easier to understand. Today I build small tools with AI—first to solve problems for my own family, then open-sourced for anyone who needs them.',
-          who_p2: 'B.F.A. from National Chiayi University. My photography was selected for the 2022 International Photography Awards (IPA), and my films have won First Prize in the Council of Agriculture’s Rural Living Video Contest and Bronze at the Meinong Countryside Music Festival.',
+          who_p1: 'I’m Vincent. I studied fine arts, wrote scripts, then directed short films. In 2015 I joined the public sector—policy reports and livestreams at Taipei City Government, public information design today. Ten years of turning what government wants to say into something people can actually read.',
+          who_p2: 'Off work I take photos and watch films. I started writing film reviews on my blog in 2010—over forty of them. My photo “Hallstatt in Haze” was selected for the 2022 IPA. Since becoming a parent, I’ve also started building small tools for my family.',
           thread_heading: 'One thread',
-          thread_subtitle: 'From telling stories, to making information clear, to building tools—it has always been the same thread.',
+          thread_subtitle: 'The tools changed—camera, design software, code. What I want to do hasn’t: make things people understand, and enjoy looking at.',
           tl_2009_title: 'Screenwriting',
-          tl_2009_desc: 'Wrote scripts for short films.',
+          tl_2009_desc: 'Wrote short-film scripts. First Prize, Council of Agriculture Rural Living Video Contest, 2011.',
           tl_2012_title: 'Directing',
-          tl_2012_desc: 'Made films and learned how to tell stories visually.',
+          tl_2012_desc: 'Made my own films. Finalist, CommonWealth “Discover Beautiful Taiwan,” 2013.',
           tl_2015_title: 'Taipei City Government',
-          tl_2015_desc: 'Technical specialist—helped elevate the visual design of policy reports and municipal livestreams.',
+          tl_2015_desc: 'Technical specialist—policy report design and municipal livestreams. Outstanding Young Civil Servant, 2018.',
           tl_2019_title: 'Local Government',
           tl_2019_desc: 'Designer—focused on public information design and communications.',
-          tl_2026_title: 'Building products with AI',
-          tl_2026_desc: 'Built Homie and SmartLedger solo in collaboration with AI.',
+          tl_2026_title: 'Tools for my family',
+          tl_2026_desc: 'Homie for homework, SmartLedger for the household budget—built after hours, with AI as a coding partner.',
           skills_heading: 'What I do',
           skill_1_title: 'Film',
-          skill_1_desc: 'Screenwriting, directing, and photography. Telling stories through framing—knowing where a viewer’s eye lands first.',
-          skill_2_title: 'Design',
-          skill_2_desc: 'Public information design and UX. Turning dense rules and procedures into interfaces anyone can grasp at a glance.',
-          skill_3_title: 'AI Collaboration',
-          skill_3_desc: 'Planning, review, and verification. Letting AI draft and code while I judge accuracy, quality, and intent.',
+          skill_1_desc: 'Writing and directing. Knowing where a story should start, and where the viewer’s eye lands first.',
+          skill_2_title: 'Photography',
+          skill_2_desc: 'I like quiet scenes: a lake in fog, a canal at dusk, a heavy sky over the sea. The photos at the top of this page are mine.',
+          skill_3_title: 'Design',
+          skill_3_desc: 'Public information design and UX. Turning dense rules and procedures into something anyone can grasp at a glance.',
           writing_heading: 'Writing',
-          writing_intro: 'New posts will cover building products with AI, alongside notes on film and design. Older posts from my 2010–2015 blog have also been archived here. Posts are in Chinese.',
-          writing_meta_1: 'Travel · 2015.01.07',
-          writing_meta_2: 'Travel · 2014.12.06',
-          writing_meta_3: 'Travel · 2014.12.05',
+          writing_intro: 'What I wrote on my old blog from 2010 to 2015—mostly film reviews, some travel, some late-night thoughts. Posts are in Chinese.',
+          writing_meta_1: 'Film · 2011.07.17',
+          writing_meta_2: 'Travel · 2014.12.05',
+          writing_meta_3: 'Essay · 2011.05.18',
           writing_all: 'All posts →',
           cta_heading: 'Want to talk about work or licensing?',
           cta_linkedin: 'Connect on LinkedIn →',
@@ -1259,742 +1228,1029 @@
         }, 3000);
       }
 
-      // Particle Hero
-      var canvas = document.getElementById('hero-canvas');
-      var heroMeta = document.getElementById('hero-meta');
-      var heroHint = document.getElementById('hero-hint');
-      if (!hero || !canvas) return;
-      var ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      var FOCUS_MS = 1800;
-      var HOLD_MS = 1400;
-      var MORPH_MS = 1850;
-      var MOUSE_R = 90;
-      var MOUSE_R_SQ = MOUSE_R * MOUSE_R;
-
-      var PHASE_FOCUS = 0;
-      var PHASE_HOLD = 1;
-      var PHASE_MORPH = 2;
-      var PHASE_IDLE = 3;
-
-      var viewW = 0;
-      var viewH = 0;
-      var dpr = 1;
-      var particles = [];
-      var textBuckets = { ambLight: [], ambAccent: [], txtLight: [], txtAccent: [] };
-      var loadedImg = null;
-      var imageFailed = false;
-      var fontReady = false;
-      var textTargetsAssigned = false;
-
-      var phase = PHASE_FOCUS;
-      var phaseElapsed = 0;
-      var currentShape = 'photo';
-      var introCompleted = false;
-
-      var rafId = 0;
-      var lastTime = 0;
-      var isInView = true;
-      var isPageVisible = !document.hidden;
-
-      var pointerActive = false;
-      var pointerX = -9999;
-      var pointerY = -9999;
-      var downX = 0;
-      var downY = 0;
-      var movedDuringClick = false;
-
-      function easeOutCubic(t) {
-        var u = 1 - t;
-        return 1 - u * u * u;
-      }
-
-      function easeInOutCubic(t) {
-        return t < 0.5
-          ? 4 * t * t * t
-          : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-
-      function drawCoverToCanvas(targetCtx, w, h, img) {
-        if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
-          var imgRatio = img.naturalWidth / img.naturalHeight;
-          var viewRatio = w / h;
-          var drawW, drawH, offsetX, offsetY;
-          if (viewRatio > imgRatio) {
-            drawW = w;
-            drawH = w / imgRatio;
-            offsetX = 0;
-            offsetY = (h - drawH) * 0.5;
-          } else {
-            drawH = h;
-            drawW = h * imgRatio;
-            offsetX = (w - drawW) * 0.5;
-            offsetY = 0;
-          }
-          targetCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
-          return;
-        }
-        // Fallback alpine snow/lake tonal field if hero.jpg cannot be read
-        var grad = targetCtx.createLinearGradient(0, 0, 0, h);
-        grad.addColorStop(0, '#36454F');
-        grad.addColorStop(0.45, '#7A8F99');
-        grad.addColorStop(0.55, '#D8E0E4');
-        grad.addColorStop(0.72, '#2B3A42');
-        grad.addColorStop(1, '#1E282E');
-        targetCtx.fillStyle = grad;
-        targetCtx.fillRect(0, 0, w, h);
-      }
-
-      function setupStaticReducedHero() {
-        viewW = hero.clientWidth || window.innerWidth;
-        viewH = hero.clientHeight || window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(viewW * dpr);
-        canvas.height = Math.round(viewH * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, viewW, viewH);
-        drawCoverToCanvas(ctx, viewW, viewH, loadedImg);
-      }
-
-      function samplePhotoParticles(w, h) {
-        var isMobile = w < 700;
-        var baseStep = isMobile ? 8 : 5;
-        var maxParticles = isMobile ? 5000 : 14000;
-
-        var step = baseStep;
-        var cols = Math.max(1, Math.floor(w / step));
-        var rows = Math.max(1, Math.floor(h / step));
-        while (cols * rows > maxParticles) {
-          step += 0.5;
-          cols = Math.max(1, Math.floor(w / step));
-          rows = Math.max(1, Math.floor(h / step));
-        }
-
-        var off = document.createElement('canvas');
-        off.width = w;
-        off.height = h;
-        var offCtx = off.getContext('2d');
-        drawCoverToCanvas(offCtx, w, h, loadedImg);
-
-        var imgData = null;
-        try {
-          imgData = offCtx.getImageData(0, 0, w, h).data;
-        } catch (err) {
-          // Fallback if local file:// taints canvas
-          offCtx.clearRect(0, 0, w, h);
-          drawCoverToCanvas(offCtx, w, h, null);
-          imgData = offCtx.getImageData(0, 0, w, h).data;
-        }
-
-        var startX = (w - (cols - 1) * step) * 0.5;
-        var startY = (h - (rows - 1) * step) * 0.5;
-        var cx = w * 0.5;
-        var cy = h * 0.45;
-        var list = [];
-
-        for (var row = 0; row < rows; row++) {
-          var py = startY + row * step;
-          var iy = Math.min(h - 1, Math.max(0, Math.round(py)));
-          for (var col = 0; col < cols; col++) {
-            var px = startX + col * step;
-            var ix = Math.min(w - 1, Math.max(0, Math.round(px)));
-            var idx = (iy * w + ix) * 4;
-            var r = imgData[idx];
-            var g = imgData[idx + 1];
-            var b = imgData[idx + 2];
-
-            var angle = Math.random() * Math.PI * 2;
-            var scatterDist = (isMobile ? 60 : 100) + Math.random() * (isMobile ? 130 : 210);
-            var sx = px + Math.cos(angle) * scatterDist;
-            var sy = py + Math.sin(angle) * scatterDist;
-
-            var dx = px - cx;
-            var dy = py - cy;
-            var baseAngle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.3;
-            var burstDist = (isMobile ? 32 : 48) + Math.random() * (isMobile ? 70 : 115);
-
-            var size = 1.6 + Math.random() * 0.6;
-            if (size > 2.2) size = 2.2;
-
-            list.push({
-              ps: step * 0.94,   // 照片狀態：方塊幾乎鋪滿網格，看起來是一張完整的照片
-              photoX: px,
-              photoY: py,
-              startX: sx,
-              startY: sy,
-              fromX: sx,
-              fromY: sy,
-              toX: px,
-              toY: py,
-              tx: px,
-              ty: py,
-              bx: sx,
-              by: sy,
-              ox: 0,
-              oy: 0,
-              vx: 0,
-              vy: 0,
-              burstX: Math.cos(baseAngle) * burstDist,
-              burstY: Math.sin(baseAngle) * burstDist,
-              pr: r,
-              pg: g,
-              pb: b,
-              photoColor: 'rgb(' + r + ',' + g + ',' + b + ')',
-              fr: r,
-              fg: g,
-              fb: b,
-              tr: r,
-              tg: g,
-              tb: b,
-              fAlpha: 0,
-              tAlpha: 1,
-              alpha: 0,
-              isText: false,
-              isAccent: false,
-              size: size,
-              driftAmpX: 3 + Math.random() * 6,
-              driftAmpY: 3 + Math.random() * 6,
-              driftFreq: 0.00045 + Math.random() * 0.00055,
-              driftPhase: Math.random() * Math.PI * 2
-            });
-          }
-        }
-        return list;
-      }
-
-      function sampleTextPoints(w, h, maxAllowed) {
-        var isMobile = w < 700;
-        var fontSize = Math.round(isMobile ? w * 0.20 : w * 0.16);
-        fontSize = Math.min(fontSize, Math.round(h * 0.36));
-
-        var off = document.createElement('canvas');
-        off.width = w;
-        off.height = h;
-        var tCtx = off.getContext('2d');
-
-        var fontFamily = '"Cormorant Garamond", "Noto Serif TC", Georgia, serif';
-        tCtx.font = '500 ' + fontSize + 'px ' + fontFamily;
-        var measured = tCtx.measureText('Vincent Lu').width;
-        var maxW = w * (isMobile ? 0.88 : 0.86);
-        if (measured > maxW && measured > 0) {
-          fontSize = Math.max(24, Math.floor(fontSize * (maxW / measured)));
-          tCtx.font = '500 ' + fontSize + 'px ' + fontFamily;
-        }
-
-        var centerX = w * 0.5;
-        var centerY = h * 0.43;
-        tCtx.fillStyle = '#FFFFFF';
-        tCtx.textAlign = 'center';
-        tCtx.textBaseline = 'middle';
-        tCtx.fillText('Vincent Lu', centerX, centerY);
-
-        var scanLeft = Math.max(0, Math.floor(centerX - maxW * 0.56));
-        var scanRight = Math.min(w, Math.ceil(centerX + maxW * 0.56));
-        var scanTop = Math.max(0, Math.floor(centerY - fontSize * 0.9));
-        var scanBottom = Math.min(h, Math.ceil(centerY + fontSize * 0.9));
-
-        var scanW = Math.max(1, scanRight - scanLeft);
-        var scanH = Math.max(1, scanBottom - scanTop);
-        var data = tCtx.getImageData(scanLeft, scanTop, scanW, scanH).data;
-
-        function collect(step) {
-          var pts = [];
-          for (var y = 0; y < scanH; y += step) {
-            var rowOffset = y * scanW;
-            for (var x = 0; x < scanW; x += step) {
-              var a = data[(rowOffset + x) * 4 + 3];
-              if (a > 64) {
-                pts.push({ x: scanLeft + x, y: scanTop + y });
-              }
-            }
-          }
-          return pts;
-        }
-
-        var tStep = isMobile ? 2 : 3;
-        var points = collect(tStep);
-        while (points.length > maxAllowed && tStep < 12) {
-          tStep += 1;
-          points = collect(tStep);
-        }
-        if (points.length < 300 && tStep > 1) {
-          points = collect(1);
-          if (points.length > maxAllowed) {
-            points.length = maxAllowed;
-          }
-        }
-        return points;
-      }
-
-      function assignTextTargets(w, h) {
-        if (!particles.length) return;
-        var N = particles.length;
-        var maxTextPts = Math.floor(N * 0.78);
-        var points = sampleTextPoints(w, h, maxTextPts);
-        var M = points.length;
-
-        textBuckets = { ambLight: [], ambAccent: [], txtLight: [], txtAccent: [] };
-
-        if (M === 0) {
-          for (var z = 0; z < N; z++) {
-            particles[z].isText = false;
-            particles[z].tx = particles[z].photoX;
-            particles[z].ty = particles[z].photoY;
-            particles[z].tr = 233;
-            particles[z].tg = 233;
-            particles[z].tb = 230;
-            particles[z].tAlpha = 0.12;
-            textBuckets.ambLight.push(particles[z]);
-          }
-          textTargetsAssigned = true;
-          return;
-        }
-
-        // Uniform Bresenham selection across the photo grid so particles leave evenly
-        var chosen = [];
-        var ambient = [];
-        var acc = 0;
-        for (var i = 0; i < N; i++) {
-          acc += M;
-          if (acc >= N) {
-            acc -= N;
-            chosen.push(particles[i]);
-          } else {
-            ambient.push(particles[i]);
-          }
-        }
-
-        // Quantile vertical-strip matching: sort by X into equal slices, then by Y within each slice
-        chosen.sort(function (a, b) { return a.photoX - b.photoX; });
-        points.sort(function (a, b) { return a.x - b.x; });
-
-        var strips = Math.min(28, Math.max(8, Math.round(Math.sqrt(M / 4))));
-        for (var s = 0; s < strips; s++) {
-          var startIdx = Math.floor((s * M) / strips);
-          var endIdx = Math.floor(((s + 1) * M) / strips);
-          if (endIdx - startIdx > 1) {
-            var cSlice = chosen.slice(startIdx, endIdx).sort(function (a, b) { return a.photoY - b.photoY; });
-            var pSlice = points.slice(startIdx, endIdx).sort(function (a, b) { return a.y - b.y; });
-            for (var k = 0; k < cSlice.length; k++) {
-              chosen[startIdx + k] = cSlice[k];
-              points[startIdx + k] = pSlice[k];
-            }
-          }
-        }
-
-        for (var m = 0; m < M; m++) {
-          var p = chosen[m];
-          var pt = points[m];
-          var accent = (((m * 2654435761) >>> 0) % 100) < 12;
-          p.isText = true;
-          p.isAccent = accent;
-          p.tx = pt.x;
-          p.ty = pt.y;
-          p.tr = accent ? 111 : 233;
-          p.tg = accent ? 191 : 233;
-          p.tb = accent ? 203 : 230;
-          p.tAlpha = 1;
-          if (accent) {
-            textBuckets.txtAccent.push(p);
-          } else {
-            textBuckets.txtLight.push(p);
-          }
-        }
-
-        for (var a = 0; a < ambient.length; a++) {
-          var ap = ambient[a];
-          var aAccent = (((a * 2246822519) >>> 0) % 100) < 12;
-          ap.isText = false;
-          ap.isAccent = aAccent;
-          ap.tx = ap.photoX;
-          ap.ty = ap.photoY;
-          ap.tr = aAccent ? 111 : 233;
-          ap.tg = aAccent ? 191 : 233;
-          ap.tb = aAccent ? 203 : 230;
-          ap.tAlpha = 0.12;
-          if (aAccent) {
-            textBuckets.ambAccent.push(ap);
-          } else {
-            textBuckets.ambLight.push(ap);
-          }
-        }
-
-        textTargetsAssigned = true;
-      }
-
-      function updateHintText() {
-        if (!heroHint) return;
-        var key = currentShape === 'photo' ? 'hero_hint_name' : 'hero_hint_photo';
-        heroHint.setAttribute('data-i18n', key);
-        if (I18N[currentLang] && I18N[currentLang][key]) {
-          heroHint.textContent = I18N[currentLang][key];
-        }
-      }
-
-      function beginMorph(targetShape) {
-        if (!textTargetsAssigned) {
-          assignTextTargets(viewW, viewH);
-        }
-        currentShape = targetShape;
-        phase = PHASE_MORPH;
-        phaseElapsed = 0;
-        var toName = targetShape === 'name';
-
-        for (var i = 0; i < particles.length; i++) {
-          var p = particles[i];
-          p.fromX = p.bx;
-          p.fromY = p.by;
-          p.fr = p.rNow !== undefined ? p.rNow : p.pr;
-          p.fg = p.gNow !== undefined ? p.gNow : p.pg;
-          p.fb = p.bNow !== undefined ? p.bNow : p.pb;
-          p.fAlpha = p.alpha;
-
-          if (toName) {
-            p.toX = p.tx;
-            p.toY = p.ty;
-            p.toR = p.tr;
-            p.toG = p.tg;
-            p.toB = p.tb;
-            p.toAlpha = p.tAlpha;
-          } else {
-            p.toX = p.photoX;
-            p.toY = p.photoY;
-            p.toR = p.pr;
-            p.toG = p.pg;
-            p.toB = p.pb;
-            p.toAlpha = 1;
-          }
-        }
-        updateHintText();
-      }
-
-      function initHeroParticles(preserveState) {
-        viewW = hero.clientWidth || window.innerWidth;
-        viewH = hero.clientHeight || window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        canvas.width = Math.round(viewW * dpr);
-        canvas.height = Math.round(viewH * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        particles = samplePhotoParticles(viewW, viewH);
-        textTargetsAssigned = false;
-
-        if (fontReady) {
-          assignTextTargets(viewW, viewH);
-        }
-
-        if (preserveState && introCompleted) {
-          phase = PHASE_IDLE;
-          phaseElapsed = 0;
-          var isName = currentShape === 'name';
-          if (isName && !textTargetsAssigned) {
-            assignTextTargets(viewW, viewH);
-          }
-          for (var i = 0; i < particles.length; i++) {
-            var p = particles[i];
-            p.bx = isName ? p.tx : p.photoX;
-            p.by = isName ? p.ty : p.photoY;
-            p.rNow = isName ? p.tr : p.pr;
-            p.gNow = isName ? p.tg : p.pg;
-            p.bNow = isName ? p.tb : p.pb;
-            p.alpha = isName ? p.tAlpha : 1;
-          }
-        } else {
-          phase = PHASE_FOCUS;
-          phaseElapsed = 0;
-          currentShape = 'photo';
-          introCompleted = false;
-        }
-
-        syncLoop();
-      }
-
-      function applyInteractivePhysics(p, dtScale) {
-        if (pointerActive) {
-          var px = p.bx + p.ox;
-          var py = p.by + p.oy;
-          var dx = px - pointerX;
-          var dy = py - pointerY;
-          var distSq = dx * dx + dy * dy;
-          if (distSq < MOUSE_R_SQ) {
-            var dist = Math.sqrt(distSq);
-            if (dist < 0.5) {
-              dx = 1;
-              dy = 0;
-              dist = 1;
-            }
-            var falloff = 1 - dist / MOUSE_R;
-            var push = falloff * 5.2 * dtScale;
-            p.vx += (dx / dist) * push;
-            p.vy += (dy / dist) * push;
-          }
-        }
-
-        // Critically damped-like spring return (exponential decay, no oscillation)
-        var decay = Math.pow(0.82, dtScale);
-        p.vx = (p.vx - p.ox * 0.075 * dtScale) * decay;
-        p.vy = (p.vy - p.oy * 0.075 * dtScale) * decay;
-        p.ox += p.vx * dtScale;
-        p.oy += p.vy * dtScale;
-
-        if (Math.abs(p.ox) < 0.01 && Math.abs(p.vx) < 0.01) {
-          p.ox = 0;
-          p.vx = 0;
-        }
-        if (Math.abs(p.oy) < 0.01 && Math.abs(p.vy) < 0.01) {
-          p.oy = 0;
-          p.vy = 0;
-        }
-      }
-
-      function renderBatch(list, color, alpha, time, drift) {
-        if (!list.length) return;
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = color;
-        for (var i = 0; i < list.length; i++) {
-          var p = list[i];
-          var x = p.bx + p.ox;
-          var y = p.by + p.oy;
-          if (drift) {
-            x += Math.sin(time * p.driftFreq + p.driftPhase) * p.driftAmpX;
-            y += Math.cos(time * p.driftFreq * 0.85 + p.driftPhase) * p.driftAmpY;
-          }
-          ctx.fillRect(x, y, p.size, p.size);
-        }
-      }
-
-      function loop(now) {
-        if (!isInView || !isPageVisible || prefersReduced) {
-          rafId = 0;
-          return;
-        }
-
-        var dtMs = lastTime ? Math.min(now - lastTime, 50) : 16.67;
-        lastTime = now;
-        var dtScale = Math.min(dtMs / 16.6667, 2);
-        phaseElapsed += dtMs;
-
-        ctx.clearRect(0, 0, viewW, viewH);
-
-        var i, p;
-
-        if (phase === PHASE_FOCUS) {
-          var tFocus = Math.min(1, phaseElapsed / FOCUS_MS);
-          var eFocus = easeOutCubic(tFocus);
-          ctx.globalAlpha = eFocus;
-          for (i = 0; i < particles.length; i++) {
-            p = particles[i];
-            p.bx = p.startX + (p.photoX - p.startX) * eFocus;
-            p.by = p.startY + (p.photoY - p.startY) * eFocus;
-            p.rNow = p.pr;
-            p.gNow = p.pg;
-            p.bNow = p.pb;
-            p.alpha = eFocus;
-            applyInteractivePhysics(p, dtScale);
-            ctx.fillStyle = p.photoColor;
-            ctx.fillRect(p.bx + p.ox, p.by + p.oy, p.ps, p.ps);
-          }
-          if (tFocus >= 1) {
-            phase = PHASE_HOLD;
-            phaseElapsed = 0;
-          }
-        } else if (phase === PHASE_HOLD) {
-          ctx.globalAlpha = 1;
-          for (i = 0; i < particles.length; i++) {
-            p = particles[i];
-            p.bx = p.photoX;
-            p.by = p.photoY;
-            p.alpha = 1;
-            applyInteractivePhysics(p, dtScale);
-            ctx.fillStyle = p.photoColor;
-            ctx.fillRect(p.bx + p.ox, p.by + p.oy, p.ps, p.ps);
-          }
-          if (phaseElapsed >= HOLD_MS && fontReady) {
-            beginMorph('name');
-          }
-        } else if (phase === PHASE_MORPH) {
-          var tMorph = Math.min(1, phaseElapsed / MORPH_MS);
-          var eMorph = easeInOutCubic(tMorph);
-          var burst = Math.pow(Math.sin(Math.PI * tMorph), 1.25);
-
-          for (i = 0; i < particles.length; i++) {
-            p = particles[i];
-            p.bx = p.fromX + (p.toX - p.fromX) * eMorph + p.burstX * burst;
-            p.by = p.fromY + (p.toY - p.fromY) * eMorph + p.burstY * burst;
-            p.rNow = p.fr + (p.toR - p.fr) * eMorph;
-            p.gNow = p.fg + (p.toG - p.fg) * eMorph;
-            p.bNow = p.fb + (p.toB - p.fb) * eMorph;
-            p.alpha = p.fAlpha + (p.toAlpha - p.fAlpha) * eMorph;
-
-            applyInteractivePhysics(p, dtScale);
-            if (p.alpha > 0.01) {
-              ctx.globalAlpha = p.alpha;
-              ctx.fillStyle = 'rgb(' + (p.rNow | 0) + ',' + (p.gNow | 0) + ',' + (p.bNow | 0) + ')';
-              var sNow = currentShape === 'name' ? p.ps + (p.size - p.ps) * eMorph : p.size + (p.ps - p.size) * eMorph;
-              ctx.fillRect(p.bx + p.ox, p.by + p.oy, sNow, sNow);
-            }
-          }
-
-          if (tMorph >= 1) {
-            phase = PHASE_IDLE;
-            phaseElapsed = 0;
-            if (!introCompleted) {
-              introCompleted = true;
-              if (heroMeta) heroMeta.classList.add('is-ready');
-            }
-          }
-        } else {
-          // PHASE_IDLE
-          for (i = 0; i < particles.length; i++) {
-            applyInteractivePhysics(particles[i], dtScale);
-          }
-          if (currentShape === 'name') {
-            renderBatch(textBuckets.ambLight, '#E9E9E6', 0.12, now, true);
-            renderBatch(textBuckets.ambAccent, '#6FBFCB', 0.12, now, true);
-            renderBatch(textBuckets.txtLight, '#E9E9E6', 1, now, false);
-            renderBatch(textBuckets.txtAccent, '#6FBFCB', 1, now, false);
-          } else {
-            ctx.globalAlpha = 1;
-            for (i = 0; i < particles.length; i++) {
-              p = particles[i];
-              ctx.fillStyle = p.photoColor;
-              ctx.fillRect(p.bx + p.ox, p.by + p.oy, p.ps, p.ps);
-            }
-          }
-        }
-
-        ctx.globalAlpha = 1;
-        rafId = window.requestAnimationFrame(loop);
-      }
-
-      function syncLoop() {
-        if (prefersReduced) return;
-        var shouldRun = particles.length > 0 && isInView && isPageVisible;
-        if (shouldRun && !rafId) {
-          lastTime = 0;
-          rafId = window.requestAnimationFrame(loop);
-        } else if (!shouldRun && rafId) {
-          window.cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
-      }
-
-      // Pause when hero leaves viewport or tab is hidden
-      if (!prefersReduced && 'IntersectionObserver' in window) {
-        var heroObserver = new IntersectionObserver(function (entries) {
-          isInView = entries[0] ? entries[0].isIntersecting : true;
-          syncLoop();
-        }, { threshold: 0.01 });
-        heroObserver.observe(hero);
-      }
-
-      if (!prefersReduced) {
-        document.addEventListener('visibilitychange', function () {
-          isPageVisible = !document.hidden;
-          syncLoop();
-        });
-      }
-
-      // Mouse / touch repulsion & shape toggle (skipped entirely when prefers-reduced-motion)
-      if (!prefersReduced) {
-        function updatePointer(clientX, clientY) {
-          var rect = canvas.getBoundingClientRect();
-          pointerX = clientX - rect.left;
-          pointerY = clientY - rect.top;
-        }
-
-        hero.addEventListener('pointerdown', function (e) {
-          downX = e.clientX;
-          downY = e.clientY;
-          movedDuringClick = false;
-          pointerActive = true;
-          updatePointer(e.clientX, e.clientY);
-        }, { passive: true });
-
-        hero.addEventListener('pointermove', function (e) {
-          pointerActive = true;
-          updatePointer(e.clientX, e.clientY);
-          if (Math.abs(e.clientX - downX) > 12 || Math.abs(e.clientY - downY) > 12) {
-            movedDuringClick = true;
-          }
-        }, { passive: true });
-
-        hero.addEventListener('pointerup', function (e) {
-          if (e.pointerType === 'touch') {
-            pointerActive = false;
-          }
-        }, { passive: true });
-
-        hero.addEventListener('pointercancel', function () {
-          pointerActive = false;
-        }, { passive: true });
-
-        hero.addEventListener('pointerleave', function () {
-          pointerActive = false;
-        });
-
-        hero.addEventListener('click', function (e) {
-          if (!introCompleted) return;
-          if (e.detail > 0 && movedDuringClick) return;
-          beginMorph(currentShape === 'name' ? 'photo' : 'name');
-        });
-      }
-
-      // Debounced resize rebuild (250ms)
-      var resizeTimer = 0;
-      window.addEventListener('resize', function () {
-        if (resizeTimer) clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-          var nextW = hero.clientWidth || window.innerWidth;
-          var nextH = hero.clientHeight || window.innerHeight;
-          if (Math.abs(nextW - viewW) <= 1 && Math.abs(nextH - viewH) <= 1) return;
-          if (prefersReduced) {
-            setupStaticReducedHero();
-          } else if (loadedImg || imageFailed) {
-            initHeroParticles(true);
-          }
-        }, 250);
-      });
-
-      // Boot: wait for Cormorant Garamond 500 + hero.jpg
-      var fontPromise = (document.fonts && document.fonts.load)
-        ? Promise.race([
-            document.fonts.load('500 96px "Cormorant Garamond"'),
-            new Promise(function (resolve) { setTimeout(resolve, 2000); })
-          ])
-        : Promise.resolve();
-
-      fontPromise.then(function () {
-        fontReady = true;
-        if (!prefersReduced && particles.length > 0 && !textTargetsAssigned) {
-          assignTextTargets(viewW, viewH);
-          if (phase === PHASE_HOLD && phaseElapsed >= HOLD_MS) {
-            beginMorph('name');
-          }
-        }
-      });
-
-      var heroImg = new Image();
-      heroImg.onload = function () {
-        loadedImg = heroImg;
-        if (prefersReduced) {
-          setupStaticReducedHero();
-        } else {
-          initHeroParticles(false);
-        }
-      };
-      heroImg.onerror = function () {
-        imageFailed = true;
-        if (prefersReduced) {
-          setupStaticReducedHero();
-        } else {
-          initHeroParticles(false);
-        }
-      };
-      heroImg.src = 'assets/hero.jpg';
     })();
+  </script>
+  <script>
+    // 開場：攝影輪播與粒子轉場
+(() => {
+  'use strict';
+
+  const hero = document.getElementById('hero');
+  const canvas = document.getElementById('hero-canvas');
+  const photoA = document.getElementById('hero-photo-a');
+  const photoB = document.getElementById('hero-photo-b');
+  const heroMeta = document.getElementById('hero-meta');
+  const nextBtn = document.getElementById('hero-next');
+  if (!hero || !canvas || !photoA || !photoB || !heroMeta || !nextBtn) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const PHOTOS = [
+    'assets/a-hallstatt.jpg',
+    'assets/a-venice.jpg',
+    'assets/a-lights.jpg',
+    'assets/a-sea.jpg'
+  ];
+
+  const INTRO_DURATION = 2200;
+  const TRANSITION_DURATION = 2600;
+  const STAY_DURATION = 6000;
+  const CROSSFADE_DURATION = 900;
+  const REPULSE_RADIUS = 80;
+  const REPULSE_RADIUS_SQ = REPULSE_RADIUS * REPULSE_RADIUS;
+
+  const BG_R = 0x1c;
+  const BG_G = 0x1f;
+  const BG_B = 0x21;
+
+  // 偵測位元組序以正確寫入 Uint32Array 像素
+  const isLittleEndian = (() => {
+    const buf = new ArrayBuffer(4);
+    new Uint32Array(buf)[0] = 0x0a0b0c0d;
+    return new Uint8Array(buf)[0] === 0x0d;
+  })();
+
+  const BG_COLOR_32 = isLittleEndian
+    ? ((255 << 24) | (BG_B << 16) | (BG_G << 8) | BG_R)
+    : ((BG_R << 24) | (BG_G << 16) | (BG_B << 8) | 255);
+
+  // 三角函數查詢表，避免熱迴圈頻繁呼叫 Math.sin / Math.cos
+  const LUT_SIZE = 4096;
+  const LUT_MASK = 4095;
+  const HALF_LUT = 2048;
+  const QUARTER_LUT = 1024;
+  const LUT_SCALE = LUT_SIZE / (Math.PI * 2);
+  const SIN_LUT = new Float32Array(LUT_SIZE);
+  for (let i = 0; i < LUT_SIZE; i++) {
+    SIN_LUT[i] = Math.sin((i * Math.PI * 2) / LUT_SIZE);
+  }
+  SIN_LUT[0] = 0;
+  SIN_LUT[QUARTER_LUT] = 1;
+  SIN_LUT[HALF_LUT] = 0;
+  SIN_LUT[HALF_LUT + QUARTER_LUT] = -1;
+
+  const offCanvas = document.createElement('canvas');
+  const offCtx = offCanvas.getContext('2d');
+  const lumCounts = new Int32Array(4096);
+
+  const prefersReduced = !!(
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const autoAdvance = !prefersReduced;
+  let useFallbackCrossfade = prefersReduced || !offCtx;
+
+  const entries = PHOTOS.map((src) => ({
+    src,
+    status: 'pending', // 'pending' | 'loading' | 'loaded' | 'error'
+    img: null,
+    callbacks: null,
+    sample: null
+  }));
+
+  let started = false;
+  let state = 'init'; // 'init' | 'intro' | 'stay' | 'transition' | 'crossfade'
+  let currentIdx = -1;
+  let activePhoto = photoA;
+  let targetIdx = -1;
+  let targetEl = photoA;
+  let pendingAdvance = false;
+
+  // 視口與分頁暫停狀態
+  let inViewport = true;
+  let pageVisible = !document.hidden;
+  let paused = !pageVisible;
+
+  // 動畫與計時狀態
+  let rafId = null;
+  let animElapsed = 0;
+  let animDuration = INTRO_DURATION;
+  let lastFrameTime = 0;
+  let revealTriggered = false;
+
+  let stayTimerId = null;
+  let stayElapsed = 0;
+  let stayStartedAt = 0;
+
+  let fadeTimerId = null;
+  let fadeElapsed = 0;
+  let fadeStartedAt = 0;
+  let fadeOutgoing = null;
+  let fadeIncoming = null;
+
+  // 畫布與 TypedArray 粒子資料
+  let cssW = 0;
+  let cssH = 0;
+  let dpr = 1;
+  let devW = 0;
+  let devH = 0;
+  let pSize = 1;
+  let blockFull = 2; // 靜止時粒子鋪滿網格的邊長（裝置像素）
+  let isMobile = false;
+  let particleCount = 0;
+
+  let frameData = null;
+  let frameBuf32 = null;
+  let lumBuf = null;
+  let gridX = null;
+  let gridY = null;
+  let srcX = null;
+  let srcY = null;
+  let dstX = null;
+  let dstY = null;
+  let srcR = null;
+  let srcG = null;
+  let srcB = null;
+  let dstR = null;
+  let dstG = null;
+  let dstB = null;
+  let delay = null;
+  let invSpan = null;
+  let offX = null;
+  let offY = null;
+  let velX = null;
+  let velY = null;
+
+  // 指標推開互動狀態
+  let ptrActive = false;
+  let ptrX = 0;
+  let ptrY = 0;
+
+  function clearStayTimer() {
+    if (stayTimerId !== null) {
+      clearTimeout(stayTimerId);
+      stayTimerId = null;
+    }
+  }
+
+  function clearFadeTimer() {
+    if (fadeTimerId !== null) {
+      clearTimeout(fadeTimerId);
+      fadeTimerId = null;
+    }
+  }
+
+  function revealPhoto(imgEl, withZoom) {
+    imgEl.classList.remove('is-zoom');
+    void imgEl.offsetWidth;
+    imgEl.classList.add('is-shown');
+    if (withZoom) {
+      void imgEl.offsetWidth;
+      imgEl.classList.add('is-zoom');
+    }
+  }
+
+  function findNextValid(fromIdx) {
+    const n = entries.length;
+    for (let offset = 1; offset < n; offset++) {
+      const idx = (fromIdx + offset) % n;
+      if (entries[idx].status !== 'error') return idx;
+    }
+    return -1;
+  }
+
+  function rebuildGrid() {
+    const rect = hero.getBoundingClientRect();
+    const w = Math.round(rect.width) || hero.clientWidth;
+    const h = Math.round(rect.height) || hero.clientHeight;
+    if (w <= 0 || h <= 0) return false;
+
+    cssW = w;
+    cssH = h;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    devW = Math.max(1, Math.round(cssW * dpr));
+    devH = Math.max(1, Math.round(cssH * dpr));
+    pSize = dpr >= 2 ? 2 : 1;
+    isMobile = cssW < 700;
+
+    canvas.width = devW;
+    canvas.height = devH;
+
+    let step = isMobile ? 3 : 2.5;
+    const maxParticles = isMobile ? 32000 : 90000;
+    let cols = Math.max(1, Math.floor(cssW / step));
+    let rows = Math.max(1, Math.floor(cssH / step));
+    while (cols * rows > maxParticles) {
+      step += 0.25;
+      cols = Math.max(1, Math.floor(cssW / step));
+      rows = Math.max(1, Math.floor(cssH / step));
+    }
+
+    const count = cols * rows;
+    particleCount = count;
+    blockFull = Math.max(pSize, Math.ceil(step * dpr));
+
+    frameData = ctx.createImageData(devW, devH);
+    frameBuf32 = new Uint32Array(frameData.data.buffer);
+    lumBuf = new Uint16Array(count);
+
+    gridX = new Float32Array(count);
+    gridY = new Float32Array(count);
+    srcX = new Float32Array(count);
+    srcY = new Float32Array(count);
+    dstX = new Float32Array(count);
+    dstY = new Float32Array(count);
+    srcR = new Uint8Array(count);
+    srcG = new Uint8Array(count);
+    srcB = new Uint8Array(count);
+    dstR = new Uint8Array(count);
+    dstG = new Uint8Array(count);
+    dstB = new Uint8Array(count);
+    delay = new Float32Array(count);
+    invSpan = new Float32Array(count);
+    offX = new Float32Array(count);
+    offY = new Float32Array(count);
+    velX = new Float32Array(count);
+    velY = new Float32Array(count);
+
+    const startX = (cssW - (cols - 1) * step) * 0.5;
+    const startY = (cssH - (rows - 1) * step) * 0.5;
+    let k = 0;
+    for (let r = 0; r < rows; r++) {
+      const y = startY + r * step;
+      for (let c = 0; c < cols; c++) {
+        gridX[k] = startX + c * step;
+        gridY[k] = y;
+        k++;
+      }
+    }
+
+    for (let i = 0; i < entries.length; i++) {
+      entries[i].sample = null;
+    }
+    return true;
+  }
+
+  function getPhotoSample(idx) {
+    const entry = entries[idx];
+    if (!entry || entry.status !== 'loaded' || !entry.img) return null;
+    if (entry.sample) return entry.sample;
+
+    offCanvas.width = cssW;
+    offCanvas.height = cssH;
+
+    // 依 object-fit: cover 與 object-position: center 計算繪製區域
+    const img = entry.img;
+    const iw = img.naturalWidth;
+    const ih = img.naturalHeight;
+    const scale = Math.max(cssW / iw, cssH / ih);
+    const drawW = iw * scale;
+    const drawH = ih * scale;
+    const drawX = (cssW - drawW) * 0.5;
+    const drawY = (cssH - drawH) * 0.5;
+
+    offCtx.clearRect(0, 0, cssW, cssH);
+    offCtx.drawImage(img, drawX, drawY, drawW, drawH);
+
+    let pixels;
+    try {
+      pixels = offCtx.getImageData(0, 0, cssW, cssH).data;
+    } catch (err) {
+      // 畫布被汙染時降級為純雙圖交叉淡入
+      useFallbackCrossfade = true;
+      return null;
+    }
+
+    const count = particleCount;
+    const rArr = new Uint8Array(count);
+    const gArr = new Uint8Array(count);
+    const bArr = new Uint8Array(count);
+    const order = new Uint32Array(count);
+    const lums = lumBuf;
+
+    lumCounts.fill(0);
+    for (let i = 0; i < count; i++) {
+      const px = Math.min(cssW - 1, gridX[i] | 0);
+      const py = Math.min(cssH - 1, gridY[i] | 0);
+      const pIdx = (py * cssW + px) << 2;
+      const r = pixels[pIdx];
+      const g = pixels[pIdx + 1];
+      const b = pixels[pIdx + 2];
+      rArr[i] = r;
+      gArr[i] = g;
+      bArr[i] = b;
+      const lum = ((r * 2126 + g * 7152 + b * 722) * 4095 / 2550000) | 0;
+      lums[i] = lum;
+      lumCounts[lum]++;
+    }
+
+    let sum = 0;
+    for (let l = 0; l < 4096; l++) {
+      const c = lumCounts[l];
+      lumCounts[l] = sum;
+      sum += c;
+    }
+
+    for (let i = 0; i < count; i++) {
+      order[lumCounts[lums[i]]++] = i;
+    }
+
+    entry.sample = { r: rArr, g: gArr, b: bArr, order };
+    return entry.sample;
+  }
+
+  function prepareIntroParticles(sample) {
+    const count = particleCount;
+    const invW = cssW > 0 ? 1 / cssW : 0;
+    for (let i = 0; i < count; i++) {
+      const gx = gridX[i];
+      const gy = gridY[i];
+      srcX[i] = Math.random() * cssW;
+      srcY[i] = Math.random() * cssH;
+      dstX[i] = gx;
+      dstY[i] = gy;
+
+      // 開場粒子呈現微光塵埃感
+      if ((i & 3) === 0) {
+        const glow = 205 + ((Math.random() * 50) | 0);
+        srcR[i] = glow;
+        srcG[i] = glow - 8;
+        srcB[i] = glow - 22;
+      } else {
+        const dim = 38 + ((Math.random() * 44) | 0);
+        srcR[i] = dim;
+        srcG[i] = dim + 2;
+        srcB[i] = dim + 4;
+      }
+
+      dstR[i] = sample.r[i];
+      dstG[i] = sample.g[i];
+      dstB[i] = sample.b[i];
+
+      const d = 0.3 * (gx * invW);
+      delay[i] = d;
+      invSpan[i] = 1 / (1 - d);
+    }
+    offX.fill(0);
+    offY.fill(0);
+    velX.fill(0);
+    velY.fill(0);
+  }
+
+  function prepareTransitionParticles(fromSample, toSample) {
+    const count = particleCount;
+    const fromOrder = fromSample.order;
+    const toOrder = toSample.order;
+    const fr = fromSample.r;
+    const fg = fromSample.g;
+    const fb = fromSample.b;
+    const tr = toSample.r;
+    const tg = toSample.g;
+    const tb = toSample.b;
+    const invW = cssW > 0 ? 1 / cssW : 0;
+
+    // 依亮度排名一對一配對
+    for (let rank = 0; rank < count; rank++) {
+      const sIdx = fromOrder[rank];
+      const dIdx = toOrder[rank];
+      const dx = gridX[dIdx];
+      srcX[rank] = gridX[sIdx];
+      srcY[rank] = gridY[sIdx];
+      dstX[rank] = dx;
+      dstY[rank] = gridY[dIdx];
+
+      srcR[rank] = fr[sIdx];
+      srcG[rank] = fg[sIdx];
+      srcB[rank] = fb[sIdx];
+      dstR[rank] = tr[dIdx];
+      dstG[rank] = tg[dIdx];
+      dstB[rank] = tb[dIdx];
+
+      const d = 0.3 * (dx * invW);
+      delay[rank] = d;
+      invSpan[rank] = 1 / (1 - d);
+    }
+    offX.fill(0);
+    offY.fill(0);
+    velX.fill(0);
+    velY.fill(0);
+  }
+
+  function renderFrame(elapsed, dtSec) {
+    const buf32 = frameBuf32;
+    const count = particleCount;
+    if (!buf32 || count === 0) return;
+
+    buf32.fill(BG_COLOR_32);
+
+    const T = animDuration > 0 ? Math.min(1, Math.max(0, elapsed / animDuration)) : 1;
+    const amp = isMobile ? 36 : 60;
+    const phaseA = T * 5.2;
+    const phaseB = T * 3.6;
+    const phaseC = T * 4.4;
+    const phaseD = T * 3.1;
+
+    const w = devW;
+    const h = devH;
+    const scale = dpr;
+    const ps = pSize;
+    const le = isLittleEndian;
+    const introMode = state === 'intro';
+
+    const hasPtr = ptrActive && dtSec > 0;
+    const mx = ptrX;
+    const my = ptrY;
+    const stiffness = 100;
+    const damping = 14;
+    const pushFactor = 12000 * dtSec;
+
+    for (let i = 0; i < count; i++) {
+      let t = (T - delay[i]) * invSpan[i];
+      if (t <= 0) t = 0;
+      else if (t >= 1) t = 1;
+
+      const u = 1 - t;
+      const e = t < 0.5 ? 4 * t * t * t : 1 - 4 * u * u * u;
+
+      const sx = srcX[i];
+      const sy = srcY[i];
+      let px = sx + (dstX[i] - sx) * e;
+      let py = sy + (dstY[i] - sy) * e;
+
+      // 平滑 2D 流場擺動
+      if (t > 0 && t < 1) {
+        const env = amp * SIN_LUT[((t * HALF_LUT) | 0) & LUT_MASK];
+        const a1 = ((py * 0.0058 + phaseA) * LUT_SCALE) | 0;
+        const a2 = ((px * 0.0041 - py * 0.0049 + phaseB) * LUT_SCALE) | 0;
+        const a3 = ((px * 0.0058 - phaseC) * LUT_SCALE) | 0;
+        const a4 = ((px * 0.0049 + py * 0.0036 + phaseD) * LUT_SCALE) | 0;
+        const fx =
+          SIN_LUT[a1 & LUT_MASK] * 0.65 +
+          SIN_LUT[(a2 + QUARTER_LUT) & LUT_MASK] * 0.35;
+        const fy =
+          SIN_LUT[(a3 + QUARTER_LUT) & LUT_MASK] * 0.65 +
+          SIN_LUT[a4 & LUT_MASK] * 0.35;
+        px += env * fx;
+        py += env * fy;
+      }
+
+      // 指標推開與衰減彈簧回歸
+      let ox = offX[i];
+      let oy = offY[i];
+      if (dtSec > 0) {
+        let vx = velX[i];
+        let vy = velY[i];
+
+        if (hasPtr) {
+          const rdx = px + ox - mx;
+          const rdy = py + oy - my;
+          const distSq = rdx * rdx + rdy * rdy;
+          if (distSq < REPULSE_RADIUS_SQ) {
+            if (distSq > 0.0001) {
+              const dist = Math.sqrt(distSq);
+              const falloff = 1 - dist / REPULSE_RADIUS;
+              const push = (falloff * falloff * pushFactor) / dist;
+              vx += rdx * push;
+              vy += rdy * push;
+            } else {
+              const idxAng = (i * 1573) & LUT_MASK;
+              vx += SIN_LUT[(idxAng + QUARTER_LUT) & LUT_MASK] * 160;
+              vy += SIN_LUT[idxAng] * 160;
+            }
+          }
+        }
+
+        if (ox !== 0 || oy !== 0 || vx !== 0 || vy !== 0) {
+          vx += (-stiffness * ox - damping * vx) * dtSec;
+          vy += (-stiffness * oy - damping * vy) * dtSec;
+          ox += vx * dtSec;
+          oy += vy * dtSec;
+          if (
+            ox > -0.05 && ox < 0.05 &&
+            oy > -0.05 && oy < 0.05 &&
+            vx > -0.5 && vx < 0.5 &&
+            vy > -0.5 && vy < 0.5
+          ) {
+            ox = 0;
+            oy = 0;
+            vx = 0;
+            vy = 0;
+          }
+          offX[i] = ox;
+          offY[i] = oy;
+          velX[i] = vx;
+          velY[i] = vy;
+        }
+      }
+
+      const cx = px + ox;
+      const cy = py + oy;
+      if (cx >= 0 && cy >= 0) {
+        const ix = (cx * scale) | 0;
+        const iy = (cy * scale) | 0;
+        if (ix < w && iy < h) {
+          const sr = srcR[i];
+          const sg = srcG[i];
+          const sb = srcB[i];
+          const r = (sr + (dstR[i] - sr) * t + 0.5) | 0;
+          const g = (sg + (dstG[i] - sg) * t + 0.5) | 0;
+          const b = (sb + (dstB[i] - sb) * t + 0.5) | 0;
+          const color32 = le
+            ? ((255 << 24) | (b << 16) | (g << 8) | r)
+            : ((r << 24) | (g << 16) | (b << 8) | 255);
+
+          // 起點與終點鋪滿網格（看起來是完整照片），飛行途中縮成細點
+          let bs = ps;
+          if (t >= 1 || (t <= 0 && !introMode)) bs = blockFull;
+          else if (t <= 0) bs = ps;
+          else if (introMode) {
+            bs = t < 0.7 ? ps : Math.round(ps + (blockFull - ps) * (t - 0.7) / 0.3);
+          } else {
+            const shrink = SIN_LUT[((t * HALF_LUT) | 0) & LUT_MASK];
+            bs = Math.max(ps, Math.round(blockFull - (blockFull - ps) * Math.min(1, shrink * 2.2)));
+          }
+          const bw = ix + bs <= w ? bs : w - ix;
+          const bh = iy + bs <= h ? bs : h - iy;
+          let row = iy * w + ix;
+          for (let yy = 0; yy < bh; yy++, row += w) {
+            for (let xx = 0; xx < bw; xx++) buf32[row + xx] = color32;
+          }
+        }
+      }
+    }
+
+    ctx.putImageData(frameData, 0, 0);
+  }
+
+  function finishParticlePhase() {
+    rafId = null;
+    ptrActive = false;
+    currentIdx = targetIdx;
+    activePhoto = targetEl;
+    if (!revealTriggered) {
+      revealTriggered = true;
+      revealPhoto(targetEl, true);
+      if (state === 'intro') {
+        heroMeta.classList.add('is-ready');
+      }
+    }
+    enterStay();
+  }
+
+  function tick(now) {
+    rafId = null;
+    if (paused || (state !== 'intro' && state !== 'transition')) return;
+
+    const rawDt = now - lastFrameTime;
+    lastFrameTime = now;
+    const stepMs = rawDt > 100 ? 100 : rawDt < 0 ? 0 : rawDt;
+    animElapsed += stepMs;
+    const dtSec = (stepMs > 50 ? 50 : stepMs) * 0.001;
+
+    const progress = animDuration > 0 ? animElapsed / animDuration : 1;
+
+    if (!revealTriggered && progress >= 0.8) {
+      revealTriggered = true;
+      revealPhoto(targetEl, true);
+      if (state === 'intro') {
+        heroMeta.classList.add('is-ready');
+      }
+    }
+
+    renderFrame(animElapsed, dtSec);
+
+    if (progress >= 1) {
+      finishParticlePhase();
+      return;
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function enterStay() {
+    state = 'stay';
+    stayElapsed = 0;
+    pendingAdvance = false;
+    clearStayTimer();
+    if (autoAdvance && !paused) {
+      scheduleStayTimer();
+    }
+  }
+
+  function scheduleStayTimer() {
+    clearStayTimer();
+    if (!autoAdvance || paused || state !== 'stay' || pendingAdvance) return;
+    const remaining = Math.max(0, STAY_DURATION - stayElapsed);
+    stayStartedAt = performance.now();
+    stayTimerId = setTimeout(() => {
+      stayTimerId = null;
+      stayElapsed = STAY_DURATION;
+      tryAdvance();
+    }, remaining);
+  }
+
+  function finishCrossfade() {
+    if (fadeOutgoing) {
+      fadeOutgoing.classList.remove('is-shown', 'is-zoom');
+      fadeOutgoing.style.zIndex = '';
+    }
+    if (fadeIncoming) {
+      fadeIncoming.style.zIndex = '';
+      activePhoto = fadeIncoming;
+    }
+    currentIdx = targetIdx;
+    fadeOutgoing = null;
+    fadeIncoming = null;
+    enterStay();
+  }
+
+  function scheduleFadeTimer() {
+    clearFadeTimer();
+    if (paused || state !== 'crossfade') return;
+    const remaining = Math.max(0, CROSSFADE_DURATION - fadeElapsed);
+    fadeStartedAt = performance.now();
+    fadeTimerId = setTimeout(() => {
+      fadeTimerId = null;
+      finishCrossfade();
+    }, remaining);
+  }
+
+  function startCrossfade(nextIdx, withZoom) {
+    const outgoing = activePhoto;
+    const incoming = activePhoto === photoA ? photoB : photoA;
+    targetIdx = nextIdx;
+    targetEl = incoming;
+    fadeOutgoing = outgoing;
+    fadeIncoming = incoming;
+
+    incoming.src = entries[nextIdx].src;
+    incoming.classList.remove('is-shown', 'is-zoom');
+    outgoing.style.zIndex = '1';
+    incoming.style.zIndex = '2';
+
+    revealPhoto(incoming, withZoom);
+
+    state = 'crossfade';
+    fadeElapsed = 0;
+    clearFadeTimer();
+    if (!paused) {
+      scheduleFadeTimer();
+    }
+  }
+
+  function startParticleTransition(nextIdx) {
+    const fromSample = getPhotoSample(currentIdx);
+    const toSample = getPhotoSample(nextIdx);
+    if (!fromSample || !toSample) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      startCrossfade(nextIdx, !prefersReduced);
+      return;
+    }
+
+    const outgoing = activePhoto;
+    const incoming = activePhoto === photoA ? photoB : photoA;
+    targetIdx = nextIdx;
+    targetEl = incoming;
+
+    incoming.src = entries[nextIdx].src;
+    incoming.classList.remove('is-shown', 'is-zoom');
+    incoming.style.zIndex = '';
+    outgoing.style.zIndex = '';
+
+    prepareTransitionParticles(fromSample, toSample);
+    state = 'transition';
+    animElapsed = 0;
+    animDuration = TRANSITION_DURATION;
+    revealTriggered = false;
+
+    // 先繪製目前照片的粒子狀態，再淡出目前圖片
+    renderFrame(0, 0);
+    outgoing.classList.remove('is-shown', 'is-zoom');
+
+    if (!paused) {
+      lastFrameTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function tryAdvance() {
+    if (state !== 'stay') return;
+    const nextIdx = findNextValid(currentIdx);
+    if (nextIdx === -1) {
+      pendingAdvance = false;
+      return;
+    }
+
+    const nextEntry = entries[nextIdx];
+    if (nextEntry.status === 'loaded') {
+      pendingAdvance = false;
+      if (useFallbackCrossfade) {
+        startCrossfade(nextIdx, !prefersReduced);
+      } else {
+        startParticleTransition(nextIdx);
+      }
+    } else {
+      pendingAdvance = true;
+      if (nextEntry.status === 'pending') {
+        loadPhoto(nextIdx);
+      }
+    }
+  }
+
+  function handleManualAdvance() {
+    if (state !== 'stay') return;
+    clearStayTimer();
+    tryAdvance();
+  }
+
+  function handlePhotoResolved() {
+    if (started && state === 'stay' && pendingAdvance && !paused) {
+      tryAdvance();
+    }
+  }
+
+  function loadPhoto(idx, onDone) {
+    const entry = entries[idx];
+    if (!entry) return;
+    if (entry.status === 'loaded') {
+      if (onDone) onDone(true);
+      return;
+    }
+    if (entry.status === 'error') {
+      if (onDone) onDone(false);
+      return;
+    }
+    if (entry.status === 'loading') {
+      if (onDone) entry.callbacks.push(onDone);
+      return;
+    }
+
+    entry.status = 'loading';
+    entry.callbacks = onDone ? [onDone] : [];
+    const img = new Image();
+
+    const fail = () => {
+      entry.status = 'error';
+      entry.img = null;
+      const cbs = entry.callbacks;
+      entry.callbacks = null;
+      for (let i = 0; i < cbs.length; i++) cbs[i](false);
+      handlePhotoResolved();
+    };
+
+    img.onload = () => {
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+        entry.img = img;
+        entry.status = 'loaded';
+        const cbs = entry.callbacks;
+        entry.callbacks = null;
+        for (let i = 0; i < cbs.length; i++) cbs[i](true);
+        handlePhotoResolved();
+      } else {
+        fail();
+      }
+    };
+    img.onerror = fail;
+    img.src = entry.src;
+  }
+
+  function preloadRemaining(skipIdx) {
+    for (let i = 0; i < entries.length; i++) {
+      if (i !== skipIdx && entries[i].status === 'pending') {
+        loadPhoto(i);
+      }
+    }
+  }
+
+  function startShow(firstIdx) {
+    started = true;
+    currentIdx = firstIdx;
+    targetIdx = firstIdx;
+    targetEl = photoA;
+    activePhoto = photoA;
+
+    photoA.src = entries[firstIdx].src;
+    photoA.classList.remove('is-shown', 'is-zoom');
+    photoB.classList.remove('is-shown', 'is-zoom');
+
+    if (useFallbackCrossfade) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      revealPhoto(photoA, !prefersReduced);
+      heroMeta.classList.add('is-ready');
+      enterStay();
+      return;
+    }
+
+    if (!rebuildGrid()) {
+      useFallbackCrossfade = true;
+      revealPhoto(photoA, !prefersReduced);
+      heroMeta.classList.add('is-ready');
+      enterStay();
+      return;
+    }
+
+    const sample = getPhotoSample(firstIdx);
+    if (!sample) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      revealPhoto(photoA, !prefersReduced);
+      heroMeta.classList.add('is-ready');
+      enterStay();
+      return;
+    }
+
+    prepareIntroParticles(sample);
+    state = 'intro';
+    animElapsed = 0;
+    animDuration = INTRO_DURATION;
+    revealTriggered = false;
+    renderFrame(0, 0);
+
+    if (!paused) {
+      lastFrameTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function loadInitialPhoto(idx) {
+    if (idx >= entries.length) return;
+    loadPhoto(idx, (ok) => {
+      if (started) return;
+      if (ok) {
+        preloadRemaining(idx);
+        startShow(idx);
+      } else {
+        loadInitialPhoto(idx + 1);
+      }
+    });
+  }
+
+  function pauseActiveWork() {
+    if (state === 'intro' || state === 'transition') {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else if (state === 'stay') {
+      if (stayTimerId !== null) {
+        clearStayTimer();
+        stayElapsed += Math.max(0, performance.now() - stayStartedAt);
+      }
+    } else if (state === 'crossfade') {
+      if (fadeTimerId !== null) {
+        clearFadeTimer();
+        fadeElapsed += Math.max(0, performance.now() - fadeStartedAt);
+      }
+    }
+  }
+
+  function resumeActiveWork() {
+    if (state === 'intro' || state === 'transition') {
+      if (rafId === null) {
+        lastFrameTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    } else if (state === 'stay') {
+      if (pendingAdvance || (autoAdvance && stayElapsed >= STAY_DURATION)) {
+        tryAdvance();
+      } else if (autoAdvance) {
+        scheduleStayTimer();
+      }
+    } else if (state === 'crossfade') {
+      if (fadeElapsed >= CROSSFADE_DURATION) {
+        finishCrossfade();
+      } else {
+        scheduleFadeTimer();
+      }
+    }
+  }
+
+  function syncPauseState() {
+    const nextPaused = !inViewport || !pageVisible;
+    if (nextPaused === paused) return;
+    paused = nextPaused;
+    if (paused) {
+      pauseActiveWork();
+    } else {
+      resumeActiveWork();
+    }
+  }
+
+  function handleResize() {
+    resizeTimerId = null;
+    if (!started) return;
+
+    if (useFallbackCrossfade) {
+      if (state === 'crossfade') {
+        clearFadeTimer();
+        finishCrossfade();
+      }
+      return;
+    }
+
+    const rect = hero.getBoundingClientRect();
+    const newW = Math.round(rect.width) || hero.clientWidth;
+    const newH = Math.round(rect.height) || hero.clientHeight;
+    const newDpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (newW <= 0 || newH <= 0) return;
+    if (newW === cssW && newH === cssH && newDpr === dpr) return;
+
+    const wasTransitioning = state === 'intro' || state === 'transition';
+
+    // 若正在轉場，直接跳至目標照片的停留狀態
+    if (wasTransitioning) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      ptrActive = false;
+
+      const otherEl = targetEl === photoA ? photoB : photoA;
+      otherEl.classList.remove('is-shown', 'is-zoom');
+      otherEl.style.zIndex = '';
+
+      targetEl.style.zIndex = '';
+      if (targetEl.getAttribute('src') !== entries[targetIdx].src) {
+        targetEl.src = entries[targetIdx].src;
+      }
+      if (!targetEl.classList.contains('is-shown')) {
+        revealPhoto(targetEl, true);
+      } else if (!targetEl.classList.contains('is-zoom')) {
+        targetEl.classList.add('is-zoom');
+      }
+
+      heroMeta.classList.add('is-ready');
+      activePhoto = targetEl;
+      currentIdx = targetIdx;
+    }
+
+    if (!rebuildGrid()) return;
+
+    const sample = getPhotoSample(currentIdx);
+    if (!sample) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (wasTransitioning) enterStay();
+      return;
+    }
+
+    prepareTransitionParticles(sample, sample);
+    animDuration = 1;
+    renderFrame(1, 0);
+
+    if (wasTransitioning) {
+      enterStay();
+    }
+  }
+
+  // 事件綁定
+  nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    handleManualAdvance();
+  });
+
+  if (!prefersReduced) {
+    hero.addEventListener('click', () => {
+      handleManualAdvance();
+    });
+
+    const updatePointer = (e) => {
+      if (state !== 'intro' && state !== 'transition') return;
+      const rect = hero.getBoundingClientRect();
+      ptrX = e.clientX - rect.left;
+      ptrY = e.clientY - rect.top;
+      ptrActive = true;
+    };
+
+    hero.addEventListener('pointerdown', updatePointer, { passive: true });
+    hero.addEventListener('pointermove', updatePointer, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      ptrActive = false;
+    });
+    hero.addEventListener('pointercancel', () => {
+      ptrActive = false;
+    });
+    hero.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'mouse') ptrActive = false;
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    pageVisible = !document.hidden;
+    syncPauseState();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (items) => {
+        for (let i = 0; i < items.length; i++) {
+          inViewport = items[i].isIntersecting;
+        }
+        syncPauseState();
+      },
+      { threshold: 0 }
+    );
+    observer.observe(hero);
+  }
+
+  let resizeTimerId = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimerId);
+    resizeTimerId = setTimeout(handleResize, 250);
+  });
+
+  // 先載入第一張照片啟動動畫
+  loadInitialPhoto(0);
+})();
   </script>
 </body>
 </html>
