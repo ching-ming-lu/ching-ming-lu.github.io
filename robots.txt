@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ching-ming-lu.github.io/sitemap.xml
