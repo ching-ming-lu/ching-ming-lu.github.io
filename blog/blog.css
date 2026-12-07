@@ -70,3 +70,4 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .post-list a { grid-template-columns: 48px 1fr; }
   .post-list .k { display: none; }
 }
+.post-body h2 { margin: 2.2em 0 0.8em; font-family: var(--serif-tc); font-weight: 500; font-size: 1.3rem; line-height: 1.45; }

@@ -266,70 +266,23 @@
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       background-color: var(--bg-dark);
       color: var(--text-light);
       overflow: hidden;
     }
 
-    .hero-media {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    html.focus-init .hero-media {
-      filter: blur(14px);
-      transform: scale(1.05);
-      transition: filter 1.4s ease-out, transform 1.4s ease-out;
-    }
-
-    html.focus-init .hero-title-group {
-      opacity: 0;
-      transition: opacity 0.8s ease-out 0.6s;
-    }
-
-    html.focus-init.focus-ready .hero-media {
-      filter: blur(0);
-      transform: scale(1);
-    }
-
-    html.focus-init.focus-ready .hero-title-group {
-      opacity: 1;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        var(--hero-scrim-top) 0%,
-        var(--hero-scrim-mid) 42%,
-        var(--hero-scrim-bottom) 100%
-      );
-      pointer-events: none;
-    }
-
     .hero-content {
       position: relative;
-      z-index: 1;
       width: 100%;
-      padding-top: 112px;
-      padding-bottom: 36px;
+      padding-top: 96px;
+      padding-bottom: 48px;
     }
 
     .hero-layout {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 24px;
-    }
-
-    .hero-title-group {
-      align-self: flex-start;
+      display: grid;
+      gap: 36px;
+      align-items: center;
     }
 
     .hero-title {
@@ -349,13 +302,56 @@
       color: var(--text-light);
     }
 
-    .hero-caption {
+    .hero-figure {
       margin: 0;
-      align-self: flex-end;
-      font-family: var(--font-serif);
-      font-size: 0.9375rem;
-      letter-spacing: 0.06em;
+    }
+
+    .hero-media {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      border-radius: 6px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    html.focus-init .hero-media {
+      filter: blur(14px);
+      transform: scale(1.03);
+      transition: filter 1.4s ease-out, transform 1.4s ease-out;
+    }
+
+    html.focus-init .hero-title-group {
+      opacity: 0;
+      transition: opacity 0.8s ease-out 0.6s;
+    }
+
+    html.focus-init.focus-ready .hero-media {
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    html.focus-init.focus-ready .hero-title-group {
+      opacity: 1;
+    }
+
+    .hero-caption {
+      margin: 14px 0 0;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
       color: var(--text-light-muted);
+    }
+
+    .hero-caption a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-dark);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hero-caption a:hover {
+      color: var(--accent-dark);
+      border-color: var(--accent-dark);
     }
 
     /* Surfaces */
@@ -616,6 +612,88 @@
       transform: scale(1.025);
     }
 
+    .photo-link {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: zoom-in;
+    }
+
+    .photo-link:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 2px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: rgba(16, 18, 19, 0.96);
+      color: var(--text-light);
+    }
+
+    .lightbox::backdrop {
+      background: rgba(16, 18, 19, 0.96);
+    }
+
+    .lightbox[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox img {
+      max-width: calc(100vw - 32px);
+      max-height: calc(100dvh - 96px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+    }
+
+    .lightbox button {
+      position: absolute;
+      border: 0;
+      background: transparent;
+      color: var(--text-light-muted);
+      font: inherit;
+      font-size: 1.75rem;
+      line-height: 1;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .lightbox button:hover,
+    .lightbox button:focus-visible {
+      color: var(--text-light);
+    }
+
+    .lightbox-close { top: 8px; right: 8px; }
+    .lightbox-prev,
+    .lightbox-next { top: 50%; transform: translateY(-50%); font-size: 2.75rem !important; padding: 24px 16px !important; }
+    .lightbox-prev { left: 4px; }
+    .lightbox-next { right: 4px; }
+
+    .lightbox-count {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
+      letter-spacing: 0.08em;
+      color: var(--text-light-muted);
+    }
+
     /* About (Experience & Awards) */
     .about-section {
       padding-block: 80px;
@@ -721,13 +799,13 @@
       }
 
       .hero-content {
-        padding-bottom: 52px;
+        padding-top: 112px;
+        padding-bottom: 64px;
       }
 
       .hero-layout {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-end;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 64px;
       }
 
       .opening {
@@ -852,22 +930,24 @@
 
   <main>
     <section class="hero" aria-label="主視覺" data-i18n-aria="hero_aria">
-      <img
-        src="assets/hero.webp"
-        alt="奧地利哈爾施塔特湖畔清晨攝影"
-        data-i18n-alt="hero_alt"
-        class="hero-media"
-        fetchpriority="high"
-        decoding="async"
-      >
-      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
         <div class="hero-layout">
           <div class="hero-title-group">
             <h1 class="hero-title">Vincent Lu</h1>
             <p class="hero-subtitle" data-i18n="hero_subtitle">影像・攝影・設計</p>
           </div>
-          <p class="hero-caption">Hallstatt, Austria</p>
+          <figure class="hero-figure">
+            <img
+              src="assets/homie-flow.webp"
+              alt="Homie 作業通：左邊是孩子寫好的數學學習單，右邊手機畫面標出哪一題要訂正"
+              data-i18n-alt="hero_alt"
+              class="hero-media"
+              width="1600" height="1200"
+              fetchpriority="high"
+              decoding="async"
+            >
+            <figcaption class="hero-caption"><a href="homie.html" data-i18n="hero_caption">最近在做：Homie 作業通，拍一張作業，看哪題要訂正 →</a></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -994,31 +1074,31 @@
         <h2 class="section-title" id="photo-heading" data-reveal data-i18n="photo_heading">攝影</h2>
         <div class="photo-grid" data-reveal>
           <figure class="photo-item">
-            <img src="assets/p-venice.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <a class="photo-link" href="assets/p-venice-l.webp" aria-label="放大第 1 張"><img src="assets/p-venice.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy"></a>
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-stairs.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <a class="photo-link" href="assets/p-stairs-l.webp" aria-label="放大第 2 張"><img src="assets/p-stairs.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy"></a>
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-lightshow.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <a class="photo-link" href="assets/p-lightshow-l.webp" aria-label="放大第 3 張"><img src="assets/p-lightshow.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy"></a>
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-sea.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <a class="photo-link" href="assets/p-sea-l.webp" aria-label="放大第 4 張"><img src="assets/p-sea.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy"></a>
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-waterfall.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <a class="photo-link" href="assets/p-waterfall-l.webp" aria-label="放大第 5 張"><img src="assets/p-waterfall.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy"></a>
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-ricefield.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <a class="photo-link" href="assets/p-ricefield-l.webp" aria-label="放大第 6 張"><img src="assets/p-ricefield.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy"></a>
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-tower.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <a class="photo-link" href="assets/p-tower-l.webp" aria-label="放大第 7 張"><img src="assets/p-tower.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy"></a>
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-yellow.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <a class="photo-link" href="assets/p-yellow-l.webp" aria-label="放大第 8 張"><img src="assets/p-yellow.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy"></a>
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-village.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <a class="photo-link" href="assets/p-village-l.webp" aria-label="放大第 9 張"><img src="assets/p-village.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy"></a>
           </figure>
         </div>
       </div>
@@ -1084,7 +1164,8 @@
           nav_about: '關於',
           nav_contact: '聯絡',
           hero_aria: '主視覺',
-          hero_alt: '奧地利哈爾施塔特湖畔清晨攝影',
+          hero_alt: 'Homie 作業通：左邊是孩子寫好的數學學習單，右邊手機畫面標出哪一題要訂正',
+          hero_caption: '最近在做：Homie 作業通，拍一張作業，看哪題要訂正 →',
           hero_subtitle: '影像・攝影・設計',
           opening_aria: '開場介紹',
           opening_intro: '寫過劇本、拍過微電影，後來在公部門做了十年設計，把政府要說的話整理成大家看得懂的畫面。下班後拍照、看電影，也替家裡做一些小工具：孩子的作業、家裡的帳。',
@@ -1134,7 +1215,8 @@
           nav_about: 'About',
           nav_contact: 'Contact',
           hero_aria: 'Hero',
-          hero_alt: 'Early morning photograph by the lake in Hallstatt, Austria',
+          hero_alt: 'Homie: a finished math worksheet next to a phone screen showing which question needs fixing',
+          hero_caption: 'Lately: Homie, snap a photo of homework and see what needs fixing →',
           hero_subtitle: 'Film · Photography · Design',
           opening_aria: 'Introduction',
           opening_intro: 'I started out directing short films, then spent ten years in public-sector design and communications, believing good design makes public information clearer. Off work I take photos, watch films, and build small tools for my family—then open-source them.',
@@ -1359,6 +1441,56 @@
       setTimeout(function () {
         targets.forEach(function (el) { el.classList.add('is-visible'); });
       }, 3000);
+    })();
+  </script>
+  <dialog class="lightbox" id="lightbox" aria-label="攝影作品">
+    <img id="lightbox-img" alt="">
+    <button type="button" class="lightbox-prev" aria-label="上一張">‹</button>
+    <button type="button" class="lightbox-next" aria-label="下一張">›</button>
+    <button type="button" class="lightbox-close" aria-label="關閉">×</button>
+    <p class="lightbox-count" id="lightbox-count"></p>
+  </dialog>
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox');
+      if (!box || typeof box.showModal !== 'function') return;
+      var links = Array.prototype.slice.call(document.querySelectorAll('.photo-link'));
+      var img = document.getElementById('lightbox-img');
+      var count = document.getElementById('lightbox-count');
+      var i = 0;
+      function show(k) {
+        i = (k + links.length) % links.length;
+        img.src = links[i].getAttribute('href');
+        img.alt = links[i].querySelector('img').alt;
+        count.textContent = (i + 1) + ' / ' + links.length;
+        var next = new Image();
+        next.src = links[(i + 1) % links.length].getAttribute('href');
+      }
+      links.forEach(function (a, k) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          show(k);
+          box.showModal();
+        });
+      });
+      box.querySelector('.lightbox-prev').addEventListener('click', function () { show(i - 1); });
+      box.querySelector('.lightbox-next').addEventListener('click', function () { show(i + 1); });
+      box.querySelector('.lightbox-close').addEventListener('click', function () { box.close(); });
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+      box.addEventListener('close', function () { links[i].focus(); });
+      document.addEventListener('keydown', function (e) {
+        if (!box.open) return;
+        if (e.key === 'ArrowLeft') show(i - 1);
+        if (e.key === 'ArrowRight') show(i + 1);
+      });
+      var x0 = null;
+      box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+        x0 = null;
+      });
     })();
   </script>
 </body>

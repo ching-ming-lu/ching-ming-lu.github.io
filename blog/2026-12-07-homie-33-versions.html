@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>為了陪寫作業，半年改了 33 個版本｜Vincent Lu 部落格</title>
+  <meta name="description" content="下班陪孩子寫作業常卡關，我替家裡做了「Homie 作業通」這個網頁工具，半年內一邊用一邊改了 33 個版本。">
+  <link rel="canonical" href="https://ching-ming-lu.github.io/blog/2026-12-07-homie-33-versions.html">
+  <meta property="og:title" content="為了陪寫作業，半年改了 33 個版本｜Vincent Lu 部落格">
+  <meta property="og:description" content="下班陪孩子寫作業常卡關，我替家裡做了「Homie 作業通」這個網頁工具，半年內一邊用一邊改了 33 個版本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ching-ming-lu.github.io/blog/2026-12-07-homie-33-versions.html">
+  <meta property="og:image" content="https://ching-ming-lu.github.io/assets/homie-flow.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="Vincent Lu 部落格" href="https://ching-ming-lu.github.io/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "為了陪寫作業，半年改了 33 個版本", "datePublished": "2026-12-07", "inLanguage": "zh-Hant-TW", "url": "https://ching-ming-lu.github.io/blog/2026-12-07-homie-33-versions.html", "image": "https://ching-ming-lu.github.io/assets/homie-flow.jpg", "author": {"@type": "Person", "name": "Vincent Lu", "alternateName": ["呂璟明", "Ching-Ming Lu"], "url": "https://ching-ming-lu.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到內容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Vincent Lu</a>
+      <nav aria-label="主導覽">
+        <a href="../index.html#work">作品</a>
+        <a href="../how.html">方法</a>
+        <a href="../about.html">關於</a>
+        <a href="../blog/" aria-current="page">部落格</a>
+        <a href="../index.html#contact">聯絡</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap post">
+    <article>
+      <p class="post-meta"><span class="post-kind">做東西</span><time datetime="2026-12-07">2026 年 12 月 7 日</time></p>
+      <h1 class="post-title">為了陪寫作業，半年改了 33 個版本</h1>
+      <div class="post-body">
+      <p>下班後陪孩子寫作業，我最常卡住的地方，是「這題要怎麼教」。直接給答案，孩子學不到東西。想自己從頭講，又常講不清楚。看過市面上的解題 App，多半直接秀答案，還要把孩子的作業照片傳到別人的伺服器。我一直想，能不能有一個站在家長這邊的工具。</p>
+      <h2>從 KidAI 到 Homie 作業通</h2>
+      <p>2026 年 6 月 7 日晚上，我做出了第一版。作法很單純，拍照後交給 Gemini 看圖，讓它逐題回答。另外也放了一個功能，可以拍繪本、唸給孩子聽。當時叫 KidAI，隔天改名叫「Homie 作業通」。</p>
+      <p>剛開始自己用，很快就發現文字一長，要找重點並不容易。到了 7 月，我把答錯的地方用紅色標出來，不用在一大段說明裡自己找。</p>
+      <p>9 月又遇到另一種狀況。像童詩、閱讀心得這種分不了科目的作業，只看照片很難知道怎麼幫，於是我加了「補充提示」欄位，讓家長能用自己的話先交代。回答的順序也改了，先列出「哪幾題要訂正」，後面再細講。也是從那時候起，我開始寫自動測試，第一次寫了 34 項。</p>
+      <h2>拆開步驟，用起來比較順</h2>
+      <p>10 月主要在改繪本的功能。那時讓故事可以用比較自然的 AI 語音來唸，也加了一個「陪讀小老師」，會在故事中間停下來解釋難詞、問孩子問題。後來又多了跟讀模式，孩子唸一句，立刻就知道哪個字唸錯。</p>
+      <p>10 月 12 日那天，我一口氣做了好幾版，把整個介面重新整理過。想法很簡單，孩子常用的功能放前面，設一次就不動的東西，全部收進設定裡。</p>
+      <p>解題結果也改成了卡片，最上面直接寫明有幾題要訂正、幾題還沒寫。還沒寫的題目先給提示一、提示二，最後才能看答案，避免孩子直接抄。寫錯的題目會自動收進錯題本，之後可以再練類似題。</p>
+      <p>後來也加上了每次大約花多少錢的顯示。因為是用家長自己申請的金鑰付費，畫面上有個數字寫清楚，讓人心裡有數。</p>
+      <h2>說清楚定位，寫錯就改</h2>
+      <p>11 月的修改比較偏向把事情說清楚。第一次打開網頁，不用先設定就能直接看範例。我也把定位寫明白：這是給家長用的工具，由家長自己申請金鑰、先看過結果，再決定怎麼陪孩子。</p>
+      <p>那個月還更正了介紹頁上一個寫錯的說法。原本上面寫著孩子的作業不會被拿去訓練模型，後來確認 Google 免費方案還是可能拿內容去改善產品。寫錯的地方要自己講清楚，所以我把這句話拿掉，改成提醒家長拍照前先遮住姓名和學校。</p>
+      <p>到了 12 月，畫面上多了一個數字，顯示 AI 回答花了幾秒。因為自己用起來覺得有時等太久，想先量清楚花多少時間，再決定後面怎麼改。</p>
+      <p>到 12 月初，Homie 作業通已經改到第 33 個版本，自動測試也增加到 352 項。整個工具其實只有一個網頁檔案，沒有伺服器，也沒有資料庫。照片直接從手機送到家長自己選的 AI 服務，金鑰也只存在手機瀏覽器裡。程式碼公開在 <a href="https://github.com/ching-ming-lu/homie">GitHub</a>，用的是 AGPL-3.0 授權。</p>
+      <h2>工具之外，還是老習慣</h2>
+      <p>這 33 個版本，程式大部分是和 AI 一起寫出來的。分工一直很單純，我負責決定要做什麼、不做什麼，在手機上實際用、發現哪裡不對；至於寫程式和跑測試，很多就交給 AI。</p>
+      <p>這半年改下來，我覺得最有用的還是設計工作的習慣。先想清楚真正使用的人是誰，把畫面上的話說清楚，不順的地方就改到順手為止。平常在公部門做設計這樣做，現在替家裡做這個小工具，靠的也還是這幾件事。</p>
+      <p>現在這個工具還在繼續改。每天晚上陪孩子寫作業時照常打開來用，發現哪裡不順就記下來，隔天再改。</p>
+      <p>想試試看的話，<a href="https://ching-ming-lu.github.io/homie/">Homie 作業通</a>打開就有範例可以看，不用註冊；<a href="../homie.html">專案頁</a>有比較完整的介紹。</p>
+      </div>
+
+    </article>
+      <nav class="post-nav" aria-label="上一篇與下一篇">
+        <a href="2015-01-07-london-pass-72hr-2014.html"><span>較舊</span>London Pass 72hr 2014 攻略!!</a>
+        <span></span>
+      </nav>
+      <p class="back"><a href="./">← 所有文章</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Vincent Lu</div>
+  </footer>
+</body>
+</html>
