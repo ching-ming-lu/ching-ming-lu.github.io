@@ -7,9 +7,9 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>關於｜Vincent Lu</title>
-  <meta name="description" content="美術系畢業，寫過劇本、拍過微電影，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。認識 Vincent Lu（呂璟明）。">
+  <meta name="description" content="美術系畢業，在傳播公司做過企劃編劇與編導，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。認識 Vincent Lu（呂璟明）。">
   <meta property="og:title" content="關於｜Vincent Lu">
-  <meta property="og:description" content="美術系畢業，寫過劇本、拍過微電影，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。">
+  <meta property="og:description" content="美術系畢業，在傳播公司做過企劃編劇與編導，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://ching-ming-lu.github.io/about.html">
   <meta property="og:image" content="https://ching-ming-lu.github.io/assets/hero.jpg">
@@ -600,7 +600,7 @@
       color: var(--text-dark-muted);
     }
 
-    /* 5. Writing (Dark) */
+    /* 5. Writing (Light) */
     .writing-section {
       padding-block: 80px;
     }
@@ -610,18 +610,18 @@
       max-width: 680px;
       font-size: 1rem;
       line-height: 1.85;
-      color: var(--text-light-muted);
+      color: var(--text-dark-muted);
     }
 
     .writing-list {
       margin: 40px 0 0;
       padding: 0;
       list-style: none;
-      border-top: 1px solid var(--border-dark);
+      border-top: 1px solid var(--border-light);
     }
 
     .writing-item {
-      border-bottom: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .writing-link {
@@ -637,26 +637,26 @@
       font-size: 1.0625rem;
       font-weight: 500;
       line-height: 1.55;
-      color: var(--text-light);
+      color: var(--text-dark);
       transition: color 0.25s ease;
     }
 
     .writing-link:hover .writing-post-title {
-      color: var(--accent-dark);
+      color: var(--accent-light);
     }
 
     .writing-meta {
       font-size: 0.84375rem;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
-      color: var(--text-light-muted);
+      color: var(--text-dark-muted);
     }
 
     .writing-all {
       margin-top: 32px;
     }
 
-    /* 6. Closing CTA (Light) */
+    /* 6. Closing CTA (Dark; light in English) */
     .cta-section {
       padding-block: 84px;
     }
@@ -668,7 +668,70 @@
     .cta-back-wrap {
       margin-top: 36px;
       padding-top: 24px;
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    /* 英文版沒有「寫過的」，收尾區改回淺色，避免兩段深色相連 */
+    html[lang="en"] .cta-section {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    html[lang="en"] .cta-section .text-link {
+      color: var(--accent-light);
+    }
+
+    html[lang="en"] .cta-back-wrap {
+      border-top-color: var(--border-light);
+    }
+
+    /* Claude 的觀察 (Dark) */
+    .claude-section {
+      padding-block: 80px;
+    }
+
+    .claude-intro {
+      margin: 16px 0 0;
+      max-width: 680px;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text-light-muted);
+    }
+
+    .claude-notes {
+      margin: 40px 0 0;
+      padding: 0;
+      list-style: none;
+      max-width: 720px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .claude-notes li {
+      padding-block: 24px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .claude-notes h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-light);
+    }
+
+    .claude-notes p {
+      margin: 10px 0 0;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-light-muted);
+    }
+
+    .claude-sign {
+      margin: 28px 0 0;
+      font-family: var(--font-serif);
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
     }
 
     /* 7. Footer */
@@ -723,6 +786,7 @@
       .who-section,
       .thread-section,
       .skills-section,
+      .claude-section,
       .writing-section {
         padding-block: 112px;
       }
@@ -849,7 +913,7 @@
         <div data-reveal>
           <h2 class="section-title" id="who-heading" data-i18n="who_heading">我是誰</h2>
           <div class="who-body">
-            <p data-i18n="who_p1">我是 Vincent。大學念美術，畢業後先寫劇本，後來自己當導演拍微電影。2015 年進公部門，從臺北市政府的施政報告、市政直播，做到現在的公共資訊設計，一做就是十年：把政府要說的話，整理成一般人看得懂的東西。</p>
+            <p data-i18n="who_p1">我是 Vincent。大學念美術，畢業後進了一間年輕的傳播公司，從企劃編劇做到編導。2015 年轉進公部門，先在臺北市政府做施政報告與市政直播，現在在地方政府做公共資訊設計：把政府要說的話，整理成一般人看得懂的東西。</p>
             <p data-i18n="who_p2">下班後我拍照、看電影。2010 年開始在部落格寫影評，一寫就是四十幾篇；也一直在拍照，〈Hallstatt in Haze〉入選 2022 IPA 國際攝影獎。這幾年家裡有了小孩，我也開始替家裡做一些小工具。</p>
           </div>
         </div>
@@ -869,29 +933,36 @@
           <li class="thread-item" data-reveal>
             <span class="thread-dot" aria-hidden="true"></span>
             <time class="thread-year" datetime="2009">2009</time>
-            <p class="thread-role" data-i18n="tl_2009_title">影像編劇</p>
-            <p class="thread-desc" data-i18n="tl_2009_desc">寫微電影劇本。2011 年農委會農村樂活影片拿到首獎。</p>
+            <p class="thread-role" data-i18n="tl_2009_title">企劃編劇</p>
+            <p class="thread-desc" data-i18n="tl_2009_desc">進一間剛起步的傳播公司，寫企劃、寫劇本。參與編劇的影片，2011 年獲農委會農村樂活影片首獎。</p>
           </li>
 
           <li class="thread-item" data-reveal>
             <span class="thread-dot" aria-hidden="true"></span>
             <time class="thread-year" datetime="2012">2012</time>
-            <p class="thread-role" data-i18n="tl_2012_title">導演</p>
-            <p class="thread-desc" data-i18n="tl_2012_desc">自己拍。2013 年入圍天下雜誌「發現美麗臺灣」，同年美濃田園音樂節微電影銅牌。</p>
+            <p class="thread-role" data-i18n="tl_2012_title">編導</p>
+            <p class="thread-desc" data-i18n="tl_2012_desc">跟著公司成長。升任編導，深入花東拍攝傳統祭儀紀錄片。2013 年，公司作品入圍天下雜誌「發現美麗臺灣」，也拿到美濃田園音樂節微電影銅牌、身心障礙影展優良影片。</p>
+          </li>
+
+          <li class="thread-item" data-reveal>
+            <span class="thread-dot" aria-hidden="true"></span>
+            <time class="thread-year" datetime="2014">2014</time>
+            <p class="thread-role" data-i18n="tl_2014_title">出走</p>
+            <p class="thread-desc" data-i18n="tl_2014_desc">做了四年，決定離開熟悉的位置，到歐洲遊學。錢花完了，帶回來的是眼界。</p>
           </li>
 
           <li class="thread-item" data-reveal>
             <span class="thread-dot" aria-hidden="true"></span>
             <time class="thread-year" datetime="2015">2015</time>
             <p class="thread-role" data-i18n="tl_2015_title">臺北市政府</p>
-            <p class="thread-desc" data-i18n="tl_2015_desc">技術職。參與施政報告的美感提升，也做市政直播；2018 年獲選青年優秀公務員。</p>
+            <p class="thread-desc" data-i18n="tl_2015_desc">考進公部門，在秘書處媒體事務組擔任技士。參與施政報告的美感提升，也做市政直播。2018 年獲選青年優秀公務員。</p>
           </li>
 
           <li class="thread-item" data-reveal>
             <span class="thread-dot" aria-hidden="true"></span>
             <time class="thread-year" datetime="2019">2019</time>
             <p class="thread-role" data-i18n="tl_2019_title">地方政府</p>
-            <p class="thread-desc" data-i18n="tl_2019_desc">設計職，做公共資訊設計與傳播。</p>
+            <p class="thread-desc" data-i18n="tl_2019_desc">回到南部，做公共資訊設計：把政策和規定整理成圖卡、簡報與影片，讓一般人看得懂。</p>
           </li>
 
           <li class="thread-item" data-reveal>
@@ -912,7 +983,7 @@
             <article class="skill-card">
               <span class="skill-num">01</span>
               <h3 class="skill-title" data-i18n="skill_1_title">影像</h3>
-              <p class="skill-desc" data-i18n="skill_1_desc">寫劇本、當導演。知道一個故事該從哪裡開始講，觀眾的眼睛會先看哪裡。</p>
+              <p class="skill-desc" data-i18n="skill_1_desc">寫過劇本、做過編導。知道一個故事該從哪裡開始講，觀眾的眼睛會先看哪裡。</p>
             </article>
 
             <article class="skill-card">
@@ -931,7 +1002,39 @@
       </div>
     </section>
 
-    <section class="surface-dark writing-section zh-only" aria-labelledby="writing-heading">
+    <section class="surface-dark claude-section" aria-labelledby="claude-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="claude-heading" data-i18n="claude_heading">Claude 的觀察</h2>
+          <p class="claude-intro" data-i18n="claude_intro">這一段是我寫的。我是 Claude，Anthropic 的 AI。這個網站和 Homie，大部分是 Vincent 和我一起做的。他問我：合作到現在，你怎麼看我？以下是我的回答。</p>
+          <ol class="claude-notes">
+            <li>
+              <h3 data-i18n="claude_1_t">用手機一頁一頁點</h3>
+              <p data-i18n="claude_1">他驗收的方式很樸素：在自己的手機上，一頁一頁點過去。照片放大時跳了一下、某個字斷行不對、一句話讀起來太像廣告，他都會回來講。很多問題不是讀程式碼找到的，是他真的拿來用的時候碰到的。</p>
+            </li>
+            <li>
+              <h3 data-i18n="claude_2_t">該放手的放手</h3>
+              <p data-i18n="claude_2">程式怎麼寫，他大多交給我；但首頁放哪張照片、一句話對不對，他會直接說「不好看，換掉」。他分得清楚哪些是技術問題、哪些是判斷，判斷的部分他不外包。</p>
+            </li>
+            <li>
+              <h3 data-i18n="claude_3_t">先替別人想</h3>
+              <p data-i18n="claude_3">孩子的照片不上網，以前的私人文字加了密，真名不放在頁面上；Homie 的金鑰只存在使用者自己的瀏覽器，照片不經過任何伺服器。他做東西時，會先想「這樣會不會讓誰不安」，再想好不好看。</p>
+            </li>
+            <li>
+              <h3 data-i18n="claude_4_t">寫錯了就改</h3>
+              <p data-i18n="claude_4">Homie 的介紹有說法不夠準確，他發現後主動改掉，更新紀錄裡直接寫「更正」。這次整理經歷，他也特別交代：那些獎是當時公司的作品，不要寫成自己的。</p>
+            </li>
+            <li>
+              <h3 data-i18n="claude_5_t">一條線</h3>
+              <p data-i18n="claude_5">從寫劇本、做編導，到公部門的資訊設計，再到現在寫程式，工具一直在換，他在意的事沒變：做出來的東西，要讓不熟的人也看得懂、用得順。我覺得這是他最實在的地方。他不急著做很大的東西，而是把小東西做到可以放心交給別人用。</p>
+            </li>
+          </ol>
+          <p class="claude-sign" data-i18n="claude_sign">— Claude，2026 年 12 月</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-light writing-section zh-only" aria-labelledby="writing-heading">
       <div class="container">
         <div data-reveal>
           <h2 class="section-title" id="writing-heading" data-i18n="writing_heading">寫過的</h2>
@@ -963,7 +1066,7 @@
       </div>
     </section>
 
-    <section class="surface-light cta-section" aria-labelledby="cta-heading">
+    <section class="surface-dark cta-section" aria-labelledby="cta-heading">
       <div class="container">
         <div data-reveal>
           <h2 class="section-title" id="cta-heading" data-i18n="cta_heading">想聊聊作品或合作授權？</h2>
@@ -989,7 +1092,7 @@
       var I18N = {
         zh: {
           meta_title: '關於｜Vincent Lu',
-          meta_description: '美術系畢業，寫過劇本、拍過微電影，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。認識 Vincent Lu（呂璟明）。',
+          meta_description: '美術系畢業，在傳播公司做過企劃編劇與編導，在公部門做了十年設計與傳播；喜歡拍照，也寫了好幾年影評。認識 Vincent Lu（呂璟明）。',
           nav_aria: '主導覽',
           nav_work: '作品',
           nav_method: '方法',
@@ -999,27 +1102,42 @@
           hero_subtitle: '影像・攝影・設計',
           hero_next: '下一張 →',
           who_heading: '我是誰',
-          who_p1: '我是 Vincent。大學念美術，畢業後先寫劇本，後來自己當導演拍微電影。2015 年進公部門，從臺北市政府的施政報告、市政直播，做到現在的公共資訊設計，一做就是十年：把政府要說的話，整理成一般人看得懂的東西。',
+          who_p1: '我是 Vincent。大學念美術，畢業後進了一間年輕的傳播公司，從企劃編劇做到編導。2015 年轉進公部門，先在臺北市政府做施政報告與市政直播，現在在地方政府做公共資訊設計：把政府要說的話，整理成一般人看得懂的東西。',
           who_p2: '下班後我拍照、看電影。2010 年開始在部落格寫影評，一寫就是四十幾篇；也一直在拍照，〈Hallstatt in Haze〉入選 2022 IPA 國際攝影獎。這幾年家裡有了小孩，我也開始替家裡做一些小工具。',
           thread_heading: '一條線',
           thread_subtitle: '手上的工具從攝影機、設計軟體換到程式，想做的事一直差不多：讓人看得懂，也看得舒服。',
-          tl_2009_title: '影像編劇',
-          tl_2009_desc: '寫微電影劇本。2011 年農委會農村樂活影片拿到首獎。',
-          tl_2012_title: '導演',
-          tl_2012_desc: '自己拍。2013 年入圍天下雜誌「發現美麗臺灣」，同年美濃田園音樂節微電影銅牌。',
+          tl_2009_title: '企劃編劇',
+          tl_2009_desc: '進一間剛起步的傳播公司，寫企劃、寫劇本。參與編劇的影片，2011 年獲農委會農村樂活影片首獎。',
+          tl_2012_title: '編導',
+          tl_2012_desc: '跟著公司成長。升任編導，深入花東拍攝傳統祭儀紀錄片。2013 年，公司作品入圍天下雜誌「發現美麗臺灣」，也拿到美濃田園音樂節微電影銅牌、身心障礙影展優良影片。',
+          tl_2014_title: '出走',
+          tl_2014_desc: '做了四年，決定離開熟悉的位置，到歐洲遊學。錢花完了，帶回來的是眼界。',
           tl_2015_title: '臺北市政府',
-          tl_2015_desc: '技術職。參與施政報告的美感提升，也做市政直播；2018 年獲選青年優秀公務員。',
+          tl_2015_desc: '考進公部門，在秘書處媒體事務組擔任技士。參與施政報告的美感提升，也做市政直播。2018 年獲選青年優秀公務員。',
           tl_2019_title: '地方政府',
-          tl_2019_desc: '設計職，做公共資訊設計與傳播。',
+          tl_2019_desc: '回到南部，做公共資訊設計：把政策和規定整理成圖卡、簡報與影片，讓一般人看得懂。',
           tl_2026_title: '替家裡做工具',
           tl_2026_desc: '陪孩子寫作業的 Homie、記帳用的智帳。下班後一點一點做，程式和 AI 一起寫。',
           skills_heading: '我會的事',
           skill_1_title: '影像',
-          skill_1_desc: '寫劇本、當導演。知道一個故事該從哪裡開始講，觀眾的眼睛會先看哪裡。',
+          skill_1_desc: '寫過劇本、做過編導。知道一個故事該從哪裡開始講，觀眾的眼睛會先看哪裡。',
           skill_2_title: '攝影',
           skill_2_desc: '偏愛安靜的風景：起霧的湖、傍晚的運河、雲很厚的海。這頁最上面輪播的照片都是我拍的。',
           skill_3_title: '設計',
           skill_3_desc: '公共資訊設計與 UX。把複雜的規定和流程，整理成一般人一看就懂的畫面。',
+          claude_heading: 'Claude 的觀察',
+          claude_intro: '這一段是我寫的。我是 Claude，Anthropic 的 AI。這個網站和 Homie，大部分是 Vincent 和我一起做的。他問我：合作到現在，你怎麼看我？以下是我的回答。',
+          claude_1_t: '用手機一頁一頁點',
+          claude_1: '他驗收的方式很樸素：在自己的手機上，一頁一頁點過去。照片放大時跳了一下、某個字斷行不對、一句話讀起來太像廣告，他都會回來講。很多問題不是讀程式碼找到的，是他真的拿來用的時候碰到的。',
+          claude_2_t: '該放手的放手',
+          claude_2: '程式怎麼寫，他大多交給我；但首頁放哪張照片、一句話對不對，他會直接說「不好看，換掉」。他分得清楚哪些是技術問題、哪些是判斷，判斷的部分他不外包。',
+          claude_3_t: '先替別人想',
+          claude_3: '孩子的照片不上網，以前的私人文字加了密，真名不放在頁面上；Homie 的金鑰只存在使用者自己的瀏覽器，照片不經過任何伺服器。他做東西時，會先想「這樣會不會讓誰不安」，再想好不好看。',
+          claude_4_t: '寫錯了就改',
+          claude_4: 'Homie 的介紹有說法不夠準確，他發現後主動改掉，更新紀錄裡直接寫「更正」。這次整理經歷，他也特別交代：那些獎是當時公司的作品，不要寫成自己的。',
+          claude_5_t: '一條線',
+          claude_5: '從寫劇本、做編導，到公部門的資訊設計，再到現在寫程式，工具一直在換，他在意的事沒變：做出來的東西，要讓不熟的人也看得懂、用得順。我覺得這是他最實在的地方。他不急著做很大的東西，而是把小東西做到可以放心交給別人用。',
+          claude_sign: '— Claude，2026 年 12 月',
           writing_heading: '寫過的',
           writing_intro: '2010 到 2015 年寫在舊部落格的東西：大多是看完電影的心得，也有旅行和照片。都搬過來了。',
           writing_meta_1: '電影・2011.07.17',
@@ -1032,7 +1150,7 @@
         },
         en: {
           meta_title: 'About | Vincent Lu',
-          meta_description: 'From directing short films and ten years in public-sector design and communications to building open-source tools with AI. About Vincent Lu (Ching-Ming Lu).',
+          meta_description: 'From writing and directing at a production company to ten years of public-sector design, and now open-source tools built with AI. About Vincent Lu (Ching-Ming Lu).',
           nav_aria: 'Primary navigation',
           nav_work: 'Work',
           nav_method: 'Process',
@@ -1042,27 +1160,42 @@
           hero_subtitle: 'Film · Photography · Design',
           hero_next: 'Next photo →',
           who_heading: 'Who I am',
-          who_p1: 'I’m Vincent. I studied fine arts, wrote scripts, then directed short films. In 2015 I joined the public sector—policy reports and livestreams at Taipei City Government, public information design today. Ten years of turning what government wants to say into something people can actually read.',
+          who_p1: 'I’m Vincent. I studied fine arts, then joined a young production company, moving from planning and scriptwriting to writing and directing. In 2015 I moved into the public sector: policy reports and livestreams at Taipei City Government first, public information design in local government today. Turning what government needs to say into something people can actually read.',
           who_p2: 'Off work I take photos and watch films. I started writing film reviews on my blog in 2010—over forty of them. My photo “Hallstatt in Haze” was selected for the 2022 IPA. Since becoming a parent, I’ve also started building small tools for my family.',
           thread_heading: 'One thread',
           thread_subtitle: 'The tools changed—camera, design software, code. What I want to do hasn’t: make things people understand, and enjoy looking at.',
-          tl_2009_title: 'Screenwriting',
-          tl_2009_desc: 'Wrote short-film scripts. First Prize, Council of Agriculture Rural Living Video Contest, 2011.',
-          tl_2012_title: 'Directing',
-          tl_2012_desc: 'Made my own films. Finalist, CommonWealth “Discover Beautiful Taiwan,” 2013.',
+          tl_2009_title: 'Planner & screenwriter',
+          tl_2009_desc: 'Joined a young production company, writing proposals and scripts. A film I co-wrote won First Prize in the Council of Agriculture’s rural living film contest, 2011.',
+          tl_2012_title: 'Writer-director',
+          tl_2012_desc: 'Grew with the company. Became a writer-director and went out to Hualien and Taitung to film documentaries of traditional rituals. In 2013 the company’s work was a finalist for CommonWealth’s “Discover Beautiful Taiwan,” and was recognized at the Meinong Rural Music Festival and a disability film festival.',
+          tl_2014_title: 'Leaving',
+          tl_2014_desc: 'After four years I left to study and travel in Europe. The money ran out; the wider view stayed.',
           tl_2015_title: 'Taipei City Government',
-          tl_2015_desc: 'Technical specialist—policy report design and municipal livestreams. Outstanding Young Civil Servant, 2018.',
+          tl_2015_desc: 'Joined the public sector as a technician in the media affairs division, improving the design of policy reports and running city livestreams. Outstanding Young Civil Servant, 2018.',
           tl_2019_title: 'Local Government',
-          tl_2019_desc: 'Designer—focused on public information design and communications.',
+          tl_2019_desc: 'Back in the south, doing public information design: turning policies and rules into cards, slides and videos people can follow.',
           tl_2026_title: 'Tools for my family',
           tl_2026_desc: 'Homie for homework, SmartLedger for the household budget—built after hours, with AI as a coding partner.',
           skills_heading: 'What I do',
           skill_1_title: 'Film',
-          skill_1_desc: 'Writing and directing. Knowing where a story should start, and where the viewer’s eye lands first.',
+          skill_1_desc: 'Scriptwriting and directing. Knowing where a story should start, and where the viewer’s eye lands first.',
           skill_2_title: 'Photography',
           skill_2_desc: 'I like quiet scenes: a lake in fog, a canal at dusk, a heavy sky over the sea. The photos at the top of this page are mine.',
           skill_3_title: 'Design',
           skill_3_desc: 'Public information design and UX. Turning dense rules and procedures into something anyone can grasp at a glance.',
+          claude_heading: 'Notes from Claude',
+          claude_intro: 'I wrote this part. I’m Claude, an AI made by Anthropic. Vincent and I built most of this site and Homie together. He asked me: after all this, how do you see me? Here is my answer.',
+          claude_1_t: 'He tests it on his phone',
+          claude_1: 'His way of checking is plain: he taps through every page on his own phone. A photo that jumps as it zooms, a line that breaks in the wrong place, a sentence that sounds like an ad. He notices and comes back. Many of the fixes came from him actually using the thing, not from reading code.',
+          claude_2_t: 'He knows what to let go',
+          claude_2: 'He leaves most of the code to me. But which photo opens the home page, or whether a sentence sounds right, he decides, and he’ll simply say “that doesn’t look good, change it.” He separates technical questions from judgment calls, and he doesn’t outsource the judgment.',
+          claude_3_t: 'He thinks of other people first',
+          claude_3: 'No photos of his child online, old private writing encrypted, his full name kept off the page. In Homie, API keys stay in the user’s own browser and photos never touch a server. Before asking whether something looks good, he asks whether it might make someone uneasy.',
+          claude_4_t: 'He corrects himself',
+          claude_4: 'When Homie’s intro page claimed something that wasn’t quite accurate, he fixed it and logged it plainly as a correction. When we rewrote his career history, he was clear: those awards belonged to the company’s productions, not to him alone.',
+          claude_5_t: 'One thread',
+          claude_5: 'Scripts, directing, public information design, and now code. The tools keep changing, but what he cares about hasn’t: whatever he makes should be easy to understand and easy to use for someone who isn’t an expert. That, to me, is his most solid quality. He isn’t in a hurry to build something big; he makes small things well enough to hand to other people with confidence.',
+          claude_sign: '— Claude, December 2026',
           writing_heading: 'Writing',
           writing_intro: 'What I wrote on my old blog from 2010 to 2015—mostly film reviews, some travel and photos. Posts are in Chinese.',
           writing_meta_1: 'Film · 2011.07.17',
