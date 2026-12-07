@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="google-site-verification" content="xiKraIeUyd47DNb1Qtqmeiie1KtcpCNSlaNU-RsuVuU">
-  <title>Vincent Lu 呂璟明｜影像 × 設計 × AI 小工具</title>
-  <meta name="description" content="Vincent Lu（呂璟明）個人作品集。影像編導出身，從事攝影、公共設計與 UX 設計，現在用 AI 製作開源的生活小工具。">
-  <meta property="og:title" content="Vincent Lu 呂璟明｜影像 × 設計 × AI 小工具">
-  <meta property="og:description" content="拍過微電影、在公部門做了十年的設計與傳播。現在用 AI 做一些小工具，先解決自己家裡的問題，再開源分享給有同樣需求的人。">
+  <title>Vincent Lu｜影像・攝影・設計</title>
+  <meta name="description" content="Vincent Lu（呂璟明）個人作品集。影像編導出身，從事攝影、公共設計與 UX 設計，也拍照、寫影評，替家裡做開源小工具。">
+  <meta property="og:title" content="Vincent Lu｜影像・攝影・設計">
+  <meta property="og:description" content="寫過劇本、拍過微電影，後來在公部門做了十年設計，把政府要說的話整理成大家看得懂的畫面。下班後拍照、看電影，也替家裡做一些小工具：孩子的作業、家裡的帳。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ching-ming-lu.github.io/assets/hero.jpg">
   <meta property="og:url" content="https://ching-ming-lu.github.io/">
@@ -31,7 +34,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -820,6 +823,7 @@
         transform: none;
       }
     }
+    html[lang="en"] .zh-only { display: none !important; }
   </style>
   <script>
     if (window.requestAnimationFrame && (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
@@ -837,8 +841,8 @@
         <a href="how.html" data-i18n="nav_process">方法</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="about.html" data-i18n="nav_about">關於</a>
-        <span class="nav-sep" aria-hidden="true">·</span>
-        <a href="blog/" data-i18n="nav_blog">部落格</a>
+        <span class="nav-sep zh-only" aria-hidden="true">·</span>
+        <a class="zh-only" href="blog/" data-i18n="nav_blog">部落格</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="#contact" data-i18n="nav_contact">聯絡</a>
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
@@ -849,7 +853,7 @@
   <main>
     <section class="hero" aria-label="主視覺" data-i18n-aria="hero_aria">
       <img
-        src="assets/hero.jpg"
+        src="assets/hero.webp"
         alt="奧地利哈爾施塔特湖畔清晨攝影"
         data-i18n-alt="hero_alt"
         class="hero-media"
@@ -861,7 +865,7 @@
         <div class="hero-layout">
           <div class="hero-title-group">
             <h1 class="hero-title">Vincent Lu</h1>
-            <p class="hero-subtitle" data-i18n="hero_subtitle">影像 × 設計 × AI 小工具</p>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">影像・攝影・設計</p>
           </div>
           <p class="hero-caption">Hallstatt, Austria</p>
         </div>
@@ -876,7 +880,7 @@
             <cite class="opening-cite">— Mark Twain</cite>
           </blockquote>
           <p class="opening-intro" data-i18n="opening_intro">
-            拍過微電影、在公部門做了十年的設計與傳播，相信好的設計能讓公共資訊更好懂。現在我用 AI 做一些小工具，先解決自己家裡的問題，再開源分享給有同樣需求的人。
+            寫過劇本、拍過微電影，後來在公部門做了十年設計，把政府要說的話整理成大家看得懂的畫面。下班後拍照、看電影，也替家裡做一些小工具：孩子的作業、家裡的帳。
           </p>
         </div>
       </div>
@@ -896,13 +900,13 @@
           <div class="work-grid" data-reveal>
             <div class="work-media">
               <a class="work-shot" href="homie.html" aria-label="Homie 作業通專案介紹" data-i18n-aria="work_01_aria">
-                <img src="assets/homie-flow.jpg" width="1600" height="1200" alt="左邊是一張二年級數學學習單，右邊手機上的 Homie 已經批改完：第 3 題要訂正，第 6 題還沒寫" data-i18n-alt="work_01_alt" loading="lazy">
+                <img src="assets/homie-flow.webp" width="1600" height="1200" alt="左邊是一張二年級數學學習單，右邊手機上的 Homie 已經批改完：第 3 題要訂正，第 6 題還沒寫" data-i18n-alt="work_01_alt" loading="lazy">
               </a>
             </div>
             <div class="work-content">
               <div class="work-meta">
                 <span class="work-num">01</span>
-                <span class="work-category" data-i18n="work_cat_ai">AI 工具</span>
+                <span class="work-category" data-i18n="work_cat_ai">自己做的工具</span>
               </div>
               <h3 class="work-title" data-i18n="work_01_title">Homie 作業通</h3>
               <p class="work-desc" data-i18n="work_01_desc">
@@ -921,17 +925,17 @@
           <div class="work-grid" data-reveal>
             <div class="work-media">
               <a class="work-shot" href="ledger.html" aria-label="智帳專案介紹" data-i18n-aria="work_02_aria">
-                <img src="assets/ledger-flow.jpg" width="1600" height="1200" alt="左邊是一張電子發票，右邊手機上的智帳顯示本月餘額與 AI 分好類的新發票（示意畫面）" data-i18n-alt="work_02_alt" loading="lazy">
+                <img src="assets/ledger-flow.webp" width="1600" height="1200" alt="左邊是一張電子發票，右邊手機上的智帳顯示本月餘額與 AI 分好類的新發票（示意畫面）" data-i18n-alt="work_02_alt" loading="lazy">
               </a>
             </div>
             <div class="work-content">
               <div class="work-meta">
                 <span class="work-num">02</span>
-                <span class="work-category" data-i18n="work_cat_ai">AI 工具</span>
+                <span class="work-category" data-i18n="work_cat_ai">自己做的工具</span>
               </div>
               <h3 class="work-title" data-i18n="work_02_title">智帳</h3>
               <p class="work-desc" data-i18n="work_02_desc">
-                電子發票匯入、AI 依品項分類、截圖對帳的個人記帳 App。目前自用中。
+                電子發票匯入、依品項自動分類、截圖對帳的個人記帳 App。目前自用中。
               </p>
               <div class="work-links">
                 <a class="text-link" href="ledger.html" data-i18n="work_link_project">看專案 →</a>
@@ -945,7 +949,7 @@
         <div class="container">
           <div class="work-grid" data-reveal>
             <div class="work-media work-media--portrait">
-              <img src="assets/hallstatt.jpg" alt="Hallstatt in haze 攝影作品，清晨薄霧中的湖畔小鎮" data-i18n-alt="work_03_alt" loading="lazy">
+              <img src="assets/hallstatt.webp" alt="Hallstatt in haze 攝影作品，清晨薄霧中的湖畔小鎮" data-i18n-alt="work_03_alt" loading="lazy">
             </div>
             <div class="work-content">
               <div class="work-meta">
@@ -965,7 +969,7 @@
         <div class="container">
           <div class="work-grid" data-reveal>
             <div class="work-media work-media--cover">
-              <img src="assets/ux-arts.jpg" alt="Art's Gallery UX 設計專題介面展示" data-i18n-alt="work_04_alt" loading="lazy">
+              <img src="assets/ux-arts.webp" alt="Art's Gallery UX 設計專題介面展示" data-i18n-alt="work_04_alt" loading="lazy">
             </div>
             <div class="work-content">
               <div class="work-meta">
@@ -990,31 +994,31 @@
         <h2 class="section-title" id="photo-heading" data-reveal data-i18n="photo_heading">攝影</h2>
         <div class="photo-grid" data-reveal>
           <figure class="photo-item">
-            <img src="assets/p-venice.jpg" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <img src="assets/p-venice.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-stairs.jpg" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <img src="assets/p-stairs.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-lightshow.jpg" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <img src="assets/p-lightshow.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-sea.jpg" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <img src="assets/p-sea.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-waterfall.jpg" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <img src="assets/p-waterfall.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-ricefield.jpg" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <img src="assets/p-ricefield.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-tower.jpg" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <img src="assets/p-tower.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-yellow.jpg" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <img src="assets/p-yellow.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
           </figure>
           <figure class="photo-item">
-            <img src="assets/p-village.jpg" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
+            <img src="assets/p-village.webp" alt="攝影作品" data-i18n-alt="photo_alt" loading="lazy">
           </figure>
         </div>
       </div>
@@ -1063,7 +1067,7 @@
 
   <footer class="surface-light site-footer">
     <div class="container">
-      <p class="footer-copy">© 2026 Vincent Lu · 呂璟明 · Ching-Ming Lu</p>
+      <p class="footer-copy">© 2026 Vincent Lu</p>
     </div>
   </footer>
 
@@ -1071,8 +1075,8 @@
     (function () {
       var I18N = {
         zh: {
-          meta_title: 'Vincent Lu 呂璟明｜影像 × 設計 × AI 小工具',
-          meta_description: 'Vincent Lu（呂璟明）個人作品集。影像編導出身，從事攝影、公共設計與 UX 設計，現在用 AI 製作開源的生活小工具。',
+          meta_title: 'Vincent Lu｜影像・攝影・設計',
+          meta_description: 'Vincent Lu（呂璟明）個人作品集。影像編導出身，從事攝影、公共設計與 UX 設計，也拍照、寫影評，替家裡做開源小工具。',
           nav_aria: '主導覽',
           nav_work: '作品',
           nav_process: '方法',
@@ -1081,11 +1085,11 @@
           nav_contact: '聯絡',
           hero_aria: '主視覺',
           hero_alt: '奧地利哈爾施塔特湖畔清晨攝影',
-          hero_subtitle: '影像 × 設計 × AI 小工具',
+          hero_subtitle: '影像・攝影・設計',
           opening_aria: '開場介紹',
-          opening_intro: '拍過微電影、在公部門做了十年的設計與傳播，相信好的設計能讓公共資訊更好懂。現在我用 AI 做一些小工具，先解決自己家裡的問題，再開源分享給有同樣需求的人。',
+          opening_intro: '寫過劇本、拍過微電影，後來在公部門做了十年設計，把政府要說的話整理成大家看得懂的畫面。下班後拍照、看電影，也替家裡做一些小工具：孩子的作業、家裡的帳。',
           work_heading: '作品',
-          work_cat_ai: 'AI 工具',
+          work_cat_ai: '自己做的工具',
           work_cat_photo: '攝影',
           work_cat_ux: 'UX 設計',
           work_01_title: 'Homie 作業通',
@@ -1096,7 +1100,7 @@
           work_02_aria: '智帳專案介紹',
           work_02_alt: '左邊是一張電子發票，右邊手機上的智帳顯示本月餘額與 AI 分好類的新發票（示意畫面）',
           work_02_title: '智帳',
-          work_02_desc: '電子發票匯入、AI 依品項分類、截圖對帳的個人記帳 App。目前自用中。',
+          work_02_desc: '電子發票匯入、依品項自動分類、截圖對帳的個人記帳 App。目前自用中。',
           work_03_alt: 'Hallstatt in haze 攝影作品，清晨薄霧中的湖畔小鎮',
           work_03_desc: '2022 IPA 國際攝影獎 Official Selection。雪白、湖藍與磚紅，一個起霧的早晨。',
           work_04_alt: 'Art\'s Gallery UX 設計專題介面展示',
@@ -1121,8 +1125,8 @@
           contact_lead: '歡迎交流作品與合作授權。'
         },
         en: {
-          meta_title: 'Vincent Lu (Ching-Ming Lu) | Film × Design × Small AI tools',
-          meta_description: 'Portfolio of Vincent Lu (Ching-Ming Lu). Filmmaker turned public-sector and UX designer, photographer, and builder of small open-source AI tools.',
+          meta_title: 'Vincent Lu (Ching-Ming Lu) | Film · Photography · Design',
+          meta_description: 'Portfolio of Vincent Lu (Ching-Ming Lu). Filmmaker turned public-sector and UX designer, photographer, and builder of small open-source tools.',
           nav_aria: 'Primary navigation',
           nav_work: 'Work',
           nav_process: 'Process',
@@ -1131,11 +1135,11 @@
           nav_contact: 'Contact',
           hero_aria: 'Hero',
           hero_alt: 'Early morning photograph by the lake in Hallstatt, Austria',
-          hero_subtitle: 'Film × Design × Small AI tools',
+          hero_subtitle: 'Film · Photography · Design',
           opening_aria: 'Introduction',
-          opening_intro: 'I started out directing short films, then spent ten years in public-sector design and communications, believing good design makes public information clearer. Now I build small AI tools—solving problems at home first, then open-sourcing them for others.',
+          opening_intro: 'I started out directing short films, then spent ten years in public-sector design and communications, believing good design makes public information clearer. Off work I take photos, watch films, and build small tools for my family—then open-source them.',
           work_heading: 'Work',
-          work_cat_ai: 'AI Tools',
+          work_cat_ai: 'Things I built',
           work_cat_photo: 'Photography',
           work_cat_ux: 'UX Design',
           work_01_title: 'Homie (作業通) — a homework helper for parents',
@@ -1146,7 +1150,7 @@
           work_02_aria: 'Zhizhang project page',
           work_02_alt: 'An e-invoice next to a phone showing Zhizhang’s monthly balance and new invoices already sorted by AI (illustration)',
           work_02_title: 'Zhizhang — a personal ledger app',
-          work_02_desc: 'Import e-invoices, categorize purchases by item with AI, and reconcile statements from screenshots. In personal use for now.',
+          work_02_desc: 'Import e-invoices, auto-categorize purchases by item, and reconcile statements from screenshots. In personal use for now.',
           work_03_alt: 'Hallstatt in haze: lakeside village in the early morning mist',
           work_03_desc: '2022 International Photography Awards (IPA), Official Selection. Snow white, lake blue, and brick red on a misty morning.',
           work_04_alt: 'Interface showcase for the Art\'s Gallery UX design case study',
