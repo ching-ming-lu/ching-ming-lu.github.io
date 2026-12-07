@@ -266,23 +266,110 @@
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       background-color: var(--bg-dark);
       color: var(--text-light);
       overflow: hidden;
     }
 
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      transition: opacity 1.8s ease-in-out;
+    }
+
+    .hero-slide.is-active {
+      opacity: 1;
+    }
+
+    .hero-slide picture {
+      display: contents;
+    }
+
+    .hero-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform-origin: var(--kb-origin, 50% 50%);
+    }
+
+    .hero-slide.is-active img,
+    .hero-slide.is-leaving img {
+      animation: hero-kenburns 9s ease-out forwards;
+    }
+
+    .hero-slide.is-leaving {
+      z-index: 0;
+    }
+
+    .hero-slide.is-active {
+      z-index: 1;
+    }
+
+    @keyframes hero-kenburns {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    html.focus-init .hero-slides {
+      filter: blur(14px);
+      transform: scale(1.05);
+      transition: filter 1.4s ease-out, transform 1.4s ease-out;
+    }
+
+    html.focus-init .hero-title-group {
+      opacity: 0;
+      transition: opacity 0.8s ease-out 0.6s;
+    }
+
+    html.focus-init.focus-ready .hero-slides {
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    html.focus-init.focus-ready .hero-title-group {
+      opacity: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        var(--hero-scrim-top) 0%,
+        var(--hero-scrim-mid) 42%,
+        var(--hero-scrim-bottom) 100%
+      );
+      pointer-events: none;
+    }
+
     .hero-content {
       position: relative;
+      z-index: 3;
       width: 100%;
-      padding-top: 96px;
-      padding-bottom: 48px;
+      padding-top: 112px;
+      padding-bottom: 36px;
     }
 
     .hero-layout {
-      display: grid;
-      gap: 36px;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 24px;
+    }
+
+    .hero-title-group {
+      align-self: flex-start;
     }
 
     .hero-title {
@@ -302,56 +389,62 @@
       color: var(--text-light);
     }
 
-    .hero-figure {
-      margin: 0;
-    }
-
-    .hero-media {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 3;
-      border-radius: 6px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    html.focus-init .hero-media {
-      filter: blur(14px);
-      transform: scale(1.03);
-      transition: filter 1.4s ease-out, transform 1.4s ease-out;
-    }
-
-    html.focus-init .hero-title-group {
-      opacity: 0;
-      transition: opacity 0.8s ease-out 0.6s;
-    }
-
-    html.focus-init.focus-ready .hero-media {
-      filter: blur(0);
-      transform: scale(1);
-    }
-
-    html.focus-init.focus-ready .hero-title-group {
-      opacity: 1;
+    .hero-meta {
+      align-self: flex-end;
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
 
     .hero-caption {
-      margin: 14px 0 0;
-      font-size: 0.875rem;
-      letter-spacing: 0.04em;
+      margin: 0;
+      min-height: 1.4em;
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
+      letter-spacing: 0.06em;
       color: var(--text-light-muted);
+      transition: opacity 0.6s ease;
     }
 
-    .hero-caption a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid var(--border-dark);
-      transition: color 0.25s ease, border-color 0.25s ease;
+    .hero-caption.is-fading {
+      opacity: 0;
     }
 
-    .hero-caption a:hover {
-      color: var(--accent-dark);
-      border-color: var(--accent-dark);
+    .hero-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .hero-dots button {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .hero-dots button::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 50%;
+      height: 2px;
+      background: var(--text-light-muted);
+      opacity: 0.45;
+      transition: opacity 0.3s ease, background-color 0.3s ease;
+    }
+
+    .hero-dots button[aria-current="true"]::after {
+      opacity: 1;
+      background: var(--text-light);
+    }
+
+    .hero-dots button:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 2px;
     }
 
     /* Surfaces */
@@ -799,13 +892,13 @@
       }
 
       .hero-content {
-        padding-top: 112px;
-        padding-bottom: 64px;
+        padding-bottom: 52px;
       }
 
       .hero-layout {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        gap: 64px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
       }
 
       .opening {
@@ -879,8 +972,13 @@
         animation-duration: 0.01ms !important;
       }
 
-      html.focus-init .hero-media,
-      html.focus-init.focus-ready .hero-media {
+      .hero-slide.is-active img,
+      .hero-slide.is-leaving img {
+        animation: none;
+      }
+
+      html.focus-init .hero-slides,
+      html.focus-init.focus-ready .hero-slides {
         filter: none;
         transform: none;
         transition: none;
@@ -930,27 +1028,97 @@
 
   <main>
     <section class="hero" aria-label="主視覺" data-i18n-aria="hero_aria">
+      <div class="hero-slides" id="hero-slides">
+        <figure class="hero-slide is-active" data-caption="Hallstatt, Austria" style="--kb-origin: 50% 60%">
+          <img src="assets/hero.webp" alt="奧地利哈爾施塔特湖畔清晨攝影" data-i18n-alt="hero_alt" fetchpriority="high" decoding="async">
+        </figure>
+        <figure class="hero-slide" data-caption="Venice, Italy" style="--kb-origin: 30% 50%">
+          <img data-src="assets/a-venice.webp" alt="" decoding="async">
+        </figure>
+        <figure class="hero-slide" data-caption="" style="--kb-origin: 50% 40%">
+          <img data-src="assets/a-lights.webp" alt="" decoding="async">
+        </figure>
+        <figure class="hero-slide" data-caption="" style="--kb-origin: 70% 50%">
+          <img data-src="assets/a-sea.webp" alt="" decoding="async">
+        </figure>
+        <figure class="hero-slide" data-caption="Hallstatt in Haze" style="--kb-origin: 60% 50%">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" data-srcset="assets/h-haze-tall.webp">
+            <img data-src="assets/h-haze.webp" alt="" decoding="async">
+          </picture>
+        </figure>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
         <div class="hero-layout">
           <div class="hero-title-group">
             <h1 class="hero-title">Vincent Lu</h1>
             <p class="hero-subtitle" data-i18n="hero_subtitle">影像・攝影・設計</p>
           </div>
-          <figure class="hero-figure">
-            <img
-              src="assets/homie-flow.webp"
-              alt="Homie 作業通：左邊是孩子寫好的數學學習單，右邊手機畫面標出哪一題要訂正"
-              data-i18n-alt="hero_alt"
-              class="hero-media"
-              width="1600" height="1200"
-              fetchpriority="high"
-              decoding="async"
-            >
-            <figcaption class="hero-caption"><a href="homie.html" data-i18n="hero_caption">最近在做：Homie 作業通，拍一張作業，看哪題要訂正 →</a></figcaption>
-          </figure>
+          <div class="hero-meta">
+            <p class="hero-caption" id="hero-caption">Hallstatt, Austria</p>
+            <div class="hero-dots" id="hero-dots"></div>
+          </div>
         </div>
       </div>
     </section>
+    <script>
+      (function () {
+        var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
+        var caption = document.getElementById('hero-caption');
+        var dotsBox = document.getElementById('hero-dots');
+        var hero = document.querySelector('.hero');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var i = 0, timer = null, visible = true, DELAY = 6500;
+        function load(k) {
+          var f = slides[k];
+          f.querySelectorAll('[data-srcset]').forEach(function (el) { el.srcset = el.getAttribute('data-srcset'); el.removeAttribute('data-srcset'); });
+          f.querySelectorAll('img[data-src]').forEach(function (el) { el.src = el.getAttribute('data-src'); el.removeAttribute('data-src'); });
+        }
+        var dots = slides.map(function (f, k) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', (document.documentElement.lang === 'en' ? 'Photo ' : '第 ') + (k + 1) + (document.documentElement.lang === 'en' ? '' : ' 張'));
+          b.addEventListener('click', function () { go(k); restart(); });
+          dotsBox.appendChild(b);
+          return b;
+        });
+        function mark() { dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+        function go(k) {
+          k = (k + slides.length) % slides.length;
+          if (k === i) return;
+          load(k);
+          var img = slides[k].querySelector('img');
+          var show = function () {
+            slides.forEach(function (f) { f.classList.remove('is-leaving'); });
+            slides[i].classList.remove('is-active');
+            slides[i].classList.add('is-leaving');
+            slides[k].classList.add('is-active');
+            i = k;
+            mark();
+            caption.classList.add('is-fading');
+            setTimeout(function () {
+              caption.textContent = slides[i].getAttribute('data-caption') || '';
+              caption.classList.remove('is-fading');
+            }, 600);
+            load((i + 1) % slides.length);
+          };
+          if (img.complete && img.naturalWidth) show();
+          else { img.addEventListener('load', show, { once: true }); img.addEventListener('error', show, { once: true }); }
+        }
+        function restart() {
+          clearInterval(timer);
+          if (!reduce && visible && !document.hidden) timer = setInterval(function () { go(i + 1); }, DELAY);
+        }
+        mark();
+        window.addEventListener('load', function () { load(1); });
+        document.addEventListener('visibilitychange', restart);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) { visible = es[0].isIntersecting; restart(); }).observe(hero);
+        }
+        restart();
+      })();
+    </script>
 
     <section class="surface-light opening" aria-label="開場介紹" data-i18n-aria="opening_aria">
       <div class="container">
@@ -1164,8 +1332,7 @@
           nav_about: '關於',
           nav_contact: '聯絡',
           hero_aria: '主視覺',
-          hero_alt: 'Homie 作業通：左邊是孩子寫好的數學學習單，右邊手機畫面標出哪一題要訂正',
-          hero_caption: '最近在做：Homie 作業通，拍一張作業，看哪題要訂正 →',
+          hero_alt: '奧地利哈爾施塔特湖畔清晨攝影',
           hero_subtitle: '影像・攝影・設計',
           opening_aria: '開場介紹',
           opening_intro: '寫過劇本、拍過微電影，後來在公部門做了十年設計，把政府要說的話整理成大家看得懂的畫面。下班後拍照、看電影，也替家裡做一些小工具：孩子的作業、家裡的帳。',
@@ -1215,8 +1382,7 @@
           nav_about: 'About',
           nav_contact: 'Contact',
           hero_aria: 'Hero',
-          hero_alt: 'Homie: a finished math worksheet next to a phone screen showing which question needs fixing',
-          hero_caption: 'Lately: Homie, snap a photo of homework and see what needs fixing →',
+          hero_alt: 'Early morning photograph by the lake in Hallstatt, Austria',
           hero_subtitle: 'Film · Photography · Design',
           opening_aria: 'Introduction',
           opening_intro: 'I started out directing short films, then spent ten years in public-sector design and communications, believing good design makes public information clearer. Off work I take photos, watch films, and build small tools for my family—then open-source them.',
@@ -1365,7 +1531,7 @@
 
       (function initHeroFocus() {
         var rootEl = document.documentElement;
-        var heroImg = document.querySelector('.hero-media');
+        var heroImg = document.querySelector('.hero-slide img');
         if (prefersReduced || !heroImg || !window.requestAnimationFrame) {
           rootEl.classList.remove('focus-init', 'focus-ready');
           return;
