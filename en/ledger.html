@@ -7,13 +7,13 @@
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
   <link rel="../apple-touch-icon" href="../apple-touch-icon.png">
   <title>Zhizhang | Vincent Lu</title>
-  <meta name="description" content="Turns e-invoices, bank screenshots and everyday spending into books that actually balance. Built in 9 days with 101 commits, 128 automated tests, and 30 screens.">
+  <meta name="description" content="Turns e-invoices, bank screenshots and everyday spending into books that actually balance. Try the demo in your browser; all data is fictional.">
   <link rel="canonical" href="https://ching-ming-lu.github.io/en/ledger.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://ching-ming-lu.github.io/ledger.html">
   <link rel="alternate" hreflang="en" href="https://ching-ming-lu.github.io/en/ledger.html">
   <link rel="alternate" hreflang="x-default" href="https://ching-ming-lu.github.io/ledger.html">
   <meta property="og:title" content="Zhizhang | Vincent Lu">
-  <meta property="og:description" content="Turns e-invoices, bank screenshots and everyday spending into books that actually balance. Built in 9 days with 101 commits, 128 automated tests, and 30 screens.">
+  <meta property="og:description" content="Turns e-invoices, bank screenshots and everyday spending into books that actually balance. Try the demo in your browser; all data is fictional.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ching-ming-lu.github.io/en/ledger.html">
   <meta property="og:image" content="https://ching-ming-lu.github.io/assets/ledger-flow.jpg">
@@ -393,6 +393,8 @@
     }
 
     .process-item {
+      display: flex;
+      flex-direction: column;
       min-width: 0;
       padding-top: 24px;
       border-top: 1px solid var(--border-dark);
@@ -505,14 +507,14 @@
       margin-top: 32px;
     }
 
-    .btn-outline {
+    .btn-solid {
       display: inline-block;
       max-width: 100%;
       padding: 12px 22px;
       border: 1px solid var(--accent-light);
       border-radius: 2px;
-      background-color: transparent;
-      color: var(--accent-light);
+      background-color: var(--accent-light);
+      color: #FFFFFF;
       text-decoration: none;
       font-size: 0.9375rem;
       font-weight: 500;
@@ -521,9 +523,32 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .btn-outline:hover {
-      background-color: var(--accent-light);
-      color: var(--bg-light);
+    .btn-solid:hover {
+      background-color: #046678;
+    }
+
+    .page-hero .btn-solid {
+      margin-top: 32px;
+    }
+
+    .process-shot {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      margin-top: auto;
+      border: 1px solid var(--border-dark);
+    }
+
+    .process-item .card-desc {
+      margin-bottom: 24px;
+    }
+
+    .process-caption {
+      margin: 24px 0 0;
+      font-size: 0.84375rem;
+      line-height: 1.6;
+      color: var(--text-light-muted);
     }
 
     .cta-back-wrap {
@@ -693,6 +718,7 @@
           <p class="page-eyebrow">02 · AI Tool</p>
           <h1 class="page-title" id="page-title">Zhizhang</h1>
           <p class="page-lead">Turns e-invoices, bank screenshots and everyday spending into books that actually balance.</p>
+          <a class="btn-solid" href="../ledger-demo/?lang=en">Open the demo</a>
         </div>
 
         <figure class="hero-media" data-reveal>
@@ -720,7 +746,7 @@
           </div>
           <div class="hero-meta-item">
             <dt>Status</dt>
-            <dd>In personal use; demo in progress</dd>
+            <dd>In personal use; demo available</dd>
           </div>
         </dl>
       </div>
@@ -744,18 +770,22 @@
               <span class="card-num">01</span>
               <h3 class="card-title">Import e-invoices</h3>
               <p class="card-desc">Import e-invoices in bulk and let AI categorize each item by what was bought, while tags record where you bought it—such as an online marketplace.</p>
+              <img class="process-shot" src="../assets/ledger-import.webp" width="780" height="1560" alt="Invoice import screen: seven new invoices already categorized, one matched to an entry logged by hand" loading="lazy" decoding="async">
             </li>
             <li class="process-item">
               <span class="card-num">02</span>
               <h3 class="card-title">Reconcile with screenshots</h3>
               <p class="card-desc">Snap a screenshot of your online bank statement. AI reads every transaction and matches it line by line against your ledger so any discrepancy stands out right away.</p>
+              <img class="process-shot" src="../assets/ledger-reconcile.webp" width="780" height="1560" alt="Reconciliation screen: nine bank entries, six already logged, two to add, one waiting for an answer" loading="lazy" decoding="async">
             </li>
             <li class="process-item">
               <span class="card-num">03</span>
               <h3 class="card-title">Monthly wrap-up</h3>
               <p class="card-desc">Monthly reports, annual reviews, budgets, recurring expense reminders, and even vehicle fuel economy.</p>
+              <img class="process-shot" src="../assets/ledger-report.webp" width="780" height="1560" alt="Yearly report screen: income, spending and savings for the year, with a bar chart by month" loading="lazy" decoding="async">
             </li>
           </ol>
+          <p class="process-caption">Screens from the demo (interface in Traditional Chinese). Accounts, shops and amounts are fictional.</p>
         </div>
       </div>
     </section>
@@ -797,11 +827,11 @@
               <p class="metric-label">days to the first full version (Oct 8–16, 2026)</p>
             </div>
             <div class="metric-item">
-              <p class="metric-value">101</p>
+              <p class="metric-value">146</p>
               <p class="metric-label">commits</p>
             </div>
             <div class="metric-item">
-              <p class="metric-value">128</p>
+              <p class="metric-value">183</p>
               <p class="metric-label">automated tests</p>
             </div>
             <div class="metric-item">
@@ -816,10 +846,11 @@
     <section class="surface-light cta-section" aria-labelledby="closing-heading">
       <div class="container">
         <div data-reveal>
-          <h2 class="section-title" id="closing-heading">Why it isn't public yet</h2>
-          <p class="section-body">Zhizhang holds my family's real financial records, so the codebase and URL are private for now. I plan to build a demo version populated entirely with sample data and publish it here later.</p>
+          <h2 class="section-title" id="closing-heading">Try it yourself</h2>
+          <p class="section-body">The real one holds my family's finances, so it stays private. The demo runs the same code on made-up books: import invoices, reconcile with a bank, browse the reports, and reset whenever you like. Your changes stay in your browser tab and disappear when you close it. AI recognition results were prepared in advance. The interface is in Traditional Chinese.</p>
           <div class="cta-links">
-            <a class="btn-outline" href="homie.html">See another project: Homie</a>
+            <a class="btn-solid" href="../ledger-demo/?lang=en">Open the demo</a>
+            <a class="text-link" href="homie.html">See another project: Homie →</a>
             <a class="text-link" href="how.html">How I build with AI →</a>
           </div>
           <div class="cta-back-wrap">

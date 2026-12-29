@@ -7,13 +7,13 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>智帳｜Vincent Lu</title>
-  <meta name="description" content="把電子發票、網銀截圖和每天的小花費，整理成一本對得上的帳。9 天完成第一版、101 次提交、128 項自動測試、30 個畫面。">
+  <meta name="description" content="把電子發票、網銀截圖和每天的小花費，整理成一本對得上的帳。展示版可直接操作，資料全部虛構。">
   <link rel="canonical" href="https://ching-ming-lu.github.io/ledger.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://ching-ming-lu.github.io/ledger.html">
   <link rel="alternate" hreflang="en" href="https://ching-ming-lu.github.io/en/ledger.html">
   <link rel="alternate" hreflang="x-default" href="https://ching-ming-lu.github.io/ledger.html">
   <meta property="og:title" content="智帳｜Vincent Lu">
-  <meta property="og:description" content="把電子發票、網銀截圖和每天的小花費，整理成一本對得上的帳。9 天完成第一版、101 次提交、128 項自動測試、30 個畫面。">
+  <meta property="og:description" content="把電子發票、網銀截圖和每天的小花費，整理成一本對得上的帳。展示版可直接操作，資料全部虛構。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ching-ming-lu.github.io/ledger.html">
   <meta property="og:image" content="https://ching-ming-lu.github.io/assets/ledger-flow.jpg">
@@ -393,6 +393,8 @@
     }
 
     .process-item {
+      display: flex;
+      flex-direction: column;
       min-width: 0;
       padding-top: 24px;
       border-top: 1px solid var(--border-dark);
@@ -505,14 +507,14 @@
       margin-top: 32px;
     }
 
-    .btn-outline {
+    .btn-solid {
       display: inline-block;
       max-width: 100%;
       padding: 12px 22px;
       border: 1px solid var(--accent-light);
       border-radius: 2px;
-      background-color: transparent;
-      color: var(--accent-light);
+      background-color: var(--accent-light);
+      color: #FFFFFF;
       text-decoration: none;
       font-size: 0.9375rem;
       font-weight: 500;
@@ -521,9 +523,32 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .btn-outline:hover {
-      background-color: var(--accent-light);
-      color: var(--bg-light);
+    .btn-solid:hover {
+      background-color: #046678;
+    }
+
+    .page-hero .btn-solid {
+      margin-top: 32px;
+    }
+
+    .process-shot {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      margin-top: auto;
+      border: 1px solid var(--border-dark);
+    }
+
+    .process-item .card-desc {
+      margin-bottom: 24px;
+    }
+
+    .process-caption {
+      margin: 24px 0 0;
+      font-size: 0.84375rem;
+      line-height: 1.6;
+      color: var(--text-light-muted);
     }
 
     .cta-back-wrap {
@@ -695,6 +720,7 @@
           <p class="page-eyebrow" data-i18n="hero_eyebrow">02 · AI 工具</p>
           <h1 class="page-title" id="page-title" data-i18n="hero_title">智帳</h1>
           <p class="page-lead" data-i18n="hero_lead">把電子發票、網銀截圖和每天的小花費，整理成一本對得上的帳。</p>
+          <a class="btn-solid" href="ledger-demo/" data-i18n="hero_demo">操作展示版</a>
         </div>
 
         <figure class="hero-media" data-reveal>
@@ -723,7 +749,7 @@
           </div>
           <div class="hero-meta-item">
             <dt data-i18n="meta_status_label">狀態</dt>
-            <dd data-i18n="meta_status_value">自用中，展示版準備中</dd>
+            <dd data-i18n="meta_status_value">自用中，展示版可直接操作</dd>
           </div>
         </dl>
       </div>
@@ -749,18 +775,22 @@
               <span class="card-num">01</span>
               <h3 class="card-title" data-i18n="how_1_title">匯入發票</h3>
               <p class="card-desc" data-i18n="how_1_desc">電子發票一次匯入，AI 依「買了什麼」分類；在哪裡買（例如網購平台）用標籤記。</p>
+              <img class="process-shot" src="assets/ledger-import.webp" width="780" height="1560" alt="匯入電子發票的畫面：7 張新發票已分好類，一張和手記的紀錄配成同一筆" data-i18n-alt="how_1_alt" loading="lazy" decoding="async">
             </li>
             <li class="process-item">
               <span class="card-num">02</span>
               <h3 class="card-title" data-i18n="how_2_title">截圖對帳</h3>
               <p class="card-desc" data-i18n="how_2_desc">拍下網銀畫面，AI 讀出每一筆，和帳本逐筆比對，差在哪一筆一目了然。</p>
+              <img class="process-shot" src="assets/ledger-reconcile.webp" width="780" height="1560" alt="截圖對帳的畫面：銀行明細 9 筆，6 筆已記、2 筆新記，還有 1 筆等使用者回答" data-i18n-alt="how_2_alt" loading="lazy" decoding="async">
             </li>
             <li class="process-item">
               <span class="card-num">03</span>
               <h3 class="card-title" data-i18n="how_3_title">每月結帳</h3>
               <p class="card-desc" data-i18n="how_3_desc">月報、年度回顧、預算與定期支出提醒，還有車輛油耗。</p>
+              <img class="process-shot" src="assets/ledger-report.webp" width="780" height="1560" alt="年報表的畫面：全年收入、支出、結餘，以及每個月的收支長條圖" data-i18n-alt="how_3_alt" loading="lazy" decoding="async">
             </li>
           </ol>
+          <p class="process-caption" data-i18n="how_caption">展示版實際畫面，帳戶、店家與金額皆為虛構</p>
         </div>
       </div>
     </section>
@@ -802,11 +832,11 @@
               <p class="metric-label" data-i18n="metric_1_label">天完成第一版（2026/10/8–10/16）</p>
             </div>
             <div class="metric-item">
-              <p class="metric-value">101</p>
+              <p class="metric-value">146</p>
               <p class="metric-label" data-i18n="metric_2_label">次提交</p>
             </div>
             <div class="metric-item">
-              <p class="metric-value">128</p>
+              <p class="metric-value">183</p>
               <p class="metric-label" data-i18n="metric_3_label">項自動測試</p>
             </div>
             <div class="metric-item">
@@ -821,12 +851,13 @@
     <section class="surface-light cta-section" aria-labelledby="closing-heading">
       <div class="container">
         <div data-reveal>
-          <h2 class="section-title" id="closing-heading" data-i18n="closing_heading">為什麼還不能用</h2>
+          <h2 class="section-title" id="closing-heading" data-i18n="closing_heading">自己操作看看</h2>
           <p class="section-body" data-i18n="closing_body">
-            智帳裡是我家真實的帳，所以程式和網址暫時不公開。之後會做一份全部用假資料的展示版，到時候放在這裡。
+            正式版裡是我家真實的帳，所以不公開。展示版用的是同一套程式，換上一份虛構的帳：匯入發票、跟銀行對帳、看報表都可以動手試，改壞了按一下就能重來。資料只留在你的分頁裡，關掉就清空；AI 的辨識結果是預先準備的。
           </p>
           <div class="cta-links">
-            <a class="btn-outline" href="homie.html" data-i18n="cta_homie">看另一個作品：Homie 作業通</a>
+            <a class="btn-solid" href="ledger-demo/" data-i18n="cta_demo">操作展示版</a>
+            <a class="text-link" href="homie.html" data-i18n="cta_homie">看另一個作品：Homie 作業通 →</a>
             <a class="text-link" href="how.html" data-i18n="cta_how">我怎麼用 AI 做產品 →</a>
           </div>
           <div class="cta-back-wrap">
