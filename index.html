@@ -16,6 +16,9 @@
   <meta property="og:url" content="https://ching-ming-lu.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ching-ming-lu.github.io/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ching-ming-lu.github.io/">
+  <link rel="alternate" hreflang="en" href="https://ching-ming-lu.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://ching-ming-lu.github.io/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -173,7 +176,7 @@
       letter-spacing: 0.02em;
     }
 
-    .site-nav a {
+    .site-nav a:where(:not(.lang-toggle)) {
       text-decoration: none;
       white-space: nowrap;
       padding-block: 6px;
@@ -181,11 +184,11 @@
       transition: color 0.25s ease;
     }
 
-    .site-nav a:hover {
+    .site-nav a:where(:not(.lang-toggle)):hover {
       color: var(--accent-dark);
     }
 
-    .site-header.is-scrolled .site-nav a:hover {
+    .site-header.is-scrolled .site-nav a:where(:not(.lang-toggle)):hover {
       color: var(--accent-light);
     }
 
@@ -195,6 +198,7 @@
     }
 
     .lang-toggle {
+      text-decoration: none;
       appearance: none;
       background: transparent;
       color: inherit;
@@ -248,7 +252,7 @@
         letter-spacing: -0.02em;
       }
 
-      .site-nav a {
+      .site-nav a:where(:not(.lang-toggle)) {
         padding-inline: 0;
       }
 
@@ -1021,7 +1025,7 @@
         <a class="zh-only" href="blog/" data-i18n="nav_blog">部落格</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="#contact" data-i18n="nav_contact">聯絡</a>
-        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
+        <a class="lang-toggle" href="en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
       </nav>
     </div>
   </header>
@@ -1365,222 +1369,6 @@
 
   <script>
     (function () {
-      var I18N = {
-        zh: {
-          meta_title: 'Vincent Lu｜影像・攝影・設計',
-          meta_description: 'Vincent Lu（呂璟明）個人作品集。影像編導出身，從事攝影、公共設計與 UX 設計，也拍照、寫影評，替家裡做開源小工具。',
-          nav_aria: '主導覽',
-          nav_work: '作品',
-          nav_process: '方法',
-          nav_blog: '部落格',
-          nav_about: '關於',
-          nav_contact: '聯絡',
-          hero_aria: '主視覺',
-          hero_alt: '英國巨石陣，夕陽從石柱間透出',
-          hero_subtitle: '影像・攝影・設計',
-          opening_aria: '開場介紹',
-          opening_intro: '寫過劇本、拍過微電影，後來在公部門做了十年設計，把政府要說的話整理成大家看得懂的畫面。下班後拍照、看電影，也替家裡做一些小工具：孩子的作業、家裡的帳。',
-          work_heading: '作品',
-          work_cat_ai: '自己做的工具',
-          work_cat_photo: '攝影',
-          work_cat_ux: 'UX 設計',
-          work_01_title: 'Homie 作業通',
-          work_01_desc: '給家長的作業小幫手：拍照逐題批閱、空白題先引導再給答案；繪本拍下來，逐句朗讀、智慧陪讀。開源、免費、照片不經任何伺服器。',
-          work_link_project: '看專案 →',
-          work_01_aria: 'Homie 作業通專案介紹',
-          work_01_alt: '左邊是一張二年級數學學習單，右邊手機上的 Homie 已經批改完：第 3 題要訂正，第 6 題還沒寫',
-          work_02_aria: '智帳專案介紹',
-          work_02_alt: '左邊是一張電子發票，右邊手機上的智帳顯示本月餘額與 AI 分好類的新發票（示意畫面）',
-          work_02_title: '智帳',
-          work_02_desc: '電子發票匯入、依品項自動分類、截圖對帳的個人記帳 App。目前自用中。',
-          work_03_alt: 'Hallstatt in haze 攝影作品，清晨薄霧中的湖畔小鎮',
-          work_03_desc: '2022 IPA 國際攝影獎 Official Selection。雪白、湖藍與磚紅，一個起霧的早晨。',
-          work_04_alt: 'Art\'s Gallery UX 設計專題介面展示',
-          work_04_desc: 'Google UX Design 證書專題：藝廊導覽 App 與響應式網站，從使用者訪談、線框到高擬真原型。',
-          work_cat_public: '公共資訊設計',
-          work_cat_illus: '插畫',
-          work_05_title: '臺北市政府施政報告',
-          work_05_desc: '簡報：負責美化、統整，並上線直播。網站「進步價值 光榮城市」與小遊戲「奔跑吧！台北」：負責公部門端的專案管理，參與概念發想與企劃，和委託廠商一起完成。',
-          work_05_alt: '臺北市政府施政報告的作品拼貼：插畫風的報告網站首頁與「老幼福利」頁、簡報頁面集錦，以及像素風小遊戲「奔跑吧！台北」的標題畫面',
-          work_06_title: '書房',
-          work_06_desc: '線稿加水彩上色的手繪練習。',
-          work_06_alt: '手繪插畫：鋼筆線稿加水彩上色的書房，有整面書牆、沙發與植物',
-          work_04_link: '看專題 →',
-          photo_heading: '攝影',
-          photo_alt: '攝影作品',
-          about_exp_heading: '經歷',
-          exp_1: '2019 — 現在｜地方政府｜公共資訊設計',
-          exp_2: '2015 — 2019｜臺北市政府｜參與施政報告美感提升與市政直播',
-          exp_3: '2012 — 2014｜傳播公司｜編導',
-          exp_4: '2009 — 2011｜傳播公司｜企劃編劇',
-          about_awards_heading: '得獎',
-          award_1: '2022 IPA 國際攝影獎 Official Selection',
-          award_2: '2018 臺北市政府青年優秀公務員',
-          award_3: '2013 天下雜誌「發現美麗臺灣」入圍（公司作品，擔任編導）',
-          award_4: '2013 美濃田園音樂節微電影 銅牌（公司作品，擔任編劇）',
-          award_5: '2013 身心障礙影展 優良影片〈圓缺之間〉（公司作品，擔任企劃編劇）',
-          award_6: '2012 「看見花蓮」全國攝影比賽 優選',
-          award_7: '2011 農委會農村樂活影片 首獎（公司作品，擔任編劇）',
-          about_education: '國立嘉義大學 美術學系（藝術管理學程）',
-          contact_heading: '聯絡',
-          contact_lead: '歡迎交流作品與合作授權。'
-        },
-        en: {
-          meta_title: 'Vincent Lu (Ching-Ming Lu) | Film · Photography · Design',
-          meta_description: 'Portfolio of Vincent Lu (Ching-Ming Lu). Filmmaker turned public-sector and UX designer, photographer, and builder of small open-source tools.',
-          nav_aria: 'Primary navigation',
-          nav_work: 'Work',
-          nav_process: 'Process',
-          nav_blog: 'Blog',
-          nav_about: 'About',
-          nav_contact: 'Contact',
-          hero_aria: 'Hero',
-          hero_alt: 'Stonehenge at sunset, light breaking through the stones',
-          hero_subtitle: 'Film · Photography · Design',
-          opening_aria: 'Introduction',
-          opening_intro: 'I started out directing short films, then spent ten years in public-sector design and communications, believing good design makes public information clearer. Off work I take photos, watch films, and build small tools for my family—then open-source them.',
-          work_heading: 'Work',
-          work_cat_ai: 'Things I built',
-          work_cat_photo: 'Photography',
-          work_cat_ux: 'UX Design',
-          work_01_title: 'Homie (作業通) — a homework helper for parents',
-          work_01_desc: 'Snap a photo to check homework question by question—guiding kids through blank items before revealing answers—or capture picture books for sentence-by-sentence read-aloud and guided reading. Free, open-source, and photos never pass through any server.',
-          work_link_project: 'View project →',
-          work_01_aria: 'Homie project page',
-          work_01_alt: 'A second-grade math worksheet next to a phone where Homie has checked it: question 3 needs fixing, question 6 is still blank',
-          work_02_aria: 'Zhizhang project page',
-          work_02_alt: 'An e-invoice next to a phone showing Zhizhang’s monthly balance and new invoices already sorted by AI (illustration)',
-          work_02_title: 'Zhizhang — a personal ledger app',
-          work_02_desc: 'Import e-invoices, auto-categorize purchases by item, and reconcile statements from screenshots. In personal use for now.',
-          work_03_alt: 'Hallstatt in haze: lakeside village in the early morning mist',
-          work_03_desc: '2022 International Photography Awards (IPA), Official Selection. Snow white, lake blue, and brick red on a misty morning.',
-          work_04_alt: 'Interface showcase for the Art\'s Gallery UX design case study',
-          work_04_desc: 'Google UX Design Certificate case study: a gallery guide app and responsive website, from user interviews and wireframes to high-fidelity prototypes.',
-          work_cat_public: 'Public information design',
-          work_cat_illus: 'Illustration',
-          work_05_title: 'Taipei City Government Policy Report',
-          work_05_desc: 'Presentation: redesigned and consolidated the slides, and ran the live broadcast. Website “Progressive Values, Glorious City” and the mini-game “Run, Taipei!”: managed the projects on the government side and helped with concept and planning, working with the commissioned studio.',
-          work_05_alt: 'Collage of Taipei City Government policy report work: the illustrated report website’s home and elder-and-child welfare pages, a spread of presentation slides, and the title screen of the pixel-art mini-game “Run, Taipei!”',
-          work_06_title: 'Study',
-          work_06_desc: 'A hand-drawn practice piece: pen line art with watercolor.',
-          work_06_alt: 'Hand-drawn illustration: a study with a wall of books, a sofa and plants, in pen and watercolor',
-          work_04_link: 'View case study →',
-          photo_heading: 'Photography',
-          photo_alt: 'Photograph',
-          about_exp_heading: 'Experience',
-          exp_1: '2019 — Present | Local government · Public information design',
-          exp_2: '2015 — 2019 | Taipei City Government · Public report design and city livestreams',
-          exp_3: '2012 — 2014 | Production company · Writer-director',
-          exp_4: '2009 — 2011 | Production company · Planner and screenwriter',
-          about_awards_heading: 'Awards',
-          award_1: '2022 International Photography Awards (IPA), Official Selection',
-          award_2: '2018 Outstanding Young Civil Servant, Taipei City Government',
-          award_3: '2013 CommonWealth Magazine "Discover Beautiful Taiwan", Finalist (company production; writer-director)',
-          award_4: '2013 Meinong Rural Music Festival Short Film, Bronze (company production; screenwriter)',
-          award_5: '2013 Disability Film Festival, Selected Film "Between Waxing and Waning" (company production; planner and screenwriter)',
-          award_6: '2012 "Seeing Hualien" National Photography Competition, Merit Award',
-          award_7: '2011 Council of Agriculture Rural LOHAS Film, First Prize (company production; screenwriter)',
-          about_education: 'BFA, Fine Arts (Arts Management), National Chiayi University',
-          contact_heading: 'Contact',
-          contact_lead: 'Happy to talk about work, collaborations, and licensing.'
-        }
-      };
-
-      var STORAGE_KEY = 'pf_lang';
-      var currentLang = 'zh';
-      var metaDesc = document.querySelector('meta[name="description"]');
-      var langToggle = document.getElementById('lang-toggle');
-
-      function getSavedLanguage() {
-        try {
-          var saved = window.localStorage.getItem(STORAGE_KEY);
-          if (saved === 'zh' || saved === 'en') {
-            return saved;
-          }
-        } catch (e) {
-          // ignore storage access errors
-        }
-        return null;
-      }
-
-      function saveLanguage(lang) {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, lang);
-        } catch (e) {
-          // ignore storage access errors
-        }
-      }
-
-      function getInitialLanguage() {
-        var saved = getSavedLanguage();
-        if (saved) return saved;
-        var navLang = '';
-        try {
-          navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-        } catch (e) {
-          navLang = '';
-        }
-        return navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-      }
-
-      function applyLanguage(lang) {
-        currentLang = lang === 'en' ? 'en' : 'zh';
-        var dict = I18N[currentLang];
-
-        document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-Hant-TW';
-        document.title = dict.meta_title;
-        if (metaDesc) {
-          metaDesc.setAttribute('content', dict.meta_description);
-        }
-
-        var textEls = document.querySelectorAll('[data-i18n]');
-        for (var i = 0; i < textEls.length; i++) {
-          var el = textEls[i];
-          var key = el.getAttribute('data-i18n');
-          if (Object.prototype.hasOwnProperty.call(dict, key)) {
-            el.textContent = dict[key];
-          }
-        }
-
-        var altEls = document.querySelectorAll('[data-i18n-alt]');
-        for (var j = 0; j < altEls.length; j++) {
-          var img = altEls[j];
-          var altKey = img.getAttribute('data-i18n-alt');
-          if (Object.prototype.hasOwnProperty.call(dict, altKey)) {
-            img.setAttribute('alt', dict[altKey]);
-          }
-        }
-
-        var ariaEls = document.querySelectorAll('[data-i18n-aria]');
-        for (var k = 0; k < ariaEls.length; k++) {
-          var ariaEl = ariaEls[k];
-          var ariaKey = ariaEl.getAttribute('data-i18n-aria');
-          if (Object.prototype.hasOwnProperty.call(dict, ariaKey)) {
-            ariaEl.setAttribute('aria-label', dict[ariaKey]);
-          }
-        }
-
-        if (langToggle) {
-          if (currentLang === 'zh') {
-            langToggle.textContent = 'EN';
-            langToggle.setAttribute('aria-label', 'Switch to English');
-          } else {
-            langToggle.textContent = '中文';
-            langToggle.setAttribute('aria-label', '切換為中文');
-          }
-        }
-      }
-
-      applyLanguage(getInitialLanguage());
-
-      if (langToggle) {
-        langToggle.addEventListener('click', function () {
-          var nextLang = currentLang === 'zh' ? 'en' : 'zh';
-          applyLanguage(nextLang);
-          saveLanguage(nextLang);
-        });
-      }
-
       var header = document.getElementById('site-header');
       function updateHeader() {
         if (!header) return;

@@ -9,6 +9,9 @@
   <title>智帳｜Vincent Lu</title>
   <meta name="description" content="把電子發票、網銀截圖和每天的小花費，整理成一本對得上的帳。9 天完成第一版、101 次提交、128 項自動測試、30 個畫面。">
   <link rel="canonical" href="https://ching-ming-lu.github.io/ledger.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ching-ming-lu.github.io/ledger.html">
+  <link rel="alternate" hreflang="en" href="https://ching-ming-lu.github.io/en/ledger.html">
+  <link rel="alternate" hreflang="x-default" href="https://ching-ming-lu.github.io/ledger.html">
   <meta property="og:title" content="智帳｜Vincent Lu">
   <meta property="og:description" content="把電子發票、網銀截圖和每天的小花費，整理成一本對得上的帳。9 天完成第一版、101 次提交、128 項自動測試、30 個畫面。">
   <meta property="og:type" content="article">
@@ -141,7 +144,7 @@
       letter-spacing: 0.04em;
     }
 
-    .site-nav a {
+    .site-nav a:where(:not(.lang-toggle)) {
       text-decoration: none;
       white-space: nowrap;
       padding-block: 6px;
@@ -149,17 +152,17 @@
       transition: color 0.25s ease;
     }
 
-    .site-nav a:hover {
+    .site-nav a:where(:not(.lang-toggle)):hover {
       color: var(--accent-light);
     }
 
-    .site-nav a[aria-current="page"] {
+    .site-nav a:where(:not(.lang-toggle))[aria-current="page"] {
       position: relative;
       color: var(--accent-light);
       font-weight: 500;
     }
 
-    .site-nav a[aria-current="page"]::after {
+    .site-nav a:where(:not(.lang-toggle))[aria-current="page"]::after {
       content: "";
       position: absolute;
       left: 2px;
@@ -175,6 +178,7 @@
     }
 
     .lang-toggle {
+      text-decoration: none;
       appearance: none;
       background: transparent;
       color: inherit;
@@ -214,11 +218,11 @@
         letter-spacing: 0;
       }
 
-      .site-nav a {
+      .site-nav a:where(:not(.lang-toggle)) {
         padding-inline: 1px;
       }
 
-      .site-nav a[aria-current="page"]::after {
+      .site-nav a:where(:not(.lang-toggle))[aria-current="page"]::after {
         left: 1px;
         right: 1px;
       }
@@ -679,7 +683,7 @@
         <a class="zh-only" href="blog/" data-i18n="nav_blog">部落格</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="index.html#contact" data-i18n="nav_contact">聯絡</a>
-        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
+        <a class="lang-toggle" href="en/ledger.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
       </nav>
     </div>
   </header>
@@ -841,212 +845,6 @@
 
   <script>
     (function () {
-      var I18N = {
-        zh: {
-          meta_title: '智帳｜Vincent Lu',
-          meta_description: '把電子發票、網銀截圖和每天的小花費，整理成一本對得上的帳。9 天完成第一版、101 次提交、128 項自動測試、30 個畫面。',
-          nav_aria: '主導覽',
-          nav_work: '作品',
-          nav_method: '方法',
-          nav_blog: '部落格',
-          nav_about: '關於',
-          nav_contact: '聯絡',
-          hero_eyebrow: '02 · AI 工具',
-          hero_title: '智帳',
-          hero_lead: '把電子發票、網銀截圖和每天的小花費，整理成一本對得上的帳。',
-          hero_img_alt: '左邊是一張電子發票，右邊手機上的智帳顯示本月餘額，以及 AI 已分類好、等待確認的 3 張新發票',
-          hero_caption: '示意畫面，商店與金額皆為虛構',
-          meta_aria: '專案基本資訊',
-          meta_role_label: '角色',
-          meta_role_value: '企劃、設計、開發（與 AI 協作）',
-          meta_period_label: '期間',
-          meta_period_value: '2026 年 10 月起',
-          meta_format_label: '形式',
-          meta_format_value: '手機網頁 App（PWA）＋雲端同步',
-          meta_status_label: '狀態',
-          meta_status_value: '自用中，展示版準備中',
-          origin_heading: '起點',
-          origin_body: '記帳最累的不是記，是對帳。發票、信用卡、網銀各說各話，月底差了幾百塊，卻找不到是哪一筆。我想要一本會自己整理、而且對得上銀行的帳。',
-          how_heading: '怎麼運作',
-          how_1_title: '匯入發票',
-          how_1_desc: '電子發票一次匯入，AI 依「買了什麼」分類；在哪裡買（例如網購平台）用標籤記。',
-          how_2_title: '截圖對帳',
-          how_2_desc: '拍下網銀畫面，AI 讀出每一筆，和帳本逐筆比對，差在哪一筆一目了然。',
-          how_3_title: '每月結帳',
-          how_3_desc: '月報、年度回顧、預算與定期支出提醒，還有車輛油耗。',
-          decisions_heading: '三個設計決策',
-          dec_1_title: '截圖是事實來源',
-          dec_1_desc: '帳本和銀行對不上時，以銀行截圖上的餘額為準，差額逐筆找出來，不用一筆「校正」蓋過去。',
-          dec_2_title: '分類記「買了什麼」',
-          dec_2_desc: '網購買的麵包刀算廚房用品，不算「購物」；通路另外用標籤記，報表才看得出錢花在哪。',
-          dec_3_title: 'AI 只建議，人來決定',
-          dec_3_desc: 'AI 分好類、讀好截圖，但要批次改舊資料，一定先列出來讓我勾選確認。',
-          metrics_heading: '數字',
-          metric_1_label: '天完成第一版（2026/10/8–10/16）',
-          metric_2_label: '次提交',
-          metric_3_label: '項自動測試',
-          metric_4_label: '個畫面',
-          closing_heading: '為什麼還不能用',
-          closing_body: '智帳裡是我家真實的帳，所以程式和網址暫時不公開。之後會做一份全部用假資料的展示版，到時候放在這裡。',
-          cta_homie: '看另一個作品：Homie 作業通',
-          cta_how: '我怎麼用 AI 做產品 →',
-          cta_back: '← 回到作品'
-        },
-        en: {
-          meta_title: 'Zhizhang | Vincent Lu',
-          meta_description: 'Turns e-invoices, bank screenshots and everyday spending into books that actually balance. Built in 9 days with 101 commits, 128 automated tests, and 30 screens.',
-          nav_aria: 'Primary navigation',
-          nav_work: 'Work',
-          nav_method: 'Process',
-          nav_blog: 'Blog',
-          nav_about: 'About',
-          nav_contact: 'Contact',
-          hero_eyebrow: '02 · AI Tool',
-          hero_title: 'Zhizhang',
-          hero_lead: 'Turns e-invoices, bank screenshots and everyday spending into books that actually balance.',
-          hero_img_alt: 'An e-invoice on the left alongside Zhizhang on a phone screen showing this month\'s balance and three newly AI-categorized invoices awaiting confirmation',
-          hero_caption: 'Illustrative mockup; store names and amounts are fictional.',
-          meta_aria: 'Project overview',
-          meta_role_label: 'Role',
-          meta_role_value: 'Planning, design & development (with AI)',
-          meta_period_label: 'Timeline',
-          meta_period_value: 'Since October 2026',
-          meta_format_label: 'Format',
-          meta_format_value: 'Mobile web app (PWA) with cloud sync',
-          meta_status_label: 'Status',
-          meta_status_value: 'In personal use; demo in progress',
-          origin_heading: 'Where it started',
-          origin_body: 'The hardest part of tracking expenses isn\'t logging them—it\'s reconciling them. E-invoices, credit cards, and bank balances never seem to line up, leaving you off by a few hundred at month\'s end with no idea which entry is missing. I wanted a ledger that organizes itself and actually balances with the bank.',
-          how_heading: 'How it works',
-          how_1_title: 'Import e-invoices',
-          how_1_desc: 'Import e-invoices in bulk and let AI categorize each item by what was bought, while tags record where you bought it—such as an online marketplace.',
-          how_2_title: 'Reconcile with screenshots',
-          how_2_desc: 'Snap a screenshot of your online bank statement. AI reads every transaction and matches it line by line against your ledger so any discrepancy stands out right away.',
-          how_3_title: 'Monthly wrap-up',
-          how_3_desc: 'Monthly reports, annual reviews, budgets, recurring expense reminders, and even vehicle fuel economy.',
-          decisions_heading: 'Three design decisions',
-          dec_1_title: 'Screenshots are the source of truth',
-          dec_1_desc: 'When the ledger and the bank disagree, the balance shown in the bank screenshot wins. Discrepancies are hunted down entry by entry instead of being masked with a catch-all adjustment.',
-          dec_2_title: 'Categorize by what you bought',
-          dec_2_desc: 'A bread knife ordered online goes under Kitchen Supplies, not "Shopping." Channels are tracked separately with tags so spending reports show where your money actually goes.',
-          dec_3_title: 'AI suggests, you decide',
-          dec_3_desc: 'AI handles the categorizing and screenshot parsing, but any bulk update to past records is always listed for me to review and approve first.',
-          metrics_heading: 'By the numbers',
-          metric_1_label: 'days to the first full version (Oct 8–16, 2026)',
-          metric_2_label: 'commits',
-          metric_3_label: 'automated tests',
-          metric_4_label: 'screens',
-          closing_heading: 'Why it isn\'t public yet',
-          closing_body: 'Zhizhang holds my family\'s real financial records, so the codebase and URL are private for now. I plan to build a demo version populated entirely with sample data and publish it here later.',
-          cta_homie: 'See another project: Homie',
-          cta_how: 'How I build with AI →',
-          cta_back: '← Back to work'
-        }
-      };
-
-      var STORAGE_KEY = 'pf_lang';
-      var currentLang = 'zh';
-      var metaDesc = document.querySelector('meta[name="description"]');
-      var ogTitle = document.querySelector('meta[property="og:title"]');
-      var ogDesc = document.querySelector('meta[property="og:description"]');
-      var langToggle = document.getElementById('lang-toggle');
-
-      function getSavedLanguage() {
-        try {
-          var saved = window.localStorage.getItem(STORAGE_KEY);
-          if (saved === 'zh' || saved === 'en') {
-            return saved;
-          }
-        } catch (e) {
-          // ignore storage access errors
-        }
-        return null;
-      }
-
-      function saveLanguage(lang) {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, lang);
-        } catch (e) {
-          // ignore storage access errors
-        }
-      }
-
-      function getInitialLanguage() {
-        var saved = getSavedLanguage();
-        if (saved) return saved;
-        var navLang = '';
-        try {
-          navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-        } catch (e) {
-          navLang = '';
-        }
-        return navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-      }
-
-      function applyLanguage(lang) {
-        currentLang = lang === 'en' ? 'en' : 'zh';
-        var dict = I18N[currentLang];
-
-        document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-Hant-TW';
-        document.title = dict.meta_title;
-        if (metaDesc) {
-          metaDesc.setAttribute('content', dict.meta_description);
-        }
-        if (ogTitle) {
-          ogTitle.setAttribute('content', dict.meta_title);
-        }
-        if (ogDesc) {
-          ogDesc.setAttribute('content', dict.meta_description);
-        }
-
-        var textEls = document.querySelectorAll('[data-i18n]');
-        for (var i = 0; i < textEls.length; i++) {
-          var el = textEls[i];
-          var key = el.getAttribute('data-i18n');
-          if (Object.prototype.hasOwnProperty.call(dict, key)) {
-            el.textContent = dict[key];
-          }
-        }
-
-        var ariaEls = document.querySelectorAll('[data-i18n-aria]');
-        for (var k = 0; k < ariaEls.length; k++) {
-          var ariaEl = ariaEls[k];
-          var ariaKey = ariaEl.getAttribute('data-i18n-aria');
-          if (Object.prototype.hasOwnProperty.call(dict, ariaKey)) {
-            ariaEl.setAttribute('aria-label', dict[ariaKey]);
-          }
-        }
-
-        var altEls = document.querySelectorAll('[data-i18n-alt]');
-        for (var m = 0; m < altEls.length; m++) {
-          var altEl = altEls[m];
-          var altKey = altEl.getAttribute('data-i18n-alt');
-          if (Object.prototype.hasOwnProperty.call(dict, altKey)) {
-            altEl.setAttribute('alt', dict[altKey]);
-          }
-        }
-
-        if (langToggle) {
-          if (currentLang === 'zh') {
-            langToggle.textContent = 'EN';
-            langToggle.setAttribute('aria-label', 'Switch to English');
-          } else {
-            langToggle.textContent = '中文';
-            langToggle.setAttribute('aria-label', '切換為中文');
-          }
-        }
-      }
-
-      applyLanguage(getInitialLanguage());
-
-      if (langToggle) {
-        langToggle.addEventListener('click', function () {
-          var nextLang = currentLang === 'zh' ? 'en' : 'zh';
-          applyLanguage(nextLang);
-          saveLanguage(nextLang);
-        });
-      }
-
       var header = document.getElementById('site-header');
       function updateHeader() {
         if (!header) return;

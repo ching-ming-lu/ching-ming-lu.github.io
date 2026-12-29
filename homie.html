@@ -9,6 +9,9 @@
   <title>Homie 作業通｜Vincent Lu</title>
   <meta name="description" content="給家長的作業小幫手。拍一張照，AI 逐題批閱；還沒寫的題目先給提示，想過之後才看答案。沒有後端伺服器，照片直接送到家長選的 AI 服務。">
   <link rel="canonical" href="https://ching-ming-lu.github.io/homie.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ching-ming-lu.github.io/homie.html">
+  <link rel="alternate" hreflang="en" href="https://ching-ming-lu.github.io/en/homie.html">
+  <link rel="alternate" hreflang="x-default" href="https://ching-ming-lu.github.io/homie.html">
   <meta property="og:title" content="Homie 作業通｜Vincent Lu">
   <meta property="og:description" content="給家長的作業小幫手。拍一張照，AI 逐題批閱；還沒寫的題目先給提示，想過之後才看答案。">
   <meta property="og:type" content="article">
@@ -144,7 +147,7 @@
       letter-spacing: 0.04em;
     }
 
-    .site-nav a {
+    .site-nav a:where(:not(.lang-toggle)) {
       text-decoration: none;
       white-space: nowrap;
       padding-block: 6px;
@@ -152,17 +155,17 @@
       transition: color 0.25s ease;
     }
 
-    .site-nav a:hover {
+    .site-nav a:where(:not(.lang-toggle)):hover {
       color: var(--accent-light);
     }
 
-    .site-nav a[aria-current="page"] {
+    .site-nav a:where(:not(.lang-toggle))[aria-current="page"] {
       position: relative;
       color: var(--accent-light);
       font-weight: 500;
     }
 
-    .site-nav a[aria-current="page"]::after {
+    .site-nav a:where(:not(.lang-toggle))[aria-current="page"]::after {
       content: "";
       position: absolute;
       left: 2px;
@@ -178,6 +181,7 @@
     }
 
     .lang-toggle {
+      text-decoration: none;
       appearance: none;
       background: transparent;
       color: inherit;
@@ -217,11 +221,11 @@
         letter-spacing: 0;
       }
 
-      .site-nav a {
+      .site-nav a:where(:not(.lang-toggle)) {
         padding-inline: 1px;
       }
 
-      .site-nav a[aria-current="page"]::after {
+      .site-nav a:where(:not(.lang-toggle))[aria-current="page"]::after {
         left: 1px;
         right: 1px;
       }
@@ -749,7 +753,7 @@
         <a class="zh-only" href="blog/" data-i18n="nav_blog">部落格</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="index.html#contact" data-i18n="nav_contact">聯絡</a>
-        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
+        <a class="lang-toggle" href="en/homie.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
       </nav>
     </div>
   </header>
@@ -918,218 +922,6 @@
 
   <script>
     (function () {
-      var I18N = {
-        zh: {
-          meta_title: 'Homie 作業通｜Vincent Lu',
-          meta_description: '給家長的作業小幫手。拍一張照，AI 逐題批閱；還沒寫的題目先給提示，想過之後才看答案。沒有後端伺服器，照片直接送到家長選的 AI 服務。',
-          nav_aria: '主導覽',
-          nav_work: '作品',
-          nav_method: '方法',
-          nav_blog: '部落格',
-          nav_about: '關於',
-          nav_contact: '聯絡',
-          hero_kicker: '01 · AI 工具',
-          hero_title: 'Homie 作業通',
-          hero_lead: '給家長的作業小幫手。拍一張照，AI 逐題批閱；還沒寫的題目先給提示，想過之後才看答案。',
-          hero_img_alt: '左邊是一張二年級數學學習單，右邊手機上的 Homie 已經批改完：第 3 題要訂正，第 6 題還沒寫、可以按「給我提示」',
-          hero_img_caption: '學習單為示意',
-          meta_aria: '專案資訊',
-          meta_role_label: '角色',
-          meta_role_value: '企劃、設計、開發（與 AI 協作）',
-          meta_period_label: '期間',
-          meta_period_value: '2026 至今',
-          meta_format_label: '形式',
-          meta_format_value: '網頁 App（PWA），可加到手機主畫面',
-          meta_license_label: '授權',
-          meta_license_value: '開源 AGPL-3.0',
-          origin_heading: '起點',
-          origin_body: '下班陪孩子寫作業，最常卡在『這題要怎麼教』。直接給答案，孩子學不到；自己講，又常講不清楚。市面上的解題 App 多半直接秀出答案，還要把孩子的作業照片傳到別人的伺服器。我想要一個站在家長這邊的工具：幫我看懂錯在哪，再陪孩子一步步想。',
-          process_heading: '怎麼運作',
-          proc_1_title: '拍照',
-          proc_1_desc: '作業可以連拍好幾頁，也能從相簿選。',
-          proc_2_title: 'AI 批閱',
-          proc_2_desc: '逐題判斷對錯，指出錯在哪一步，用孩子聽得懂的話說明，也能唸出來。',
-          proc_3_title: '引導解題',
-          proc_3_desc: '還沒寫的題目先給提示，最後才給答案；錯題自動收進錯題本，可以再出類似題練習。',
-          proc_note: '另一個功能『聽故事』：把繪本拍下來，逐句朗讀、陪孩子聊故事。',
-          decisions_heading: '三個設計決策',
-          dec_1_title: '先引導，再給答案',
-          dec_1_desc: '看答案很快，但想過才記得住。提示分兩層，家長可以決定什麼時候給。',
-          dec_2_title: '照片不經任何伺服器',
-          dec_2_desc: '沒有後端。金鑰只存在家長自己的瀏覽器，照片直接送到家長選的 AI 服務。',
-          dec_3_title: '給家長用，不是給孩子用',
-          dec_3_desc: '由家長申請金鑰、看結果，再決定怎麼陪孩子。介面文字也是寫給大人看的。',
-          metrics_aria: '專案關鍵數據',
-          metric_1_label: '個版本',
-          metric_2_label: '項自動測試',
-          metric_3_label: '台伺服器',
-          metric_4_label: '家 AI 可選',
-          cta_heading: '自己試試看',
-          cta_lead: '不用註冊，先看範例。要批改自家孩子的作業，申請一把免費的 Gemini 金鑰就能開始，有一步步的教學。',
-          cta_primary: '開啟 Homie',
-          cta_secondary: '在 GitHub 看原始碼',
-          cta_source_note: '程式全部公開，AGPL-3.0 授權',
-          cta_process: '我怎麼用 AI 做這個產品 →',
-          cta_back: '← 回到作品'
-        },
-        en: {
-          meta_title: 'Homie | Vincent Lu',
-          meta_description: 'A homework companion for parents. Snap a photo for question-by-question AI review—offering hints before answers on unsolved problems, with zero servers in between.',
-          nav_aria: 'Primary navigation',
-          nav_work: 'Work',
-          nav_method: 'Process',
-          nav_blog: 'Blog',
-          nav_about: 'About',
-          nav_contact: 'Contact',
-          hero_kicker: '01 · AI Tool',
-          hero_title: 'Homie',
-          hero_lead: 'A homework companion for parents. Snap a photo for question-by-question AI review—unsolved problems start with hints, so kids think it through before seeing the answer.',
-          hero_img_alt: 'A second-grade math worksheet on the left alongside Homie on a phone on the right, showing Question 3 marked for correction and an unanswered Question 6 with a "Give me a hint" button.',
-          hero_img_caption: 'Sample worksheet shown for illustration',
-          meta_aria: 'Project overview',
-          meta_role_label: 'Role',
-          meta_role_value: 'Product, Design, Engineering (with AI)',
-          meta_period_label: 'Timeline',
-          meta_period_value: '2026 – Present',
-          meta_format_label: 'Format',
-          meta_format_value: 'Web App (PWA), installable to home screen',
-          meta_license_label: 'License',
-          meta_license_value: 'Open-source AGPL-3.0',
-          origin_heading: 'Where it started',
-          origin_body: 'Sitting down for homework after work, the hardest question is usually "how do I explain this?" Handing over the answer teaches nothing, yet explaining it off the cuff often leaves kids more confused. Most homework apps either reveal the solution immediately or upload photos of your child\'s work to someone else\'s server. I wanted a tool built for parents: one that pinpoints where a mistake happened and helps guide kids step by step.',
-          process_heading: 'How it works',
-          proc_1_title: 'Snap or upload',
-          proc_1_desc: 'Capture multiple pages in one go or pick photos from your library.',
-          proc_2_title: 'AI review',
-          proc_2_desc: 'Checks each question, spots where the reasoning slipped, and explains it in kid-friendly language—with read-aloud audio.',
-          proc_3_title: 'Guided practice',
-          proc_3_desc: 'Blank questions get hints before answers. Missed problems go straight into a review notebook that generates similar practice questions.',
-          proc_note: 'Also includes Story Time: photograph a picture book to have it read aloud line by line and spark conversation about the story.',
-          decisions_heading: 'Three design decisions',
-          dec_1_title: 'Hints before answers',
-          dec_1_desc: 'Seeing the answer is fast, but thinking it through makes it stick. Hints come in two tiers, and parents decide when to share them.',
-          dec_2_title: 'No servers in the middle',
-          dec_2_desc: 'There is no backend. API keys stay inside your own browser, and photos go directly to the AI provider you choose.',
-          dec_3_title: 'Built for parents, not kids',
-          dec_3_desc: 'Parents set up the API key, review the feedback, and decide how to walk their child through it. Even the UI copy is written for adults.',
-          metrics_aria: 'Key project metrics',
-          metric_1_label: 'versions',
-          metric_2_label: 'automated tests',
-          metric_3_label: 'servers',
-          metric_4_label: 'AI providers to choose from',
-          cta_heading: 'Try it yourself',
-          cta_lead: 'No sign-up needed—explore the built-in samples first. When you\'re ready to check real homework, a free Gemini API key is all it takes, with a step-by-step guide included.',
-          cta_primary: 'Open Homie',
-          cta_secondary: 'View source on GitHub',
-          cta_source_note: 'Fully open-source under AGPL-3.0',
-          cta_process: 'How I build products with AI →',
-          cta_back: '← Back to work'
-        }
-      };
-
-      var STORAGE_KEY = 'pf_lang';
-      var currentLang = 'zh';
-      var metaDesc = document.querySelector('meta[name="description"]');
-      var ogTitle = document.querySelector('meta[property="og:title"]');
-      var ogDesc = document.querySelector('meta[property="og:description"]');
-      var langToggle = document.getElementById('lang-toggle');
-
-      function getSavedLanguage() {
-        try {
-          var saved = window.localStorage.getItem(STORAGE_KEY);
-          if (saved === 'zh' || saved === 'en') {
-            return saved;
-          }
-        } catch (e) {
-          // ignore storage access errors
-        }
-        return null;
-      }
-
-      function saveLanguage(lang) {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, lang);
-        } catch (e) {
-          // ignore storage access errors
-        }
-      }
-
-      function getInitialLanguage() {
-        var saved = getSavedLanguage();
-        if (saved) return saved;
-        var navLang = '';
-        try {
-          navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-        } catch (e) {
-          navLang = '';
-        }
-        return navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-      }
-
-      function applyLanguage(lang) {
-        currentLang = lang === 'en' ? 'en' : 'zh';
-        var dict = I18N[currentLang];
-
-        document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-Hant-TW';
-        document.title = dict.meta_title;
-        if (metaDesc) {
-          metaDesc.setAttribute('content', dict.meta_description);
-        }
-        if (ogTitle) {
-          ogTitle.setAttribute('content', dict.meta_title);
-        }
-        if (ogDesc) {
-          ogDesc.setAttribute('content', dict.meta_description);
-        }
-
-        var textEls = document.querySelectorAll('[data-i18n]');
-        for (var i = 0; i < textEls.length; i++) {
-          var el = textEls[i];
-          var key = el.getAttribute('data-i18n');
-          if (Object.prototype.hasOwnProperty.call(dict, key)) {
-            el.textContent = dict[key];
-          }
-        }
-
-        var ariaEls = document.querySelectorAll('[data-i18n-aria]');
-        for (var k = 0; k < ariaEls.length; k++) {
-          var ariaEl = ariaEls[k];
-          var ariaKey = ariaEl.getAttribute('data-i18n-aria');
-          if (Object.prototype.hasOwnProperty.call(dict, ariaKey)) {
-            ariaEl.setAttribute('aria-label', dict[ariaKey]);
-          }
-        }
-
-        var altEls = document.querySelectorAll('[data-i18n-alt]');
-        for (var m = 0; m < altEls.length; m++) {
-          var altEl = altEls[m];
-          var altKey = altEl.getAttribute('data-i18n-alt');
-          if (Object.prototype.hasOwnProperty.call(dict, altKey)) {
-            altEl.setAttribute('alt', dict[altKey]);
-          }
-        }
-
-        if (langToggle) {
-          if (currentLang === 'zh') {
-            langToggle.textContent = 'EN';
-            langToggle.setAttribute('aria-label', 'Switch to English');
-          } else {
-            langToggle.textContent = '中文';
-            langToggle.setAttribute('aria-label', '切換為中文');
-          }
-        }
-      }
-
-      applyLanguage(getInitialLanguage());
-
-      if (langToggle) {
-        langToggle.addEventListener('click', function () {
-          var nextLang = currentLang === 'zh' ? 'en' : 'zh';
-          applyLanguage(nextLang);
-          saveLanguage(nextLang);
-        });
-      }
-
       var header = document.getElementById('site-header');
       function updateHeader() {
         if (!header) return;

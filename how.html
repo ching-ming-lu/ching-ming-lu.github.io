@@ -15,6 +15,9 @@
   <meta property="og:image" content="https://ching-ming-lu.github.io/assets/homie-flow.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ching-ming-lu.github.io/how.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ching-ming-lu.github.io/how.html">
+  <link rel="alternate" hreflang="en" href="https://ching-ming-lu.github.io/en/how.html">
+  <link rel="alternate" hreflang="x-default" href="https://ching-ming-lu.github.io/how.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,7 +145,7 @@
       letter-spacing: 0.04em;
     }
 
-    .site-nav a {
+    .site-nav a:where(:not(.lang-toggle)) {
       text-decoration: none;
       white-space: nowrap;
       padding-block: 6px;
@@ -150,17 +153,17 @@
       transition: color 0.25s ease;
     }
 
-    .site-nav a:hover {
+    .site-nav a:where(:not(.lang-toggle)):hover {
       color: var(--accent-light);
     }
 
-    .site-nav a[aria-current="page"] {
+    .site-nav a:where(:not(.lang-toggle))[aria-current="page"] {
       position: relative;
       color: var(--accent-light);
       font-weight: 500;
     }
 
-    .site-nav a[aria-current="page"]::after {
+    .site-nav a:where(:not(.lang-toggle))[aria-current="page"]::after {
       content: "";
       position: absolute;
       left: 2px;
@@ -176,6 +179,7 @@
     }
 
     .lang-toggle {
+      text-decoration: none;
       appearance: none;
       background: transparent;
       color: inherit;
@@ -215,11 +219,11 @@
         letter-spacing: 0;
       }
 
-      .site-nav a {
+      .site-nav a:where(:not(.lang-toggle)) {
         padding-inline: 1px;
       }
 
-      .site-nav a[aria-current="page"]::after {
+      .site-nav a:where(:not(.lang-toggle))[aria-current="page"]::after {
         left: 1px;
         right: 1px;
       }
@@ -897,7 +901,7 @@
         <a class="zh-only" href="blog/" data-i18n="nav_blog">部落格</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a href="index.html#contact" data-i18n="nav_contact">聯絡</a>
-        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
+        <a class="lang-toggle" href="en/how.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
       </nav>
     </div>
   </header>
@@ -1263,267 +1267,6 @@
 
   <script>
     (function () {
-      var I18N = {
-        zh: {
-          meta_title: '我怎麼用 AI 做產品｜Vincent Lu',
-          meta_description: '以 Homie 作業通為例：一個人、半年、33 個版本、352 項自動測試。記錄我如何與 AI 分工開發產品、關鍵設計決策，以及發現並修正 AI 錯誤的查證過程。',
-          nav_aria: '主導覽',
-          nav_work: '作品',
-          nav_method: '方法',
-          nav_blog: '部落格',
-          nav_about: '關於',
-          nav_contact: '聯絡',
-          hero_title: '我怎麼用 AI 做產品',
-          hero_subtitle: '以 Homie 作業通為例：一個人、半年、33 個版本',
-          hero_lead: 'Homie 是我為自己家裡做的工具。AI 讓我一個人就能做得又快又多，但產品要好用，靠的還是對使用者的理解，和每一次的查證。',
-          metrics_aria: '專案關鍵數據',
-          metric_1_label: '個版本（2026 年 6 月到 12 月）',
-          metric_2_label: '項自動測試',
-          metric_3_label: '台伺服器：照片直接送到家長選的 AI',
-          metric_4_label: '家 AI 服務可選，由家長自己決定',
-          workflow_heading: '分工：我定方向，AI 動手，再一起查證',
-          wf_1_title: '我',
-          wf_1_desc: '從家長的痛點出發，決定要做什麼、不做什麼',
-          wf_2_title: 'AI：規劃與審查',
-          wf_2_desc: '規劃架構、審查程式、查證官方資料',
-          wf_3_title: 'AI：起草',
-          wf_3_desc: '起草程式與文案（2026 年 11 月起加入）',
-          wf_4_title: '驗證',
-          wf_4_desc: '352 項自動測試＋我在手機上實際使用',
-          wf_5_title: '上線',
-          wf_5_desc: '每版都有版本號、更新紀錄與 Git 標籤，可隨時退回',
-          timeline_heading: '版本演進',
-          tl_1_title: '第一個可用版本：拍照解題、繪本朗讀',
-          tl_1_note: '先解決最痛的兩件事',
-          tl_2_title: 'AI 自然語音',
-          tl_2_note: '手機內建語音太生硬，孩子聽不下去',
-          tl_3_title: '智慧陪讀',
-          tl_3_note: 'AI 小老師在故事中穿插講解和提問',
-          tl_4_title: '介面重整',
-          tl_4_note: '選單收進設定、底部大分頁，孩子也按得到',
-          tl_5_title: '空白題先引導、錯題本',
-          tl_5_note: '不直接給答案，讓孩子自己想',
-          tl_6_title: '跟讀模式、字體放大',
-          tl_7_title: '免金鑰範例、開源授權',
-          tl_7_note: '第一次打開不用設定就能體驗',
-          tl_8_title: '重新定位為家長工具',
-          tl_8_note: '查到 AI 服務條款的限制後調整',
-          decisions_heading: '三個關鍵決策',
-          label_problem: '問題',
-          label_choice: '選擇',
-          label_why: '為什麼',
-          dec_1_title: '空白題先引導',
-          dec_1_problem: 'AI 預設會直接給答案',
-          dec_1_choice: '沒寫的題目只給提示，最後才給答案',
-          dec_1_why: '家長要的是孩子自己想出來，不是抄答案',
-          dec_2_title: '零伺服器',
-          dec_2_problem: '孩子的作業照片很私密',
-          dec_2_choice: '照片從瀏覽器直接送到家長自己選的 AI，金鑰只存在手機',
-          dec_2_why: '沒有伺服器就沒有外洩的地方；代價是家長要自己申請金鑰，所以另外做了免金鑰範例和申請教學',
-          dec_3_title: '介面要少',
-          dec_3_problem: '功能越加越多，孩子不會用',
-          dec_3_choice: '設一次就好的東西全收進設定，畫面只留拍照、播放和語速',
-          dec_3_why: '真正每天在用的人，不一定是會操作 App 的人',
-          mistakes_heading: 'AI 也會出錯：我怎麼抓出來',
-          label_happened: '發生了什麼',
-          label_caught: '怎麼發現',
-          label_fixed: '怎麼改',
-          mis_1_title: '過時的模型清單',
-          mis_1_happened: 'AI 用了舊資料更新模型清單，還寫成「依官方最新資料」',
-          mis_1_caught: '查官方模型頁時發現漏了兩個新模型',
-          mis_1_fixed: '補上新模型，並更正更新紀錄的說法（v0.17.3）',
-          mis_2_title: '說錯的隱私承諾',
-          mis_2_happened: '介紹頁寫「孩子的作業不會被拿去訓練模型」',
-          mis_2_caught: '查 Google 的 API 條款，免費方案其實會用來改善產品',
-          mis_2_fixed: '改寫說法，並在申請教學加上「拍照前遮住姓名」的提醒（v0.19.0）',
-          mis_3_title: '服務條款的限制',
-          mis_3_happened: '原本的定位是給孩子用的 App',
-          mis_3_caught: '查到 Gemini API 條款不允許用在以未成年人為對象的服務',
-          mis_3_fixed: '重新定位成家長的工具，由家長申請金鑰、操作 App（v0.19.0）',
-          mistakes_quote: 'AI 讓我做得更快；但每一句對外說的話，都要回到原始資料查證。',
-          cta_heading: '去用用看',
-          cta_use: '使用 Homie →',
-          cta_code: '看原始碼 →',
-          cta_back: '← 回作品集'
-        },
-        en: {
-          meta_title: 'How I build with AI | Vincent Lu',
-          meta_description: 'Case study of Homie: one person, six months, 33 versions, and 352 automated tests. How I work with AI, key design decisions, and catching AI errors by verifying primary sources.',
-          nav_aria: 'Primary navigation',
-          nav_work: 'Work',
-          nav_method: 'Process',
-          nav_blog: 'Blog',
-          nav_about: 'About',
-          nav_contact: 'Contact',
-          hero_title: 'How I build with AI',
-          hero_subtitle: 'Case study: Homie — one person, six months, 33 versions',
-          hero_lead: 'I built Homie for my own family. AI lets a single person build faster and further, but making a product genuinely useful still depends on understanding users—and verifying every detail.',
-          metrics_aria: 'Key project metrics',
-          metric_1_label: 'versions (June to December 2026)',
-          metric_2_label: 'automated tests',
-          metric_3_label: 'servers: photos go straight to the AI chosen by parents',
-          metric_4_label: 'AI providers to choose from, picked by parents',
-          workflow_heading: 'Division of labor: I set direction, AI builds, then we verify together',
-          wf_1_title: 'Me',
-          wf_1_desc: 'Start from real parental pain points; decide what to build and what to leave out.',
-          wf_2_title: 'AI: planning and review',
-          wf_2_desc: 'Plan architecture, review code, and verify official documentation.',
-          wf_3_title: 'AI: drafting',
-          wf_3_desc: 'Draft code and copy (joined in November 2026).',
-          wf_4_title: 'Verification',
-          wf_4_desc: '352 automated tests plus hands-on testing on my own phone.',
-          wf_5_title: 'Release',
-          wf_5_desc: 'Every release has a version number, changelog, and Git tag for instant rollback.',
-          timeline_heading: 'Version evolution',
-          tl_1_title: 'First working version: photo homework help & picture-book read-aloud',
-          tl_1_note: 'Tackling the two sharpest pain points first.',
-          tl_2_title: 'Natural AI voice',
-          tl_2_note: 'The phone\'s built-in TTS sounded too robotic—my child couldn\'t sit through it.',
-          tl_3_title: 'Smart reading companion',
-          tl_3_note: 'An AI tutor weaves explanations and questions right into the story.',
-          tl_4_title: 'Interface overhaul',
-          tl_4_note: 'Moved menus into Settings and added large bottom tabs so kids can tap easily.',
-          tl_5_title: 'Hints before answers & mistake notebook',
-          tl_5_note: 'Holding back direct answers so children think through problems themselves.',
-          tl_6_title: 'Follow-along mode & enlarged text',
-          tl_7_title: 'Keyless demo & open-source license',
-          tl_7_note: 'Try the experience on first launch without any setup.',
-          tl_8_title: 'Repositioned as a tool for parents',
-          tl_8_note: 'Adjusted after finding restrictions in AI terms of service.',
-          decisions_heading: 'Three key decisions',
-          label_problem: 'Problem',
-          label_choice: 'Choice',
-          label_why: 'Why',
-          dec_1_title: 'Hints before answers',
-          dec_1_problem: 'AI gives away the answer directly by default.',
-          dec_1_choice: 'For unanswered questions, give hints first and reveal the answer only at the end.',
-          dec_1_why: 'Parents want their child to work it out, not copy an answer.',
-          dec_2_title: 'Zero servers',
-          dec_2_problem: 'Photos of a child\'s homework are private.',
-          dec_2_choice: 'Photos go straight from the browser to the AI chosen by parents; API keys live only on the phone.',
-          dec_2_why: 'Without a server, there is nowhere for data to leak. The trade-off is parents must get their own API key—so I added a keyless demo and a setup guide.',
-          dec_3_title: 'Minimal interface',
-          dec_3_problem: 'As features piled up, kids couldn\'t figure out how to use it.',
-          dec_3_choice: 'Tucked one-time options into Settings, keeping only camera, play, and speech speed on screen.',
-          dec_3_why: 'The people using an app every day aren\'t always comfortable navigating complex UI.',
-          mistakes_heading: 'AI makes mistakes too: how I caught them',
-          label_happened: 'What happened',
-          label_caught: 'How I caught it',
-          label_fixed: 'How I fixed it',
-          mis_1_title: 'Outdated model list',
-          mis_1_happened: 'AI updated the model list using stale data and wrote "per the latest official docs."',
-          mis_1_caught: 'Checking the official models page showed two new models were missing.',
-          mis_1_fixed: 'Added the new models and corrected the changelog wording (v0.17.3).',
-          mis_2_title: 'Misstated privacy promise',
-          mis_2_happened: 'The intro page stated "children\'s homework won\'t be used to train models."',
-          mis_2_caught: 'Reading Google\'s API terms showed the free tier actually uses data to improve products.',
-          mis_2_fixed: 'Rewrote the claim and added a reminder in the setup guide to cover names before snapping photos (v0.19.0).',
-          mis_3_title: 'Terms-of-service restriction',
-          mis_3_happened: 'It was originally positioned as an app for children.',
-          mis_3_caught: 'Discovered Gemini API terms prohibit services directed at minors.',
-          mis_3_fixed: 'Repositioned Homie as a parent\'s tool, where parents obtain the key and operate the app (v0.19.0).',
-          mistakes_quote: 'AI helps me build faster—but every public claim has to be checked against primary sources.',
-          cta_heading: 'Try it out',
-          cta_use: 'Use Homie →',
-          cta_code: 'Source code →',
-          cta_back: '← Back to portfolio'
-        }
-      };
-
-      var STORAGE_KEY = 'pf_lang';
-      var currentLang = 'zh';
-      var metaDesc = document.querySelector('meta[name="description"]');
-      var ogTitle = document.querySelector('meta[property="og:title"]');
-      var ogDesc = document.querySelector('meta[property="og:description"]');
-      var langToggle = document.getElementById('lang-toggle');
-
-      function getSavedLanguage() {
-        try {
-          var saved = window.localStorage.getItem(STORAGE_KEY);
-          if (saved === 'zh' || saved === 'en') {
-            return saved;
-          }
-        } catch (e) {
-          // ignore storage access errors
-        }
-        return null;
-      }
-
-      function saveLanguage(lang) {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, lang);
-        } catch (e) {
-          // ignore storage access errors
-        }
-      }
-
-      function getInitialLanguage() {
-        var saved = getSavedLanguage();
-        if (saved) return saved;
-        var navLang = '';
-        try {
-          navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-        } catch (e) {
-          navLang = '';
-        }
-        return navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-      }
-
-      function applyLanguage(lang) {
-        currentLang = lang === 'en' ? 'en' : 'zh';
-        var dict = I18N[currentLang];
-
-        document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-Hant-TW';
-        document.title = dict.meta_title;
-        if (metaDesc) {
-          metaDesc.setAttribute('content', dict.meta_description);
-        }
-        if (ogTitle) {
-          ogTitle.setAttribute('content', dict.meta_title);
-        }
-        if (ogDesc) {
-          ogDesc.setAttribute('content', dict.meta_description);
-        }
-
-        var textEls = document.querySelectorAll('[data-i18n]');
-        for (var i = 0; i < textEls.length; i++) {
-          var el = textEls[i];
-          var key = el.getAttribute('data-i18n');
-          if (Object.prototype.hasOwnProperty.call(dict, key)) {
-            el.textContent = dict[key];
-          }
-        }
-
-        var ariaEls = document.querySelectorAll('[data-i18n-aria]');
-        for (var k = 0; k < ariaEls.length; k++) {
-          var ariaEl = ariaEls[k];
-          var ariaKey = ariaEl.getAttribute('data-i18n-aria');
-          if (Object.prototype.hasOwnProperty.call(dict, ariaKey)) {
-            ariaEl.setAttribute('aria-label', dict[ariaKey]);
-          }
-        }
-
-        if (langToggle) {
-          if (currentLang === 'zh') {
-            langToggle.textContent = 'EN';
-            langToggle.setAttribute('aria-label', 'Switch to English');
-          } else {
-            langToggle.textContent = '中文';
-            langToggle.setAttribute('aria-label', '切換為中文');
-          }
-        }
-      }
-
-      applyLanguage(getInitialLanguage());
-
-      if (langToggle) {
-        langToggle.addEventListener('click', function () {
-          var nextLang = currentLang === 'zh' ? 'en' : 'zh';
-          applyLanguage(nextLang);
-          saveLanguage(nextLang);
-        });
-      }
-
       var triggers = document.querySelectorAll('.timeline-trigger');
       for (var t = 0; t < triggers.length; t++) {
         triggers[t].addEventListener('click', function () {

@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="../apple-touch-icon" href="../apple-touch-icon.png">
+  <title>How I build with AI | Vincent Lu</title>
+  <meta name="description" content="Case study of Homie: one person, six months, 33 versions, and 352 automated tests. How I work with AI, key design decisions, and catching AI errors by verifying primary sources.">
+  <meta property="og:title" content="How I build with AI | Vincent Lu">
+  <meta property="og:description" content="Case study of Homie: one person, six months, 33 versions, and 352 automated tests. How I work with AI, key design decisions, and catching AI errors by verifying primary sources.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ching-ming-lu.github.io/en/how.html">
+  <meta property="og:image" content="https://ching-ming-lu.github.io/assets/homie-flow.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ching-ming-lu.github.io/en/how.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ching-ming-lu.github.io/how.html">
+  <link rel="alternate" hreflang="en" href="https://ching-ming-lu.github.io/en/how.html">
+  <link rel="alternate" hreflang="x-default" href="https://ching-ming-lu.github.io/how.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-light: #F6F5F2;
+      --bg-dark: #1C1F21;
+      --text-dark: #1E1E1E;
+      --text-dark-muted: rgba(30, 30, 30, 0.72);
+      --text-light: #E9E9E6;
+      --text-light-muted: rgba(233, 233, 230, 0.74);
+      --accent-light: #05788C;
+      --accent-dark: #6FBFCB;
+
+      --border-light: rgba(30, 30, 30, 0.14);
+      --border-dark: rgba(233, 233, 230, 0.16);
+      --header-scrolled-bg: rgba(246, 245, 242, 0.94);
+      --surface-dark-subtle: rgba(233, 233, 230, 0.03);
+      --surface-light-subtle: rgba(30, 30, 30, 0.04);
+
+      --font-serif: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --container-max: 1160px;
+      --gutter-mobile: 20px;
+      --gutter-desktop: 40px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    .lang-toggle:focus-visible,
+    .timeline-trigger:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 3px;
+    }
+
+    .surface-dark a:focus-visible {
+      outline-color: var(--accent-dark);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter-mobile);
+    }
+
+    /* Header (light-top variant matching index.html tokens) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      color: var(--text-dark);
+      background-color: var(--header-scrolled-bg);
+      border-bottom: 1px solid transparent;
+      backdrop-filter: blur(8px);
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .site-header.is-scrolled {
+      border-bottom-color: var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.25s ease;
+    }
+
+    .brand:hover {
+      color: var(--accent-light);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    .site-nav a:where(:not(.lang-toggle)) {
+      text-decoration: none;
+      white-space: nowrap;
+      padding-block: 6px;
+      padding-inline: 2px;
+      transition: color 0.25s ease;
+    }
+
+    .site-nav a:where(:not(.lang-toggle)):hover {
+      color: var(--accent-light);
+    }
+
+    .site-nav a:where(:not(.lang-toggle))[aria-current="page"] {
+      position: relative;
+      color: var(--accent-light);
+      font-weight: 500;
+    }
+
+    .site-nav a:where(:not(.lang-toggle))[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      bottom: 2px;
+      height: 1px;
+      background-color: currentColor;
+    }
+
+    .nav-sep {
+      opacity: 0.45;
+      user-select: none;
+    }
+
+    .lang-toggle {
+      text-decoration: none;
+      appearance: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      margin-left: 2px;
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .lang-toggle:hover {
+      color: var(--accent-light);
+      border-color: var(--accent-light);
+    }
+
+    @media (max-width: 479px) {
+      .header-inner {
+        gap: 6px;
+      }
+
+      .brand {
+        font-size: 0.95rem;
+        letter-spacing: 0.01em;
+      }
+
+      .site-nav {
+        gap: 2px;
+        font-size: 0.6875rem;
+        letter-spacing: 0;
+      }
+
+      .site-nav a:where(:not(.lang-toggle)) {
+        padding-inline: 1px;
+      }
+
+      .site-nav a:where(:not(.lang-toggle))[aria-current="page"]::after {
+        left: 1px;
+        right: 1px;
+      }
+
+      .lang-toggle {
+        font-size: 0.65rem;
+        letter-spacing: 0.02em;
+        padding: 3px 6px;
+        margin-left: 2px;
+      }
+
+      html[lang="en"] .site-nav {
+        gap: 1px;
+        font-size: 0.625rem;
+      }
+
+      html[lang="en"] .lang-toggle {
+        font-size: 0.5625rem;
+        padding: 3px 5px;
+        margin-left: 2px;
+      }
+    }
+
+    /* Surfaces & Common Typography */
+    .surface-light {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .surface-dark {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: 0.06em;
+    }
+
+    .text-link {
+      display: inline-block;
+      color: var(--accent-light);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding-bottom: 3px;
+      border-bottom: 1px solid currentColor;
+      transition: opacity 0.25s ease;
+    }
+
+    .surface-dark .text-link {
+      color: var(--accent-dark);
+    }
+
+    .text-link:hover {
+      opacity: 0.72;
+    }
+
+    /* 1. Page Hero (Light) */
+    .page-hero {
+      padding-top: 120px;
+      padding-bottom: 56px;
+    }
+
+    .page-hero-inner {
+      max-width: 760px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+    }
+
+    .page-subtitle {
+      margin: 18px 0 0;
+      font-size: clamp(1rem, 1.6vw, 1.1875rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent-light);
+    }
+
+    .page-lead {
+      margin: 32px 0 0;
+      font-size: 1.03125rem;
+      line-height: 1.95;
+      color: var(--text-dark);
+    }
+
+    /* 2. Metrics Row (Light) */
+    .metrics-section {
+      padding-bottom: 80px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 20px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .metric-item {
+      min-width: 0;
+    }
+
+    .metric-value {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 500;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-dark);
+    }
+
+    .metric-label {
+      margin: 12px 0 0;
+      font-size: 0.90625rem;
+      line-height: 1.65;
+      color: var(--text-dark-muted);
+    }
+
+    /* 3. Workflow (Dark) */
+    .workflow-section {
+      padding-block: 80px;
+    }
+
+    .workflow-steps {
+      margin: 44px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .workflow-step {
+      position: relative;
+      min-width: 0;
+      padding-left: 44px;
+      padding-bottom: 32px;
+    }
+
+    .workflow-step:last-child {
+      padding-bottom: 0;
+    }
+
+    .workflow-step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 30px;
+      bottom: -2px;
+      width: 1px;
+      background-color: var(--border-dark);
+    }
+
+    .step-num {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-dark);
+      background-color: var(--bg-dark);
+      color: var(--accent-dark);
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      z-index: 1;
+    }
+
+    .step-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.3125rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--text-light);
+    }
+
+    .step-desc {
+      margin: 8px 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--text-light-muted);
+    }
+
+    /* 4. Timeline (Light) */
+    .timeline-section {
+      padding-block: 80px;
+    }
+
+    .timeline-list {
+      margin: 40px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .timeline-item {
+      position: relative;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .timeline-trigger,
+    .timeline-static {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px 16px;
+      align-items: start;
+      padding-block: 20px;
+      padding-left: 22px;
+      text-align: left;
+      position: relative;
+    }
+
+    .timeline-trigger {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .timeline-trigger::before,
+    .timeline-static::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 29px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-light);
+      background-color: var(--bg-light);
+      transition: background-color 0.25s ease;
+    }
+
+    .timeline-trigger[aria-expanded="true"]::before {
+      background-color: var(--accent-light);
+    }
+
+    .timeline-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.84375rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-date {
+      color: var(--text-dark-muted);
+    }
+
+    .timeline-ver {
+      font-family: var(--font-serif);
+      font-size: 0.96875rem;
+      font-weight: 500;
+      color: var(--accent-light);
+    }
+
+    .timeline-title {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--text-dark);
+      transition: color 0.25s ease;
+    }
+
+    .timeline-trigger:hover .timeline-title {
+      color: var(--accent-light);
+    }
+
+    .timeline-icon {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      color: var(--text-dark-muted);
+      transition: color 0.25s ease;
+    }
+
+    .timeline-trigger:hover .timeline-icon,
+    .timeline-trigger[aria-expanded="true"] .timeline-icon {
+      color: var(--accent-light);
+    }
+
+    .timeline-icon::before,
+    .timeline-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background-color: currentColor;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .timeline-icon::before {
+      width: 12px;
+      height: 1px;
+    }
+
+    .timeline-icon::after {
+      width: 1px;
+      height: 12px;
+    }
+
+    .timeline-trigger[aria-expanded="true"] .timeline-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+      opacity: 0;
+    }
+
+    .timeline-detail {
+      padding: 0 0 22px 22px;
+    }
+
+    .timeline-detail[hidden] {
+      display: none;
+    }
+
+    .timeline-detail p {
+      margin: 0;
+      padding-left: 14px;
+      border-left: 1px solid var(--accent-light);
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--text-dark-muted);
+      animation: panelFade 0.25s ease-out;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 5. Decisions (Dark) & 6. Mistakes (Light) */
+    .cards-section {
+      padding-block: 80px;
+    }
+
+    .cards-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .editorial-card {
+      min-width: 0;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .surface-dark .editorial-card {
+      background-color: var(--surface-dark-subtle);
+      border: 1px solid var(--border-dark);
+    }
+
+    .surface-light .editorial-card {
+      background-color: var(--surface-light-subtle);
+      border: 1px solid var(--border-light);
+    }
+
+    .card-num {
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+    }
+
+    .surface-dark .card-num {
+      color: var(--accent-dark);
+    }
+
+    .surface-light .card-num {
+      color: var(--accent-light);
+    }
+
+    .card-title {
+      margin: 8px 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .card-dl {
+      margin: 22px 0 0;
+      padding: 0;
+    }
+
+    .card-row {
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .card-row:first-child {
+      margin-top: 0;
+    }
+
+    .surface-dark .card-row {
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .surface-light .card-row {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .card-row dt {
+      font-size: 0.78125rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .surface-dark .card-row dt {
+      color: var(--accent-dark);
+    }
+
+    .surface-light .card-row dt {
+      color: var(--accent-light);
+    }
+
+    .card-row dd {
+      margin: 6px 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+    }
+
+    .surface-dark .card-row dd {
+      color: var(--text-light-muted);
+    }
+
+    .surface-light .card-row dd {
+      color: var(--text-dark-muted);
+    }
+
+    .mistakes-closing {
+      margin: 56px 0 0;
+      max-width: 760px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.375rem, 2.8vw, 2rem);
+      font-weight: 400;
+      line-height: 1.48;
+      letter-spacing: 0.01em;
+      color: var(--text-dark);
+    }
+
+    /* 7. CTA (Dark) */
+    .cta-section {
+      padding-block: 84px;
+    }
+
+    .cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px 32px;
+      margin-top: 28px;
+    }
+
+    .cta-back-wrap {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    /* 8. Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-dark);
+      padding-block: 32px;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      color: var(--text-light-muted);
+    }
+
+    /* Subtle Reveal */
+    html.js-reveal [data-reveal] {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    html.js-reveal [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: var(--gutter-desktop);
+      }
+
+      .header-inner {
+        min-height: 68px;
+      }
+
+      .brand {
+        font-size: 1.35rem;
+      }
+
+      .site-nav {
+        gap: 12px;
+        font-size: 0.9rem;
+      }
+
+      .lang-toggle {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+        margin-left: 4px;
+      }
+
+      .page-hero {
+        padding-top: 156px;
+        padding-bottom: 68px;
+      }
+
+      .metrics-section {
+        padding-bottom: 108px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+        padding-top: 48px;
+      }
+
+      .workflow-section,
+      .timeline-section,
+      .cards-section {
+        padding-block: 112px;
+      }
+
+      .workflow-steps {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .workflow-step {
+        padding-left: 0;
+        padding-bottom: 0;
+      }
+
+      .workflow-step:not(:last-child)::before {
+        left: 32px;
+        right: -24px;
+        top: 16px;
+        bottom: auto;
+        width: auto;
+        height: 1px;
+      }
+
+      .step-num {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+        margin-bottom: 20px;
+      }
+
+      .timeline-trigger,
+      .timeline-static {
+        padding-block: 22px;
+      }
+
+      .timeline-main {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 24px;
+      }
+
+      .timeline-meta {
+        flex-shrink: 0;
+        min-width: 176px;
+      }
+
+      .timeline-detail {
+        padding-left: 222px;
+      }
+
+      .cards-grid {
+        margin-top: 48px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .editorial-card {
+        padding: 32px 28px;
+      }
+
+      .mistakes-closing {
+        margin-top: 68px;
+      }
+
+      .cta-section {
+        padding-block: 116px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      html.js-reveal [data-reveal] {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    /* 英文版不放部落格（文章都是中文） */
+    html[lang="en"] .zh-only { display: none !important; }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Vincent Lu</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#work">Work</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a href="#top" aria-current="page">Process</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a href="about.html">About</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a href="index.html#contact">Contact</a>
+        <a class="lang-toggle" href="../how.html" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換為中文">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="surface-light page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <div class="page-hero-inner" data-reveal>
+          <h1 class="page-title" id="page-title">How I build with AI</h1>
+          <p class="page-subtitle">Case study: Homie — one person, six months, 33 versions</p>
+          <p class="page-lead">I built Homie for my own family. AI lets a single person build faster and further, but making a product genuinely useful still depends on understanding users—and verifying every detail.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-light metrics-section" aria-label="Key project metrics">
+      <div class="container">
+        <div class="metrics-grid" data-reveal>
+          <div class="metric-item">
+            <p class="metric-value">33</p>
+            <p class="metric-label">versions (June to December 2026)</p>
+          </div>
+          <div class="metric-item">
+            <p class="metric-value">352</p>
+            <p class="metric-label">automated tests</p>
+          </div>
+          <div class="metric-item">
+            <p class="metric-value">0</p>
+            <p class="metric-label">servers: photos go straight to the AI chosen by parents</p>
+          </div>
+          <div class="metric-item">
+            <p class="metric-value">3</p>
+            <p class="metric-label">AI providers to choose from, picked by parents</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-dark workflow-section" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="workflow-heading">Division of labor: I set direction, AI builds, then we verify together</h2>
+          <ol class="workflow-steps">
+            <li class="workflow-step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3 class="step-title">Me</h3>
+              <p class="step-desc">Start from real parental pain points; decide what to build and what to leave out.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3 class="step-title">AI: planning and review</h3>
+              <p class="step-desc">Plan architecture, review code, and verify official documentation.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3 class="step-title">AI: drafting</h3>
+              <p class="step-desc">Draft code and copy (joined in November 2026).</p>
+            </li>
+            <li class="workflow-step">
+              <span class="step-num" aria-hidden="true">4</span>
+              <h3 class="step-title">Verification</h3>
+              <p class="step-desc">352 automated tests plus hands-on testing on my own phone.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="step-num" aria-hidden="true">5</span>
+              <h3 class="step-title">Release</h3>
+              <p class="step-desc">Every release has a version number, changelog, and Git tag for instant rollback.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-light timeline-section" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="timeline-heading">Version evolution</h2>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="tl-detail-1">
+                <span class="timeline-main">
+                  <span class="timeline-meta">
+                    <time class="timeline-date" datetime="2026-06-07">2026-06-07</time>
+                    <span class="timeline-ver">v0.3</span>
+                  </span>
+                  <span class="timeline-title">First working version: photo homework help &amp; picture-book read-aloud</span>
+                </span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-detail" id="tl-detail-1" hidden>
+                <p>Tackling the two sharpest pain points first.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="tl-detail-2">
+                <span class="timeline-main">
+                  <span class="timeline-meta">
+                    <time class="timeline-date" datetime="2026-10-01">2026-10-01</time>
+                    <span class="timeline-ver">v0.9</span>
+                  </span>
+                  <span class="timeline-title">Natural AI voice</span>
+                </span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-detail" id="tl-detail-2" hidden>
+                <p>The phone's built-in TTS sounded too robotic—my child couldn't sit through it.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="tl-detail-3">
+                <span class="timeline-main">
+                  <span class="timeline-meta">
+                    <time class="timeline-date" datetime="2026-10-01">2026-10-01</time>
+                    <span class="timeline-ver">v0.10</span>
+                  </span>
+                  <span class="timeline-title">Smart reading companion</span>
+                </span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-detail" id="tl-detail-3" hidden>
+                <p>An AI tutor weaves explanations and questions right into the story.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="tl-detail-4">
+                <span class="timeline-main">
+                  <span class="timeline-meta">
+                    <time class="timeline-date" datetime="2026-10-12">2026-10-12</time>
+                    <span class="timeline-ver">v0.13</span>
+                  </span>
+                  <span class="timeline-title">Interface overhaul</span>
+                </span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-detail" id="tl-detail-4" hidden>
+                <p>Moved menus into Settings and added large bottom tabs so kids can tap easily.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="tl-detail-5">
+                <span class="timeline-main">
+                  <span class="timeline-meta">
+                    <time class="timeline-date" datetime="2026-10-12">2026-10-12</time>
+                    <span class="timeline-ver">v0.14</span>
+                  </span>
+                  <span class="timeline-title">Hints before answers &amp; mistake notebook</span>
+                </span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-detail" id="tl-detail-5" hidden>
+                <p>Holding back direct answers so children think through problems themselves.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-static">
+                <div class="timeline-main">
+                  <div class="timeline-meta">
+                    <time class="timeline-date" datetime="2026-10-12">2026-10-12</time>
+                    <span class="timeline-ver">v0.16</span>
+                  </div>
+                  <div class="timeline-title">Follow-along mode &amp; enlarged text</div>
+                </div>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="tl-detail-7">
+                <span class="timeline-main">
+                  <span class="timeline-meta">
+                    <time class="timeline-date" datetime="2026-11-26">2026-11-26</time>
+                    <span class="timeline-ver">v0.18</span>
+                  </span>
+                  <span class="timeline-title">Keyless demo &amp; open-source license</span>
+                </span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-detail" id="tl-detail-7" hidden>
+                <p>Try the experience on first launch without any setup.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="tl-detail-8">
+                <span class="timeline-main">
+                  <span class="timeline-meta">
+                    <time class="timeline-date" datetime="2026-11-26">2026-11-26</time>
+                    <span class="timeline-ver">v0.19</span>
+                  </span>
+                  <span class="timeline-title">Repositioned as a tool for parents</span>
+                </span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-detail" id="tl-detail-8" hidden>
+                <p>Adjusted after finding restrictions in AI terms of service.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-dark cards-section" aria-labelledby="decisions-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="decisions-heading">Three key decisions</h2>
+          <div class="cards-grid">
+            <article class="editorial-card">
+              <span class="card-num">01</span>
+              <h3 class="card-title">Hints before answers</h3>
+              <dl class="card-dl">
+                <div class="card-row">
+                  <dt>Problem</dt>
+                  <dd>AI gives away the answer directly by default.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>Choice</dt>
+                  <dd>For unanswered questions, give hints first and reveal the answer only at the end.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>Why</dt>
+                  <dd>Parents want their child to work it out, not copy an answer.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="editorial-card">
+              <span class="card-num">02</span>
+              <h3 class="card-title">Zero servers</h3>
+              <dl class="card-dl">
+                <div class="card-row">
+                  <dt>Problem</dt>
+                  <dd>Photos of a child's homework are private.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>Choice</dt>
+                  <dd>Photos go straight from the browser to the AI chosen by parents; API keys live only on the phone.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>Why</dt>
+                  <dd>Without a server, there is nowhere for data to leak. The trade-off is parents must get their own API key—so I added a keyless demo and a setup guide.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="editorial-card">
+              <span class="card-num">03</span>
+              <h3 class="card-title">Minimal interface</h3>
+              <dl class="card-dl">
+                <div class="card-row">
+                  <dt>Problem</dt>
+                  <dd>As features piled up, kids couldn't figure out how to use it.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>Choice</dt>
+                  <dd>Tucked one-time options into Settings, keeping only camera, play, and speech speed on screen.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>Why</dt>
+                  <dd>The people using an app every day aren't always comfortable navigating complex UI.</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-light cards-section" aria-labelledby="mistakes-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="mistakes-heading">AI makes mistakes too: how I caught them</h2>
+          <div class="cards-grid">
+            <article class="editorial-card">
+              <span class="card-num">01</span>
+              <h3 class="card-title">Outdated model list</h3>
+              <dl class="card-dl">
+                <div class="card-row">
+                  <dt>What happened</dt>
+                  <dd>AI updated the model list using stale data and wrote "per the latest official docs."</dd>
+                </div>
+                <div class="card-row">
+                  <dt>How I caught it</dt>
+                  <dd>Checking the official models page showed two new models were missing.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>How I fixed it</dt>
+                  <dd>Added the new models and corrected the changelog wording (v0.17.3).</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="editorial-card">
+              <span class="card-num">02</span>
+              <h3 class="card-title">Misstated privacy promise</h3>
+              <dl class="card-dl">
+                <div class="card-row">
+                  <dt>What happened</dt>
+                  <dd>The intro page stated "children's homework won't be used to train models."</dd>
+                </div>
+                <div class="card-row">
+                  <dt>How I caught it</dt>
+                  <dd>Reading Google's API terms showed the free tier actually uses data to improve products.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>How I fixed it</dt>
+                  <dd>Rewrote the claim and added a reminder in the setup guide to cover names before snapping photos (v0.19.0).</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="editorial-card">
+              <span class="card-num">03</span>
+              <h3 class="card-title">Terms-of-service restriction</h3>
+              <dl class="card-dl">
+                <div class="card-row">
+                  <dt>What happened</dt>
+                  <dd>It was originally positioned as an app for children.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>How I caught it</dt>
+                  <dd>Discovered Gemini API terms prohibit services directed at minors.</dd>
+                </div>
+                <div class="card-row">
+                  <dt>How I fixed it</dt>
+                  <dd>Repositioned Homie as a parent's tool, where parents obtain the key and operate the app (v0.19.0).</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <p class="mistakes-closing">AI helps me build faster—but every public claim has to be checked against primary sources.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-dark cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div data-reveal>
+          <h2 class="section-title" id="cta-heading">Try it out</h2>
+          <div class="cta-links">
+            <a class="text-link" href="https://ching-ming-lu.github.io/homie" target="_blank" rel="noopener">Use Homie →</a>
+            <a class="text-link" href="https://github.com/ching-ming-lu/homie" target="_blank" rel="noopener">Source code →</a>
+          </div>
+          <div class="cta-back-wrap">
+            <a class="text-link" href="index.html">← Back to portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="surface-dark site-footer">
+    <div class="container">
+      <p class="footer-copy">© 2026 呂璟明 Vincent Lu (Ching-Ming Lu)</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var triggers = document.querySelectorAll('.timeline-trigger');
+      for (var t = 0; t < triggers.length; t++) {
+        triggers[t].addEventListener('click', function () {
+          var isExpanded = this.getAttribute('aria-expanded') === 'true';
+          var panelId = this.getAttribute('aria-controls');
+          var panel = panelId ? document.getElementById(panelId) : null;
+          this.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+          if (panel) {
+            panel.hidden = isExpanded;
+          }
+        });
+      }
+
+      var header = document.getElementById('site-header');
+      function updateHeader() {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 48);
+      }
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+      document.documentElement.classList.add('js-reveal');
+      var targets = document.querySelectorAll('[data-reveal]');
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -24px 0px'
+      });
+
+      targets.forEach(function (el) {
+        observer.observe(el);
+      });
+
+      // 保險：萬一觀察器沒觸發（例如截圖、背景分頁），3 秒後全部顯示，內容不會一直隱形
+      setTimeout(function () {
+        targets.forEach(function (el) { el.classList.add('is-visible'); });
+      }, 3000);
+    })();
+  </script>
+</body>
+</html>
