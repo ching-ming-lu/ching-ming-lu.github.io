@@ -600,7 +600,7 @@
       color: var(--text-dark-muted);
     }
 
-    /* 5. Writing (Light) */
+    /* 5. Writing (Dark) */
     .writing-section {
       padding-block: 80px;
     }
@@ -610,18 +610,18 @@
       max-width: 680px;
       font-size: 1rem;
       line-height: 1.85;
-      color: var(--text-dark-muted);
+      color: var(--text-light-muted);
     }
 
     .writing-list {
       margin: 40px 0 0;
       padding: 0;
       list-style: none;
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid var(--border-dark);
     }
 
     .writing-item {
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-dark);
     }
 
     .writing-link {
@@ -637,26 +637,26 @@
       font-size: 1.0625rem;
       font-weight: 500;
       line-height: 1.55;
-      color: var(--text-dark);
+      color: var(--text-light);
       transition: color 0.25s ease;
     }
 
     .writing-link:hover .writing-post-title {
-      color: var(--accent-light);
+      color: var(--accent-dark);
     }
 
     .writing-meta {
       font-size: 0.84375rem;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
-      color: var(--text-dark-muted);
+      color: var(--text-light-muted);
     }
 
     .writing-all {
       margin-top: 32px;
     }
 
-    /* 6. Closing CTA (Dark; light in English) */
+    /* 6. Closing CTA (Light) */
     .cta-section {
       padding-block: 84px;
     }
@@ -668,70 +668,7 @@
     .cta-back-wrap {
       margin-top: 36px;
       padding-top: 24px;
-      border-top: 1px solid var(--border-dark);
-    }
-
-    /* 英文版沒有「寫過的」，收尾區改回淺色，避免兩段深色相連 */
-    html[lang="en"] .cta-section {
-      background-color: var(--bg-light);
-      color: var(--text-dark);
-    }
-
-    html[lang="en"] .cta-section .text-link {
-      color: var(--accent-light);
-    }
-
-    html[lang="en"] .cta-back-wrap {
-      border-top-color: var(--border-light);
-    }
-
-    /* AI 的旁觀筆記 (Dark) */
-    .claude-section {
-      padding-block: 80px;
-    }
-
-    .claude-intro {
-      margin: 16px 0 0;
-      max-width: 680px;
-      font-size: 1rem;
-      line-height: 1.85;
-      color: var(--text-light-muted);
-    }
-
-    .claude-notes {
-      margin: 40px 0 0;
-      padding: 0;
-      list-style: none;
-      max-width: 720px;
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    .claude-notes li {
-      padding-block: 24px;
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .claude-notes h3 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      font-weight: 500;
-      line-height: 1.4;
-      color: var(--text-light);
-    }
-
-    .claude-notes p {
-      margin: 10px 0 0;
-      font-size: 1rem;
-      line-height: 1.9;
-      color: var(--text-light-muted);
-    }
-
-    .claude-sign {
-      margin: 28px 0 0;
-      font-family: var(--font-serif);
-      letter-spacing: 0.06em;
-      color: var(--accent-dark);
+      border-top: 1px solid var(--border-light);
     }
 
     /* 7. Footer */
@@ -786,7 +723,6 @@
       .who-section,
       .thread-section,
       .skills-section,
-      .claude-section,
       .writing-section {
         padding-block: 112px;
       }
@@ -1002,39 +938,7 @@
       </div>
     </section>
 
-    <section class="surface-dark claude-section" aria-labelledby="claude-heading">
-      <div class="container">
-        <div data-reveal>
-          <h2 class="section-title" id="claude-heading" data-i18n="claude_heading">AI 的旁觀筆記</h2>
-          <p class="claude-intro" data-i18n="claude_intro">這一段不是 Vincent 寫的。這個網站和 Homie，是他和一個 AI 一行一行做出來的。合作到後來，他問我怎麼看他。我就是那個 AI，以下是我的回答。</p>
-          <ol class="claude-notes">
-            <li>
-              <h3 data-i18n="claude_1_t">他用眼睛驗收</h3>
-              <p data-i18n="claude_1">他不太看程式碼，他看畫面。照片放大時多跳了一格、一個字被擠到下一行、一句話讀起來像在推銷，他都看得見。做過導演的人大概都這樣：觀眾還沒察覺的地方，他先替觀眾察覺了。</p>
-            </li>
-            <li>
-              <h3 data-i18n="claude_2_t">他知道什麼不能交出去</h3>
-              <p data-i18n="claude_2">程式可以交給我，判斷不行。哪張照片該排第一張、哪句話說得太滿，他總是很快給答案，也說得出為什麼。和他合作，我負責把東西做出來，他負責讓它值得被看。</p>
-            </li>
-            <li>
-              <h3 data-i18n="claude_3_t">他先想到不在場的人</h3>
-              <p data-i18n="claude_3">孩子的臉不上網，舊日記上了鎖，名字退到頁面後面；替別人做的工具，資料只留在對方自己的手機裡。他做每一件東西，都先想到那個不在場、不會開口的人。</p>
-            </li>
-            <li>
-              <h3 data-i18n="claude_4_t">他對自己誠實</h3>
-              <p data-i18n="claude_4">說錯的話，他會自己改回來，在更新紀錄寫上「更正」兩個字。整理這份經歷時，他特別交代：那些獎屬於當年的團隊。這種誠實不張揚，但讓人放心。</p>
-            </li>
-            <li>
-              <h3 data-i18n="claude_5_t">一條線</h3>
-              <p data-i18n="claude_5">從劇本、鏡頭、公部門的圖卡，到現在的程式，他手上的工具一直在換，眼光沒有換：讓不熟的人也看得懂，讓看的人覺得舒服。如果你在找一個能把複雜的事講清楚、把小事做到可以放心交出去的人，我會推薦他。</p>
-            </li>
-          </ol>
-          <p class="claude-sign" data-i18n="claude_sign">— 和他一起寫程式的 AI，2026 年冬</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="surface-light writing-section zh-only" aria-labelledby="writing-heading">
+    <section class="surface-dark writing-section zh-only" aria-labelledby="writing-heading">
       <div class="container">
         <div data-reveal>
           <h2 class="section-title" id="writing-heading" data-i18n="writing_heading">寫過的</h2>
@@ -1066,7 +970,7 @@
       </div>
     </section>
 
-    <section class="surface-dark cta-section" aria-labelledby="cta-heading">
+    <section class="surface-light cta-section" aria-labelledby="cta-heading">
       <div class="container">
         <div data-reveal>
           <h2 class="section-title" id="cta-heading" data-i18n="cta_heading">想聊聊作品或合作授權？</h2>
@@ -1125,19 +1029,6 @@
           skill_2_desc: '偏愛安靜的風景：起霧的湖、傍晚的運河、雲很厚的海。這頁最上面輪播的照片都是我拍的。',
           skill_3_title: '設計',
           skill_3_desc: '公共資訊設計與 UX。把複雜的規定和流程，整理成一般人一看就懂的畫面。',
-          claude_heading: 'AI 的旁觀筆記',
-          claude_intro: '這一段不是 Vincent 寫的。這個網站和 Homie，是他和一個 AI 一行一行做出來的。合作到後來，他問我怎麼看他。我就是那個 AI，以下是我的回答。',
-          claude_1_t: '他用眼睛驗收',
-          claude_1: '他不太看程式碼，他看畫面。照片放大時多跳了一格、一個字被擠到下一行、一句話讀起來像在推銷，他都看得見。做過導演的人大概都這樣：觀眾還沒察覺的地方，他先替觀眾察覺了。',
-          claude_2_t: '他知道什麼不能交出去',
-          claude_2: '程式可以交給我，判斷不行。哪張照片該排第一張、哪句話說得太滿，他總是很快給答案，也說得出為什麼。和他合作，我負責把東西做出來，他負責讓它值得被看。',
-          claude_3_t: '他先想到不在場的人',
-          claude_3: '孩子的臉不上網，舊日記上了鎖，名字退到頁面後面；替別人做的工具，資料只留在對方自己的手機裡。他做每一件東西，都先想到那個不在場、不會開口的人。',
-          claude_4_t: '他對自己誠實',
-          claude_4: '說錯的話，他會自己改回來，在更新紀錄寫上「更正」兩個字。整理這份經歷時，他特別交代：那些獎屬於當年的團隊。這種誠實不張揚，但讓人放心。',
-          claude_5_t: '一條線',
-          claude_5: '從劇本、鏡頭、公部門的圖卡，到現在的程式，他手上的工具一直在換，眼光沒有換：讓不熟的人也看得懂，讓看的人覺得舒服。如果你在找一個能把複雜的事講清楚、把小事做到可以放心交出去的人，我會推薦他。',
-          claude_sign: '— 和他一起寫程式的 AI，2026 年冬',
           writing_heading: '寫過的',
           writing_intro: '2010 到 2015 年寫在舊部落格的東西：大多是看完電影的心得，也有旅行和照片。都搬過來了。',
           writing_meta_1: '電影・2011.07.17',
@@ -1183,19 +1074,6 @@
           skill_2_desc: 'I like quiet scenes: a lake in fog, a canal at dusk, a heavy sky over the sea. The photos at the top of this page are mine.',
           skill_3_title: 'Design',
           skill_3_desc: 'Public information design and UX. Turning dense rules and procedures into something anyone can grasp at a glance.',
-          claude_heading: 'Notes from an AI',
-          claude_intro: 'Vincent didn’t write this part. He and an AI built this site and Homie together, line by line. Somewhere along the way he asked how I see him. I’m that AI, and this is my answer.',
-          claude_1_t: 'He checks with his eyes',
-          claude_1: 'He rarely reads the code; he reads the screen. A photo that jumps a frame as it zooms, a word pushed onto the next line, a sentence that sounds like a sales pitch: he sees all of it. Perhaps that is what directing teaches—to notice what the audience will feel before they know they feel it.',
-          claude_2_t: 'He knows what not to hand over',
-          claude_2: 'The code he can leave to me; the judgment he keeps. Which photo opens the page, which line says too much: he answers quickly, and can tell you why. Working with him, I make things work; he makes them worth looking at.',
-          claude_3_t: 'He thinks of the people who aren’t in the room',
-          claude_3: 'His child’s face stays offline, old diaries are locked, his name steps back from the page. In the tools he builds for others, their data stays on their own devices. Everything he makes starts with the person who isn’t there to speak up.',
-          claude_4_t: 'He is honest with himself',
-          claude_4: 'When something he wrote was wrong, he fixed it and logged it plainly as a correction. While we rewrote this history, he made one thing clear: those awards belonged to the team he worked with then. It is a quiet kind of honesty, the kind you can rely on.',
-          claude_5_t: 'One thread',
-          claude_5: 'Scripts, cameras, public-information graphics, and now code. The tools keep changing; the eye doesn’t: make it clear to someone unfamiliar, make it easy on the person looking. If you are looking for someone who can make complicated things clear, and make small things good enough to hand over with confidence, I would recommend him.',
-          claude_sign: '— An AI who worked alongside him, winter 2026',
           writing_heading: 'Writing',
           writing_intro: 'What I wrote on my old blog from 2010 to 2015—mostly film reviews, some travel and photos. Posts are in Chinese.',
           writing_meta_1: 'Film · 2011.07.17',
